@@ -1735,7 +1735,6 @@ document.addEventListener('DOMContentLoaded', () => {
     "ru": {
       "Excursions": "Экскурсии",
       "Private excursions in China": "Индивидуальные экскурсии по Китаю",
-      "Explore five private tours and a Beijing airport transfer. These offers are listed in Russian on Tripster, where you can check available dates and book.": "Пять индивидуальных экскурсий и трансфер из аэропорта Пекина. Все предложения на Tripster указаны на русском языке. Там можно проверить свободные даты и забронировать поездку.",
       "Trace Shenzhen’s transformation into a technology hub through the neighborhoods that tell its story.": "По районам Шэньчжэня проследим, как экономические реформы превратили город в технологический центр.",
       "The route links historic areas such as Nantou with reform-era landmarks, contemporary architecture and a look at everyday technology such as robotaxis and drone deliveries.": "На маршруте — старый Наньтоу или другие места, связанные с ранней историей города, следы первых реформ, футуристичные кварталы и знакомство с повседневными технологиями вроде роботакси и доставки дронами.",
       "Suitable for children aged six and over. The observation deck and lunch are optional and cost extra.": "Можно с детьми от 6 лет. Обед и подъём на смотровую площадку — по желанию и за отдельную плату.",
@@ -1745,7 +1744,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private tour by car": "Индивидуальная экскурсия на автомобиле",
       "Program and conditions": "Программа и условия",
       "per group": "за группу",
-      "Book on Tripster": "Забронировать на Tripster",
       "Get to know Changsha through the story of a young Mao Zedong, the city’s street life and its contemporary architecture.": "Познакомимся с Чаншой через историю молодого Мао Цзэдуна, городскую жизнь и современную архитектуру.",
       "Visit Orange Isle, step into a recreation of 1980s Changsha at Wenheyou, take in views from Mount Yuelu and see the Meixihu arts complex designed by Zaha Hadid Architects.": "Увидим Оранжевый остров, заглянем в стилизованный под Чаншу 1980-х комплекс «Вэньхэю», полюбуемся городом с горы Юэлу и остановимся у центра искусств Мэйсиху по проекту бюро Захи Хадид.",
       "Orange Isle and Mount Yuelu require advance registration. Lunch, the optional cable car and any paid exhibitions are extra.": "Для Оранжевого острова и горы Юэлу нужна предварительная именная регистрация. Обед, канатная дорога и платные выставки оплачиваются отдельно.",
@@ -1776,12 +1774,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private transfer from a Beijing airport to your hotel": "Из аэропорта Пекина — в отель на личном автомобиле",
       "1.5 hours · 1–5 guests": "1,5 часа · 1–5 чел.",
       "Private airport transfer": "Индивидуальный трансфер",
-      "Prices are shown in US dollars per private group, before any discounts. Check Tripster for current prices and conditions.": "Указаны цены в долларах США за группу без учёта скидок. Актуальные цены и условия смотрите на Tripster."
     },
     "es": {
       "Excursions": "Excursiones",
       "Private excursions in China": "Excursiones privadas por China",
-      "Explore five private tours and a Beijing airport transfer. These offers are listed in Russian on Tripster, where you can check available dates and book.": "Elige entre cinco excursiones privadas y un traslado desde el aeropuerto de Pekín. Las fichas de Tripster están en ruso. Allí puedes consultar fechas y reservar.",
       "Trace Shenzhen’s transformation into a technology hub through the neighborhoods that tell its story.": "Recorre los barrios que explican cómo Shenzhen se convirtió en un centro tecnológico.",
       "The route links historic areas such as Nantou with reform-era landmarks, contemporary architecture and a look at everyday technology such as robotaxis and drone deliveries.": "La ruta enlaza zonas históricas como Nantou, lugares ligados a las reformas económicas y barrios modernos donde conocerás tecnologías cotidianas como los taxis autónomos y el reparto con drones.",
       "Suitable for children aged six and over. The observation deck and lunch are optional and cost extra.": "Apto para niños a partir de seis años. El mirador y el almuerzo son opcionales y se pagan aparte.",
@@ -1790,7 +1786,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private tour by car": "Excursión privada en coche",
       "Program and conditions": "Programa y condiciones",
       "per group": "por grupo",
-      "Book on Tripster": "Reservar en Tripster",
       "Get to know Changsha through the story of a young Mao Zedong, the city’s street life and its contemporary architecture.": "Conoce Changsha a través de la juventud de Mao Zedong, la vida de sus calles y su arquitectura contemporánea.",
       "Visit Orange Isle, step into a recreation of 1980s Changsha at Wenheyou, take in views from Mount Yuelu and see the Meixihu arts complex designed by Zaha Hadid Architects.": "Visita la isla de las Naranjas, recorre una recreación de la Changsha de los años ochenta en Wenheyou, contempla la ciudad desde el monte Yuelu y descubre el centro de artes Meixihu, diseñado por Zaha Hadid Architects.",
       "Orange Isle and Mount Yuelu require advance registration. Lunch, the optional cable car and any paid exhibitions are extra.": "La isla de las Naranjas y el monte Yuelu requieren registro previo. El almuerzo, el teleférico opcional y las exposiciones de pago se abonan aparte.",
@@ -1818,12 +1813,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private transfer from a Beijing airport to your hotel": "Traslado privado desde un aeropuerto de Pekín hasta tu hotel",
       "1.5 hours · 1–5 guests": "1,5 h · 1–5 personas",
       "Private airport transfer": "Traslado privado desde el aeropuerto",
-      "Prices are shown in US dollars per private group, before any discounts. Check Tripster for current prices and conditions.": "Los precios se indican en dólares estadounidenses por grupo privado, sin descuentos. Consulta en Tripster el precio y las condiciones vigentes."
     },
     "pt": {
       "Excursions": "Excursões",
       "Private excursions in China": "Excursões privadas na China",
-      "Explore five private tours and a Beijing airport transfer. These offers are listed in Russian on Tripster, where you can check available dates and book.": "Escolha entre cinco excursões privadas e um transfer do aeroporto de Pequim. As páginas do Tripster estão em russo e nelas pode consultar as datas e reservar.",
       "Trace Shenzhen’s transformation into a technology hub through the neighborhoods that tell its story.": "Percorra os bairros que contam como Shenzhen se tornou um centro tecnológico.",
       "The route links historic areas such as Nantou with reform-era landmarks, contemporary architecture and a look at everyday technology such as robotaxis and drone deliveries.": "O percurso liga zonas históricas como Nantou, locais marcados pelas reformas económicas e bairros modernos onde ficará a conhecer tecnologias do dia a dia, como táxis autónomos e entregas por drone.",
       "Suitable for children aged six and over. The observation deck and lunch are optional and cost extra.": "Adequado para crianças a partir dos seis anos. A subida ao miradouro e o almoço são opcionais e pagos à parte.",
@@ -1832,7 +1825,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private tour by car": "Excursão privada de carro",
       "Program and conditions": "Programa e condições",
       "per group": "por grupo",
-      "Book on Tripster": "Reservar no Tripster",
       "Get to know Changsha through the story of a young Mao Zedong, the city’s street life and its contemporary architecture.": "Conheça Changsha através da juventude de Mao Zedong, da vida nas ruas e da arquitetura contemporânea.",
       "Visit Orange Isle, step into a recreation of 1980s Changsha at Wenheyou, take in views from Mount Yuelu and see the Meixihu arts complex designed by Zaha Hadid Architects.": "Visite a Ilha das Laranjas, percorra uma recriação da Changsha dos anos 80 no Wenheyou, aprecie as vistas do monte Yuelu e veja o centro de artes Meixihu, projetado pelo gabinete Zaha Hadid Architects.",
       "Orange Isle and Mount Yuelu require advance registration. Lunch, the optional cable car and any paid exhibitions are extra.": "A Ilha das Laranjas e o monte Yuelu exigem registo prévio. O almoço, o teleférico opcional e as exposições pagas são cobrados à parte.",
@@ -1860,12 +1852,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private transfer from a Beijing airport to your hotel": "Transfer privado de um aeroporto de Pequim para o hotel",
       "1.5 hours · 1–5 guests": "1,5 h · 1–5 pessoas",
       "Private airport transfer": "Transfer privado do aeroporto",
-      "Prices are shown in US dollars per private group, before any discounts. Check Tripster for current prices and conditions.": "Os preços são indicados em dólares dos EUA por grupo privado, antes de descontos. Consulte o Tripster para confirmar o preço e as condições em vigor."
     },
     "cn": {
       "Excursions": "包车游览",
       "Private excursions in China": "中国私人包车游与接机",
-      "Explore five private tours and a Beijing airport transfer. These offers are listed in Russian on Tripster, where you can check available dates and book.": "这里有五条私人游览线路和一项北京机场接送服务。可前往 Tripster 的俄语页面查看可订日期并预订。",
       "Trace Shenzhen’s transformation into a technology hub through the neighborhoods that tell its story.": "走进深圳不同时期的街区，了解经济改革如何推动这座城市成为科技中心。",
       "The route links historic areas such as Nantou with reform-era landmarks, contemporary architecture and a look at everyday technology such as robotaxis and drone deliveries.": "从南头古城等历史街区，到见证改革开放的地标和现代城区，沿途了解无人驾驶出租车、无人机配送等日常科技应用。",
       "Suitable for children aged six and over. The observation deck and lunch are optional and cost extra.": "适合六岁及以上儿童。观景台和午餐均可自选，费用另计。",
@@ -1875,7 +1865,6 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private tour by car": "私人包车游",
       "Program and conditions": "行程与须知",
       "per group": "每团",
-      "Book on Tripster": "在 Tripster 预订",
       "Get to know Changsha through the story of a young Mao Zedong, the city’s street life and its contemporary architecture.": "从青年毛泽东的故事、街巷生活与当代建筑入手，认识长沙的不同侧面。",
       "Visit Orange Isle, step into a recreation of 1980s Changsha at Wenheyou, take in views from Mount Yuelu and see the Meixihu arts complex designed by Zaha Hadid Architects.": "登橘子洲，在文和友感受复刻的上世纪八十年代街景，从岳麓山远眺湘江，再看由扎哈·哈迪德建筑事务所设计的梅溪湖国际文化艺术中心。",
       "Orange Isle and Mount Yuelu require advance registration. Lunch, the optional cable car and any paid exhibitions are extra.": "橘子洲和岳麓山须提前实名预约。午餐、可选的缆车及收费展览均另计。",
@@ -1906,10 +1895,240 @@ document.addEventListener('DOMContentLoaded', () => {
       "Private transfer from a Beijing airport to your hotel": "北京机场至酒店专车接送",
       "1.5 hours · 1–5 guests": "1.5 小时 · 1–5 人",
       "Private airport transfer": "私人接机",
-      "Prices are shown in US dollars per private group, before any discounts. Check Tripster for current prices and conditions.": "所示为私人团的美元原价。请在 Tripster 查看最新价格及预订条件。"
     }
   };
   Object.entries(EXCURSION_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
+
+  const DIRECT_BOOKING_TRANSLATIONS = {
+    "ru": {
+      "Request to book": "Забронировать",
+      "Airport transfers in China": "Трансферы из аэропортов Китая",
+      "Private airport pickup": "Индивидуальный трансфер из аэропорта",
+      "Choose your destination city and request a private ride from the airport to your hotel or another address in that city.": "Выберите город и оставьте заявку на индивидуальный трансфер из аэропорта до отеля или по другому адресу в этом городе.",
+      "US$150 per vehicle · 1–5 passengers": "$150 за машину · 1–5 пассажиров",
+      "Choose a city": "Выберите город",
+      "Search cities": "Найти город",
+      "All cities": "Все города",
+      "No cities match your search.": "По вашему запросу города не найдены.",
+      "Airport transfer": "Трансфер из аэропорта",
+      "Direct booking request": "Заявка на бронирование",
+      "We will contact you to confirm availability and pickup details.": "Мы свяжемся с вами, чтобы подтвердить доступность и согласовать детали встречи.",
+      "Number of guests": "Количество человек",
+      "Flight, airport, destination address and luggage (optional)": "Рейс, аэропорт, адрес назначения и багаж (необязательно)",
+      "Your booking request has been sent.": "Ваша заявка на бронирование отправлена.",
+      "We could not send your request. Try again or contact us on WhatsApp.": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
+      "Contact us on WhatsApp": "Написать нам в WhatsApp",
+      "Choose an excursion and send a booking request to Chieasy Travel. We will confirm availability and the details directly with you.": "Выберите экскурсию и отправьте заявку в Chieasy Travel. Мы свяжемся с вами, чтобы подтвердить доступность и согласовать детали.",
+      "Prices in US dollars per private group. Our team will confirm the final price and availability.": "Цены указаны в долларах США за всю группу. Мы подтвердим окончательную стоимость и доступность.",
+      "We will confirm the airport, pickup time and vehicle before the transfer.": "Перед поездкой мы подтвердим аэропорт, время встречи и автомобиль.",
+      "Beijing": "Пекин",
+      "Shanghai": "Шанхай",
+      "Shenzhen": "Шэньчжэнь",
+      "Chongqing": "Чунцин",
+      "Guangzhou": "Гуанчжоу",
+      "Chengdu": "Чэнду",
+      "Tianjin": "Тяньцзинь",
+      "Wuhan": "Ухань",
+      "Dongguan": "Дунгуань",
+      "Xi’an": "Сиань",
+      "Hangzhou": "Ханчжоу",
+      "Foshan": "Фошань",
+      "Nanjing": "Нанкин",
+      "Shenyang": "Шэньян",
+      "Qingdao": "Циндао",
+      "Jinan": "Цзинань",
+      "Changsha": "Чанша",
+      "Harbin": "Харбин",
+      "Zhengzhou": "Чжэнчжоу",
+      "Kunming": "Куньмин",
+      "Dalian": "Далянь",
+      "Suzhou": "Сучжоу",
+      "Changchun": "Чанчунь",
+      "Fuzhou": "Фучжоу",
+      "Guiyang": "Гуйян",
+      "Haikou": "Хайкоу",
+      "Hefei": "Хэфэй",
+      "Hohhot": "Хух-Хото",
+      "Lanzhou": "Ланьчжоу",
+      "Lhasa": "Лхаса",
+      "Nanchang": "Наньчан",
+      "Nanning": "Наньнин",
+      "Shijiazhuang": "Шицзячжуан",
+      "Taiyuan": "Тайюань",
+      "Ürümqi": "Урумчи",
+      "Xining": "Синин",
+      "Yinchuan": "Иньчуань",
+      "Baotou": "Баотоу",
+      "Beihai": "Бэйхай",
+      "Changzhou": "Чанчжоу",
+      "Dali": "Дали",
+      "Datong": "Датун",
+      "Dunhuang": "Дуньхуан",
+      "Guilin": "Гуйлинь",
+      "Huangshan": "Хуаншань",
+      "Jieyang": "Цзеян",
+      "Jinghong": "Цзинхун",
+      "Kashgar": "Кашгар",
+      "Lijiang": "Лицзян",
+      "Linyi": "Линьи",
+      "Luoyang": "Лоян",
+      "Nantong": "Наньтун",
+      "Ningbo": "Нинбо",
+      "Quanzhou": "Цюаньчжоу",
+      "Sanya": "Санья",
+      "Shangri-La": "Шангри-Ла",
+      "Weihai": "Вэйхай",
+      "Wenzhou": "Вэньчжоу",
+      "Wuxi": "Уси",
+      "Xiamen": "Сямынь",
+      "Xuzhou": "Сюйчжоу",
+      "Yantai": "Яньтай",
+      "Yiwu": "Иу",
+      "Zhangjiajie": "Чжанцзяцзе",
+      "Zhuhai": "Чжухай",
+      "Hong Kong": "Гонконг",
+      "Macau": "Макао"
+    },
+    "es": {
+      "Request to book": "Solicitar reserva",
+      "Airport transfers in China": "Traslados desde aeropuertos de China",
+      "Private airport pickup": "Recogida privada en el aeropuerto",
+      "Choose your destination city and request a private ride from the airport to your hotel or another address in that city.": "Elige tu ciudad de destino y solicita un traslado privado desde el aeropuerto hasta tu hotel u otra dirección de la ciudad.",
+      "US$150 per vehicle · 1–5 passengers": "150 USD por vehículo · 1–5 pasajeros",
+      "Choose a city": "Elige una ciudad",
+      "Search cities": "Buscar ciudades",
+      "All cities": "Todas las ciudades",
+      "No cities match your search.": "No hay ciudades que coincidan con tu búsqueda.",
+      "Airport transfer": "Traslado desde el aeropuerto",
+      "Direct booking request": "Solicitud de reserva directa",
+      "We will contact you to confirm availability and pickup details.": "Nos pondremos en contacto contigo para confirmar la disponibilidad y los detalles de la recogida.",
+      "Number of guests": "Número de personas",
+      "Flight, airport, destination address and luggage (optional)": "Vuelo, aeropuerto, dirección de destino y equipaje (opcional)",
+      "Your booking request has been sent.": "Tu solicitud de reserva se ha enviado.",
+      "We could not send your request. Try again or contact us on WhatsApp.": "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.",
+      "Contact us on WhatsApp": "Escríbenos por WhatsApp",
+      "Choose an excursion and send a booking request to Chieasy Travel. We will confirm availability and the details directly with you.": "Elige una excursión y envía tu solicitud de reserva a Chieasy Travel. Confirmaremos contigo la disponibilidad y los detalles.",
+      "Prices in US dollars per private group. Our team will confirm the final price and availability.": "Los precios se indican en dólares estadounidenses por grupo privado. Nuestro equipo confirmará el precio final y la disponibilidad.",
+      "We will confirm the airport, pickup time and vehicle before the transfer.": "Antes del traslado te confirmaremos el aeropuerto, la hora de recogida y el vehículo.",
+      "Beijing": "Pekín",
+      "Shanghai": "Shanghái",
+      "Macau": "Macao"
+    },
+    "pt": {
+      "Request to book": "Pedir reserva",
+      "Airport transfers in China": "Transfers a partir de aeroportos na China",
+      "Private airport pickup": "Recolha privada no aeroporto",
+      "Choose your destination city and request a private ride from the airport to your hotel or another address in that city.": "Escolha a cidade de destino e peça um transfer privado do aeroporto para o hotel ou para outra morada na cidade.",
+      "US$150 per vehicle · 1–5 passengers": "150 USD por veículo · 1–5 passageiros",
+      "Choose a city": "Escolha uma cidade",
+      "Search cities": "Pesquisar cidades",
+      "All cities": "Todas as cidades",
+      "No cities match your search.": "Nenhuma cidade corresponde à sua pesquisa.",
+      "Airport transfer": "Transfer do aeroporto",
+      "Direct booking request": "Pedido de reserva direta",
+      "We will contact you to confirm availability and pickup details.": "Entraremos em contacto consigo para confirmar a disponibilidade e combinar os pormenores da recolha.",
+      "Number of guests": "Número de pessoas",
+      "Flight, airport, destination address and luggage (optional)": "Voo, aeroporto, morada de destino e bagagem (opcional)",
+      "Your booking request has been sent.": "O seu pedido de reserva foi enviado.",
+      "We could not send your request. Try again or contact us on WhatsApp.": "Não conseguimos enviar o seu pedido. Tente novamente ou fale connosco pelo WhatsApp.",
+      "Contact us on WhatsApp": "Fale connosco pelo WhatsApp",
+      "Choose an excursion and send a booking request to Chieasy Travel. We will confirm availability and the details directly with you.": "Escolha uma excursão e envie um pedido de reserva à Chieasy Travel. Confirmaremos consigo a disponibilidade e os pormenores.",
+      "Prices in US dollars per private group. Our team will confirm the final price and availability.": "Os preços são apresentados em dólares dos EUA por grupo privado. A nossa equipa confirmará o preço final e a disponibilidade.",
+      "We will confirm the airport, pickup time and vehicle before the transfer.": "Antes do transfer, confirmaremos o aeroporto, a hora de recolha e o veículo.",
+      "Beijing": "Pequim",
+      "Shanghai": "Xangai"
+    },
+    "cn": {
+      "Request to book": "提交预订申请",
+      "Airport transfers in China": "中国机场接送",
+      "Private airport pickup": "专车接机",
+      "Choose your destination city and request a private ride from the airport to your hotel or another address in that city.": "选择目的地城市，申请专车从机场送您前往酒店或该市的其他地址。",
+      "US$150 per vehicle · 1–5 passengers": "每车 150 美元 · 1–5 位乘客",
+      "Choose a city": "请选择城市",
+      "Search cities": "搜索城市",
+      "All cities": "全部城市",
+      "No cities match your search.": "未找到符合搜索条件的城市。",
+      "Airport transfer": "接机服务",
+      "Direct booking request": "直接预订申请",
+      "We will contact you to confirm availability and pickup details.": "我们会与您联系，确认是否可以安排用车，并商定接送细节。",
+      "Number of guests": "人数",
+      "Flight, airport, destination address and luggage (optional)": "航班、机场、目的地地址及行李信息（选填）",
+      "Your booking request has been sent.": "您的预订申请已提交。",
+      "We could not send your request. Try again or contact us on WhatsApp.": "无法提交申请。请重试，或通过 WhatsApp 联系我们。",
+      "Contact us on WhatsApp": "通过 WhatsApp 联系我们",
+      "Choose an excursion and send a booking request to Chieasy Travel. We will confirm availability and the details directly with you.": "选择一项行程并向 Chieasy Travel 提交预订申请。我们会直接与您确认可预订的时间及行程细节。",
+      "Prices in US dollars per private group. Our team will confirm the final price and availability.": "价格以美元计，为私人团的整团费用。最终价格和档期由我们的团队确认。",
+      "We will confirm the airport, pickup time and vehicle before the transfer.": "我们会在出发前与您确认接机机场、时间和车辆。",
+      "Beijing": "北京",
+      "Shanghai": "上海",
+      "Shenzhen": "深圳",
+      "Chongqing": "重庆",
+      "Guangzhou": "广州",
+      "Chengdu": "成都",
+      "Tianjin": "天津",
+      "Wuhan": "武汉",
+      "Dongguan": "东莞",
+      "Xi’an": "西安",
+      "Hangzhou": "杭州",
+      "Foshan": "佛山",
+      "Nanjing": "南京",
+      "Shenyang": "沈阳",
+      "Qingdao": "青岛",
+      "Jinan": "济南",
+      "Changsha": "长沙",
+      "Harbin": "哈尔滨",
+      "Zhengzhou": "郑州",
+      "Kunming": "昆明",
+      "Dalian": "大连",
+      "Suzhou": "苏州",
+      "Changchun": "长春",
+      "Fuzhou": "福州",
+      "Guiyang": "贵阳",
+      "Haikou": "海口",
+      "Hefei": "合肥",
+      "Hohhot": "呼和浩特",
+      "Lanzhou": "兰州",
+      "Lhasa": "拉萨",
+      "Nanchang": "南昌",
+      "Nanning": "南宁",
+      "Shijiazhuang": "石家庄",
+      "Taiyuan": "太原",
+      "Ürümqi": "乌鲁木齐",
+      "Xining": "西宁",
+      "Yinchuan": "银川",
+      "Baotou": "包头",
+      "Beihai": "北海",
+      "Changzhou": "常州",
+      "Dali": "大理",
+      "Datong": "大同",
+      "Dunhuang": "敦煌",
+      "Guilin": "桂林",
+      "Huangshan": "黄山",
+      "Jieyang": "揭阳",
+      "Jinghong": "景洪",
+      "Kashgar": "喀什",
+      "Lijiang": "丽江",
+      "Linyi": "临沂",
+      "Luoyang": "洛阳",
+      "Nantong": "南通",
+      "Ningbo": "宁波",
+      "Quanzhou": "泉州",
+      "Sanya": "三亚",
+      "Shangri-La": "香格里拉",
+      "Weihai": "威海",
+      "Wenzhou": "温州",
+      "Wuxi": "无锡",
+      "Xiamen": "厦门",
+      "Xuzhou": "徐州",
+      "Yantai": "烟台",
+      "Yiwu": "义乌",
+      "Zhangjiajie": "张家界",
+      "Zhuhai": "珠海",
+      "Hong Kong": "香港",
+      "Macau": "澳门"
+    }
+  };
+  Object.entries(DIRECT_BOOKING_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
 
   const originalTextNodes = new WeakMap();
   function shouldSkipTranslationNode(node) {
@@ -1964,6 +2183,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    document.querySelectorAll('[data-booking-consent-link]').forEach(link => {
+      link.href = activeLang === 'ru' ? 'assets/legal/personal-data-consent-ru.html' : 'assets/legal/personal-data-consent-eu.html';
+    });
     const activeLinks = LANGUAGE_LINKS[activeLang] || LANGUAGE_LINKS.en;
     document.querySelectorAll('[data-school-link]').forEach(link => {
       link.setAttribute('href', activeLinks.school);
@@ -2395,6 +2617,88 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeBookingForm = document.getElementById('routeBookingForm');
   const routeBookingRoute = document.getElementById('routeBookingRoute');
   const routeBookingThanks = document.getElementById('routeBookingThanks');
+  const routeBookingExtras = document.getElementById('routeBookingExtras');
+  const routeBookingGuests = document.getElementById('routeBookingGuests');
+  const routeBookingDate = routeBookingForm?.querySelector('[name="date"]');
+  const routeBookingError = document.getElementById('routeBookingError');
+  const routeBookingTransferNotes = document.getElementById('routeBookingTransferNotes');
+  const routeBookingTransferPrice = document.getElementById('routeBookingTransferPrice');
+  const routeBookingWhatsApp = document.getElementById('routeBookingWhatsApp');
+  const routeBookingSubmit = routeBookingForm?.querySelector('button[type="submit"]');
+  let directBookingTrigger = null;
+  let routeBookingSession = 0;
+  let routeBookingPending = false;
+
+  function resetRouteBooking() {
+    if (!routeBookingForm) return;
+    routeBookingSession += 1;
+    routeBookingForm.reset();
+    routeBookingForm.hidden = true;
+    routeBookingExtras.hidden = true;
+    routeBookingExtras.disabled = true;
+    routeBookingGuests.removeAttribute('max');
+    routeBookingTransferNotes.hidden = true;
+    routeBookingTransferPrice.hidden = true;
+    routeBookingTransferNotes.querySelector('textarea').disabled = true;
+    routeBookingDate?.removeAttribute('min');
+    routeBookingError.hidden = true;
+    routeBookingThanks.hidden = true;
+    routeBookingSubmit.disabled = routeBookingPending;
+    routeBookingSubmit.textContent = translateString(routeBookingPending ? 'Sending...' : 'Send booking request', localStorage.getItem('chieasyLanguage') || 'en');
+  }
+
+  function openDirectBooking(trigger) {
+    if (!routeModal || !routeBookingForm) return;
+    closeLegalModal();
+    resetRouteBooking();
+    directBookingTrigger = trigger;
+    const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
+    const city = trigger.querySelector('.transfer-city-name');
+    const tour = trigger.closest('.excursion-card')?.querySelector('h3');
+    const isTransfer = Boolean(city);
+    const title = isTransfer ? `${translateString('Airport transfer', activeLang)} · ${city.textContent.trim()}` : tour?.textContent.trim();
+    routeModalTitle.textContent = title;
+    routeBookingRoute.value = trigger.dataset.bookingLabel;
+    routeBookingGuests.max = trigger.dataset.maxGuests;
+    routeBookingExtras.hidden = false;
+    routeBookingExtras.disabled = false;
+    routeBookingTransferNotes.hidden = !isTransfer;
+    routeBookingTransferPrice.hidden = !isTransfer;
+    routeBookingTransferNotes.querySelector('textarea').disabled = !isTransfer;
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    if (routeBookingDate) routeBookingDate.min = localDate;
+    routeBookingWhatsApp.href = `https://wa.me/79173679853?text=${encodeURIComponent(title)}`;
+    routeBookingForm.hidden = false;
+    routeModal.classList.add('open', 'direct-booking');
+    routeModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    const panel = routeModal.querySelector('[role="dialog"]');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('[data-booking-label]').forEach(button => {
+    button.addEventListener('click', () => openDirectBooking(button));
+  });
+
+  const transferSearch = document.getElementById('transferCitySearch');
+  const transferList = document.getElementById('transferCityList');
+  const transferEmpty = document.getElementById('transferCityEmpty');
+  function citySearchKey(value) {
+    return value.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  }
+  transferSearch?.addEventListener('input', () => {
+    const query = citySearchKey(transferSearch.value);
+    let matches = 0;
+    transferList.querySelectorAll('[data-city-search]').forEach(button => {
+      button.hidden = !citySearchKey(button.dataset.citySearch).includes(query);
+      if (!button.hidden) matches += 1;
+    });
+    transferList.scrollTop = 0;
+    transferEmpty.hidden = matches > 0;
+  });
+
   const routeModalLabels = {
     en: ['Route', 'Trip logic', 'Places', 'What to see', 'Options', 'What to add'],
     ru: ['Маршрут', 'Логика поездки', 'Места', 'Что посмотреть', 'Опции', 'Что можно добавить'],
@@ -2608,9 +2912,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeRouteModal() {
     if (!routeModal) return;
-    routeModal.classList.remove('open');
+    routeModal.classList.remove('open', 'direct-booking');
     routeModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
+    if (directBookingTrigger) {
+      routeBookingSession += 1;
+      const trigger = directBookingTrigger;
+      directBookingTrigger = null;
+      if (trigger.isConnected) trigger.focus({ preventScroll: true });
+    }
   }
 
   function openRouteModal(routeKey) {
@@ -2634,12 +2944,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const cardImage = card?.style.getPropertyValue('--bg') || '';
       routeModalVisual.style.setProperty('--route-modal-bg', cardImage || 'linear-gradient(135deg,#2b1a12,#d84a2a)');
     }
-    if (routeBookingForm) {
-      routeBookingForm.reset();
-      routeBookingForm.hidden = true;
-    }
+    routeModal.classList.remove('direct-booking');
+    resetRouteBooking();
+    if (routeBookingWhatsApp) routeBookingWhatsApp.href = 'https://wa.me/79173679853';
     if (routeBookingRoute) routeBookingRoute.value = `${routeKey}: ${routeTitle}`;
-    if (routeBookingThanks) routeBookingThanks.hidden = true;
     const renderRouteCardText = (description) => {
       const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
         '&': '&amp;',
@@ -2700,41 +3008,53 @@ document.addEventListener('DOMContentLoaded', () => {
   if (routeBookingForm) {
     routeBookingForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const submitButton = routeBookingForm.querySelector('button[type="submit"]');
-      const originalText = submitButton?.textContent || 'Send booking request';
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = translateString('Sending...', localStorage.getItem('chieasyLanguage') || 'en');
-      }
-
+      if (routeBookingPending || !routeBookingForm.reportValidity()) return;
+      routeBookingPending = true;
+      const session = routeBookingSession;
+      const lang = localStorage.getItem('chieasyLanguage') || 'en';
+      routeBookingSubmit.disabled = true;
+      routeBookingSubmit.textContent = translateString('Sending...', lang);
+      routeBookingError.hidden = true;
       const formData = new FormData(routeBookingForm);
       formData.set('form-name', 'route-booking-request');
-
-      const showRouteThanks = () => {
-        routeBookingForm.hidden = true;
-        if (routeBookingThanks) routeBookingThanks.hidden = false;
-      };
-
       try {
-        if (window.location.protocol !== 'file:') {
-          const response = await fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(formData).toString()
-          });
-          if (!response.ok) throw new Error(`Route booking failed: ${response.status}`);
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
+        });
+        if (!response.ok) throw new Error(`Route booking failed: ${response.status}`);
+        if (session === routeBookingSession) {
+          routeBookingForm.hidden = true;
+          routeBookingThanks.hidden = false;
+          routeBookingThanks.focus({ preventScroll: true });
         }
-        showRouteThanks();
       } catch (error) {
-        showRouteThanks();
+        if (session === routeBookingSession) routeBookingError.hidden = false;
       } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent = originalText;
-        }
+        routeBookingPending = false;
+        routeBookingSubmit.disabled = false;
+        routeBookingSubmit.textContent = translateString('Send booking request', localStorage.getItem('chieasyLanguage') || 'en');
       }
     });
   }
+  routeModal?.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !directBookingTrigger) return;
+    const panel = routeModal.querySelector('[role="dialog"]');
+    const focusable = [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)')]
+      .filter(el => el.tabIndex >= 0 && el.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    const focused = document.activeElement;
+    if (event.shiftKey && (focused === first || focused === panel || !focusable.includes(focused))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && focused === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeRouteModal();
