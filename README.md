@@ -1,6 +1,6 @@
 # Chieasy Travel
 
-One-page static website for Chieasy Travel.
+Static website for Chieasy Travel.
 
 ## Project
 
@@ -22,6 +22,10 @@ Then open:
 ```text
 http://localhost:8080
 ```
+
+## Tour and transfer pages
+
+Run `node scripts/build-search-pages.mjs` after editing tour or transfer content. The script generates the localized pages, robots.txt and sitemap.xml from the existing home catalog. Netlify runs the same command at build time.
 
 ## Deployment
 

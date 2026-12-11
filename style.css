@@ -3451,3 +3451,7 @@ body{
 }
 
 .route-modal.direct-booking .route-modal-copy .booking-transfer-price { color: var(--orange-dark); font-weight: 850; margin-bottom: 0; }
+
+.excursion-detail-link { text-decoration-color: transparent; text-underline-offset: .15em; }
+.excursion-detail-link:hover, .excursion-detail-link:focus-visible { text-decoration-color: var(--orange-dark); }
+.excursion-booking-jump + .excursion-booking-jump { margin-inline-start: 16px; }

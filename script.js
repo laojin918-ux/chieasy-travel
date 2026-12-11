@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const META_TRANSLATIONS = {
     en: {
-      title: 'Chieasy Travel — Custom China Travel Planning & Premium Experiences',
-      description: 'Discover the China most travelers never see. Custom routes, private China experiences and premium travel support across China with Chieasy Travel.'
+      title: 'China Tours, Airport Transfers & Custom Trips | Chieasy Travel',
+      description: 'Explore China with Chieasy Travel. Find guided excursions, multi-day tours, private airport transfers and custom trip planning.'
     },
     ru: {
       title: 'Chieasy Travel — планирование путешествий и премиум-впечатления в Китае',
@@ -1951,6 +1951,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const DIRECT_BOOKING_TRANSLATIONS = {
     "ru": {
+      "All tours in China": "Все экскурсии и туры",
       "Request to book": "Забронировать",
       "Airport transfers in China": "Трансферы из аэропортов Китая",
       "Private airport pickup": "Индивидуальный трансфер из аэропорта",
@@ -2040,6 +2041,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Macau": "Макао"
     },
     "es": {
+      "All tours in China": "Todos los circuitos por China",
       "Request to book": "Solicitar reserva",
       "Airport transfers in China": "Traslados desde aeropuertos de China",
       "Private airport pickup": "Recogida privada en el aeropuerto",
@@ -2065,6 +2067,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Macau": "Macao"
     },
     "pt": {
+      "All tours in China": "Todas as excursões na China",
       "Request to book": "Pedir reserva",
       "Airport transfers in China": "Transfers a partir de aeroportos na China",
       "Private airport pickup": "Recolha privada no aeroporto",
@@ -2089,6 +2092,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Shanghai": "Xangai"
     },
     "cn": {
+      "All tours in China": "中国全部行程",
       "Request to book": "提交预订申请",
       "Airport transfers in China": "中国机场接送",
       "Private airport pickup": "专车接机",
@@ -2236,6 +2240,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-booking-consent-link]').forEach(link => {
       link.href = activeLang === 'ru' ? 'assets/legal/personal-data-consent-ru.html' : 'assets/legal/personal-data-consent-eu.html';
     });
+    const pagePrefix = activeLang === 'en' ? '' : activeLang === 'cn' ? '/zh-cn' : `/${activeLang}`;
+    document.querySelectorAll('[data-search-path]').forEach(link => {
+      link.href = pagePrefix + link.dataset.searchPath;
+    });
     const activeLinks = LANGUAGE_LINKS[activeLang] || LANGUAGE_LINKS.en;
     document.querySelectorAll('[data-school-link]').forEach(link => {
       link.setAttribute('href', activeLinks.school);
@@ -2268,7 +2276,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const savedLanguage = localStorage.getItem('chieasyLanguage') || 'en';
+  function bookingFromHash() {
+    return location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)$/);
+  }
+  const localeFromLink = location.hash.match(/^#language\/(en|ru|es|pt|cn)$/)?.[1];
+  const savedLanguage = localeFromLink || bookingFromHash()?.[1] || localStorage.getItem('chieasyLanguage') || 'en';
   applyLanguage(savedLanguage);
 
   const legalDocuments = {
@@ -3228,4 +3240,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  function openLinkedBooking() {
+    const request = bookingFromHash();
+    if (!request) return;
+    const [, lang, type, id] = request;
+    const tour = type === 'tour' ? document.getElementById(`excursion-${id}`) : null;
+    const trigger = type === 'tour' ? tour?.querySelector('[data-booking-label]')
+      : [...document.querySelectorAll('[data-transfer-id]')].find(button => button.dataset.transferId === id);
+    if (!trigger) return;
+    if (lang !== localStorage.getItem('chieasyLanguage')) {
+      applyLanguage(lang);
+      syncLegalLinks(lang);
+    }
+    const destination = tour || document.getElementById('airport-transfers');
+    history.replaceState(history.state, '', `#${destination.id}`);
+    destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+    openDirectBooking(trigger);
+  }
+
+  window.addEventListener('hashchange', openLinkedBooking);
+  openLinkedBooking();
 });
