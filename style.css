@@ -2772,6 +2772,7 @@ body{
 .excursion-details p { margin: 10px 0 0; font-size: .9rem; }
 .excursion-itinerary { margin: 12px 0; padding-inline-start: 1.35em; color: var(--ink); font-size: .9rem; line-height: 1.5; }
 .excursion-itinerary li + li { margin-top: 8px; }
+.excursion-price-note { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
 .excursion-footer {
   display: flex;
   align-items: center;
