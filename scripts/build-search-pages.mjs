@@ -44,10 +44,10 @@ const offerDetails = JSON.parse(offerFile);
 const destinationPhoto = name => `/assets/editorial/destinations/${name}.jpg`;
 
 const tourPhotos = {
-  127432: destinationPhoto('shenzhen-bay-skyline'),
-  133640: destinationPhoto('yangshuo-bamboo-rafts'),
-  133644: destinationPhoto('hangzhou-west-lake-jixian'),
-  133382: destinationPhoto('furong-waterfall'),
+  127432: destinationPhoto('public-shenzhen-bay-night'),
+  133640: destinationPhoto('public-yangshuo-li-river'),
+  133644: destinationPhoto('public-hangzhou-west-lake'),
+  133382: destinationPhoto('public-furong-waterfall'),
 };
 
 function dictionary(name) {
@@ -126,11 +126,11 @@ const transferAddons = Object.fromEntries([...home.matchAll(/value="(driver-day|
 if (Object.keys(transferAddons).length !== 2) throw new Error('Missing airport transfer add-ons');
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 const tourHeroDescriptions = {
-  127432: { en: 'Modern towers by Shenzhen Bay', ru: 'Современные небоскрёбы у залива Шэньчжэня', es: 'Torres modernas junto a la bahía de Shenzhen', pt: 'Torres modernas junto à baía de Shenzhen', cn: '深圳湾畔的现代摩天楼' },
+  127432: { en: 'Shenzhen Bay skyline at dusk', ru: 'Вечерние небоскрёбы у залива Шэньчжэня', es: 'Perfil urbano de la bahía de Shenzhen al atardecer', pt: 'Panorama da baía de Shenzhen ao entardecer', cn: '暮色中的深圳湾天际线' },
   134396: { en: 'Ilya in front of the young Mao Zedong monument at Orange Isle', ru: 'Илья у памятника молодому Мао Цзэдуну на Оранжевом острове', es: 'Ilya ante el monumento al joven Mao Zedong en la Isla de las Naranjas', pt: 'Ilya diante do monumento ao jovem Mao Zedong na Ilha das Laranjas', cn: '伊利亚站在橘子洲青年毛泽东雕像前' },
   133345: { en: 'Historic building on a tree-lined street in Guangzhou', ru: 'Историческое здание на тенистой улице Гуанчжоу', es: 'Edificio histórico en una calle arbolada de Cantón', pt: 'Edifício histórico numa rua arborizada de Cantão', cn: '广州绿树掩映的街道与历史建筑' },
-  133640: { en: 'Bamboo rafts on the Yulong River in Yangshuo', ru: 'Бамбуковые плоты на реке Юйлун в Яншо', es: 'Balsas de bambú en el río Yulong, Yangshuo', pt: 'Jangadas de bambu no rio Yulong, em Yangshuo', cn: '阳朔遇龙河上的竹筏' },
-  133644: { en: 'Jixian Pavilion on West Lake in Hangzhou', ru: 'Павильон Цзисянь у озера Сиху в Ханчжоу', es: 'Pabellón Jixian en el Lago del Oeste de Hangzhou', pt: 'Pavilhão Jixian no Lago Oeste de Hangzhou', cn: '杭州西湖集贤亭' },
+  133640: { en: 'Boats on the Li River among the karst peaks of Yangshuo', ru: 'Лодки на реке Ли среди карстовых гор Яншо', es: 'Barcas en el río Li entre las montañas kársticas de Yangshuo', pt: 'Barcos no rio Li entre as montanhas cársicas de Yangshuo', cn: '漓江上的船只与阳朔喀斯特山峰' },
+  133644: { en: 'Boats on West Lake and Baochu Pagoda in Hangzhou', ru: 'Лодки на озере Сиху и пагода Баочу в Ханчжоу', es: 'Barcas en el Lago del Oeste y la pagoda Baochu en Hangzhou', pt: 'Barcos no Lago Oeste e o pagode Baochu, em Hangzhou', cn: '杭州西湖的游船与保俶塔' },
   133382: { en: 'Waterfall beneath the houses of Furong Ancient Town', ru: 'Водопад под домами старого города Фужун', es: 'Cascada bajo las casas del casco antiguo de Furong', pt: 'Cascata sob as casas da vila antiga de Furong', cn: '芙蓉古镇吊脚楼下的瀑布' },
 };
 const offerPhoto = offer => offer.slug === 'private-driver-china' ? vehiclePhoto(24) : offer.photo;
@@ -157,13 +157,13 @@ const offerPhotoDescriptions = {
   'event-logistics-china': 'Участники мероприятия на открытой площадке',
   'china-travel-experiences': 'Рассвет над горами Хуаншань в провинции Аньхой',
   'waterfall-hotels-china': 'Водопад Хуангошу в провинции Гуйчжоу',
-  'inner-mongolia-horse-riding': 'Всадник в степи Силамужэнь во Внутренней Монголии',
+  'inner-mongolia-horse-riding': 'Табун лошадей в степи Хулун-Буира, Внутренняя Монголия',
   'yangshuo-river-boat': 'Бамбуковый плот у карстовых гор в Яншо',
   'chongqing-night-views': 'Зрители смотрят вечернее световое шоу над Чунцином',
 };
 const catalogPhotos = {
-  routes: { src: destinationPhoto('tianmen-winding-road'), alt: 'Горный серпантин на Тяньмэне, Чжанцзяцзе' },
-  services: { src: destinationPhoto('jiankou-great-wall'), alt: 'Участок Цзянькоу Великой Китайской стены на горном хребте' },
+  routes: { src: destinationPhoto('public-tianmen-mountain'), alt: 'Вид сверху на скалы и лес горы Тяньмэнь в Чжанцзяцзе' },
+  services: { src: destinationPhoto('public-jinshanling-great-wall'), alt: 'Великая Китайская стена на участке Цзиньшаньлин' },
   tours: {
     src: destinationPhoto('yangshuo-li-river'),
     alt: { en: 'Boats on the Li River in Yangshuo County', ru: 'Лодки на реке Ли в уезде Яншо', es: 'Barcas en el río Li, en el condado de Yangshuo', pt: 'Barcos no rio Li, no condado de Yangshuo', cn: '阳朔县漓江上的船只' },
@@ -270,7 +270,7 @@ ${alternates.join('\n')}
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
   <link rel="stylesheet" href="/assets/signature.css?v=platinum" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=editorial-photos" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=clean-photography" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
@@ -315,35 +315,9 @@ function photoDimensions(src) {
   return `width="${width}" height="${height}"`;
 }
 
-function photoCredit(src, subject = '') {
-  const credit = offerDetails.photos[src]?.credit;
-  if (!credit) return '';
-  const { author, source, license } = credit;
-  const licensePath = {
-    CC0: 'publicdomain/zero/1.0',
-    'CC BY 2.0': 'licenses/by/2.0',
-    'CC BY 2.5': 'licenses/by/2.5',
-    'CC BY-SA 3.0': 'licenses/by-sa/3.0',
-    'CC BY-SA 4.0': 'licenses/by-sa/4.0',
-  }[license];
-  const licenseUrl = `https://creativecommons.org/${licensePath}/`;
-  const label = subject ? `${subject} · ${author}` : author;
-  return `<a href="${escape(source)}">${escape(label)}</a> · <a href="${licenseUrl}">${license}</a>`;
-}
-
 function destinationHero(photo) {
-  const credit = photoCredit(photo.src);
-  const media = heroPhoto(credit ? { ...photo, caption: '' } : photo)
+  return heroPhoto(photo)
     .replace('<img class="search-hero-photo" ', `<img class="search-hero-photo" ${photoDimensions(photo.src)} `);
-  if (!credit) return media;
-  const caption = photo.caption ? `${escape(photo.caption)} · ` : '';
-  return media.replace('</figure>', `<figcaption class="search-hero-caption">${caption}${credit}</figcaption></figure>`);
-}
-
-function catalogPhotoCredits(photos, lang) {
-  const links = photos.map(({ src, alt }) => photoCredit(src, alt)).filter(Boolean);
-  const title = { en: 'Photo credits', ru: 'Авторы фотографий', es: 'Créditos de las fotos', pt: 'Créditos das fotografias', cn: '图片来源' }[lang];
-  return links.length ? relatedBand(title, links.map(link => `<li>${link}</li>`).join('')) : '';
 }
 
 function relatedBand(title, items, className = '') {
@@ -375,13 +349,10 @@ function tourGallery(tour, lang) {
   if (!gallery?.length) return '';
   return `<section class="search-gallery">
     <h2>${escape(offerDetails.labels[lang].gallery)}</h2>
-    <div class="search-gallery-grid">${gallery.map(({ src, caption }) => {
-    const credit = photoCredit(src);
-    return `<figure>
+    <div class="search-gallery-grid">${gallery.map(({ src, caption }) => `<figure>
       <img src="${escape(src)}" alt="" ${photoDimensions(src)} loading="lazy" decoding="async" />
-      <figcaption>${escape(caption[lang])}${credit ? ` · ${credit}` : ''}</figcaption>
-    </figure>`;
-  }).join('')}</div>
+      <figcaption>${escape(caption[lang])}</figcaption>
+    </figure>`).join('')}</div>
   </section>`;
 }
 
@@ -447,8 +418,7 @@ function catalogPage(lang) {
   return page({ lang, path: 'tours', title: pack.catalog, description: pack.catalogMeta, photo: hero.src,
     body: `${destinationHero(hero)}
     ${introBand(`<h1>${escape(pack.catalog)}</h1><p class="search-lead">${escape(pack.catalogIntro)}</p>`, 'catalog')}
-    <div class="search-catalog-band"><div class="search-wrap search-cards">${cards}</div></div>
-    ${catalogPhotoCredits(tours.map(tour => ({ src: tour.photo, alt: tourHeroDescriptions[tour.id][lang] })), lang)}` });
+    <div class="search-catalog-band"><div class="search-wrap search-cards">${cards}</div></div>` });
 }
 
 function transferPage(lang) {
@@ -514,8 +484,7 @@ function offerCatalog(section, offers) {
     <div class="search-card-content"><h2>${escape(offer.title)}</h2><p>${escape(offer.description)}</p></div></a></article>`;
   }).join('\n');
   const body = `${destinationHero(hero)}${introBand(`<h1>${escape(labels.title)}</h1><p class="search-lead">${escape(labels.intro)}</p>`, 'catalog')}
-    <div class="search-catalog-band"><div class="search-wrap search-cards">${tiles}</div></div>
-    ${catalogPhotoCredits(offers.map(offer => ({ src: offerPhoto(offer), alt: offerPhotoDescriptions[offer.slug] })), lang)}`;
+    <div class="search-catalog-band"><div class="search-wrap search-cards">${tiles}</div></div>`;
   return page({ lang, path: section, title: labels.title, description: labels.intro,
     photo: hero.src, body, availableLanguages: russianOnly });
 }

@@ -71,16 +71,10 @@ export function transferHero({ content, media, lang, escape }) {
   </div></header>`;
 }
 
-function photoFigure(media, escape, className = '') {
-  const { credit } = media;
-  const linkedText = (label, href) => href ? `<a href="${escape(href)}">${escape(label)}</a>` : escape(label);
-  const adapted = credit?.adapted ?? /^CC (?:BY|BY-SA)\b/i.test(credit?.license || '');
-  const caption = credit
-    ? [linkedText(credit.label, credit.href), credit.license && linkedText(credit.license, credit.licenseHref), adapted && 'Размер и кадрирование адаптированы для сайта'].filter(Boolean).join(' · ')
-    : escape(media.caption || '');
+function photoFigure({ src, alt, caption }, escape, className = '') {
   return `<figure${className ? ` class="${className}"` : ''}>
-    <img src="${escape(media.src)}" alt="${escape(media.alt)}" loading="lazy" decoding="async" />${caption ? `
-    <figcaption>${caption}</figcaption>` : ''}
+    <img src="${escape(src)}" alt="${escape(alt)}" loading="lazy" decoding="async" />${caption ? `
+    <figcaption>${escape(caption)}</figcaption>` : ''}
   </figure>`;
 }
 
@@ -157,7 +151,7 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
     ].map(({ key, title, text, action, media }) => {
       const { hours, price } = transferAddons[key];
       return `<li>${media ? `
-          ${photoFigure(media, escape, 'search-addon-media')}` : ''}
+          ${photoFigure({ src: media.src, alt: media.alt }, escape, 'search-addon-media')}` : ''}
           <div class="search-addon-copy">
             <h3>${escape(title)}</h3>
             <p class="search-addon-rate"><strong>$${escape(price)}</strong> за машину · ${escape(hours)} часов</p>

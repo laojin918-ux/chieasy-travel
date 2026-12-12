@@ -1,27 +1,18 @@
 {
   "beijing": {
-    "src": "/assets/transfers/destinations/mutianyu-great-wall.jpg",
-    "alt": "Башни и каменная стена на участке Мутяньюй среди гор",
-    "credit": { "label": "xiquinhosilva · Wikimedia Commons", "href": "https://commons.wikimedia.org/wiki/File:67052-The-Great-Wall,_Mutianyu.jpg", "license": "CC BY 2.0", "licenseHref": "https://creativecommons.org/licenses/by/2.0/" }
+    "src": "/assets/transfers/destinations/public-mutianyu-great-wall.jpg",
+    "alt": "Великая Китайская стена на зелёных холмах Мутяньюй"
   },
   "shanghai": {
-    "src": "/assets/transfers/destinations/shanghai-disneyland.jpg",
-    "alt": "Сказочный замок в шанхайском Диснейленде",
-    "credit": { "label": "Jeremy Thompson · Wikimedia Commons", "href": "https://commons.wikimedia.org/wiki/File:Shanghai_disneyland_castle.jpg", "license": "CC BY 2.0", "licenseHref": "https://creativecommons.org/licenses/by/2.0/" }
+    "src": "/assets/transfers/destinations/public-shanghai-disneyland.jpg",
+    "alt": "Сказочный замок в шанхайском Диснейленде среди деревьев"
   },
   "shenzhen": {
-    "src": "/assets/transfers/destinations/guangzhou-pearl-river.jpg",
-    "alt": "Телебашня Гуанчжоу и огни на берегу Жемчужной реки",
-    "credit": { "label": "Azwari Nugraha · Wikimedia Commons", "href": "https://commons.wikimedia.org/wiki/File:Pearl_River_Guangzhou.jpg", "license": "CC BY 2.0", "licenseHref": "https://creativecommons.org/licenses/by/2.0/" }
+    "src": "/assets/transfers/destinations/public-guangzhou-pearl-river.jpg",
+    "alt": "Телебашня Гуанчжоу и вечерние огни вдоль Жемчужной реки"
   },
   "guangzhou": {
-    "src": "/assets/transfers/destinations/shenzhen-futian.jpg",
-    "alt": "Гражданский центр Шэньчжэня и деловой район Футянь с высоты парка Ляньхуашань",
-    "credit": { "label": "Pathfinbird · Wikimedia Commons", "href": "https://commons.wikimedia.org/wiki/File:Civic_Centre_and_Futian_CBD,_Shenzhen_-_20251227,_views_from_Lianhuashan_Park.jpg", "license": "CC BY-SA 4.0", "licenseHref": "https://creativecommons.org/licenses/by-sa/4.0/" }
-  },
-  "hangzhou": {
-    "src": "/assets/transfers/destinations/hangzhou-qingshan-lake.jpg",
-    "alt": "Утренний пейзаж озера Циншаньху в Ханчжоу",
-    "credit": { "label": "CatOnMars · Wikimedia Commons", "href": "https://commons.wikimedia.org/wiki/File:DSC_-_Qinshan_Lake.jpg", "license": "CC BY 4.0", "licenseHref": "https://creativecommons.org/licenses/by/4.0/" }
+    "src": "/assets/transfers/destinations/public-shenzhen-futian.jpg",
+    "alt": "Вечерние огни делового района Футянь в Шэньчжэне со стороны залива"
   }
 }

@@ -199,7 +199,7 @@ html { text-size-adjust: 100%; }
 .search-transfer-hero .search-button:is(:hover, :active) { background: var(--platinum-graphite, #393939); }
 .search-transfer-media { min-width: 0; width: 100%; margin: 0; }
 .search-transfer-media img { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 355px; object-fit: cover; background: #d7d7d7; }
-.search-transfer-media figcaption, .search-transfer-photos figcaption, .search-addon-media figcaption {
+.search-transfer-media figcaption, .search-transfer-photos figcaption {
   margin-top: 6px;
   color: var(--search-dim);
   font-size: .79rem;
@@ -218,10 +218,6 @@ html { text-size-adjust: 100%; }
 .search-addon-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(13px, 1.7vw, 22px); }
 .search-addon-media { margin: 0; min-width: 0; }
 .search-addon-media img { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 245px; object-fit: cover; background: #e4e4e4; }
-.search-addon-media figcaption { margin-inline: clamp(13px, 1.7vw, 22px); }
-@media (min-width: 681px) {
-  .search-addon-media figcaption { min-block-size: 2lh; }
-}
 .search-transfer-addons li p { margin: 8px 0 0; color: var(--search-dim); font-size: .9rem; }
 .search-transfer-addons .search-addon-rate { color: var(--search-text); }
 .search-addon-rate strong { font-size: 1.25rem; }
