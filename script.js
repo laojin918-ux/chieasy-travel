@@ -2122,6 +2122,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Экскурсия по Шэньчжэню с русскоязычным гидом',
       'Transfer from Bao’an Airport': 'Трансфер из аэропорта Баоань',
       'Airport Transfers': 'Трансферы',
+      'Itinerary (in Russian)': 'Смотреть программу',
+      'All itineraries (in Russian)': 'Все маршруты',
+      'Quick view': 'Краткий обзор',
     },
     es: {
       'Private trips in China': 'Viajes privados por China',
@@ -2131,6 +2134,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Visita privada por Shenzhen',
       'Transfer from Bao’an Airport': 'Traslado desde el aeropuerto de Bao’an',
       'Airport Transfers': 'Traslados',
+      'Itinerary (in Russian)': 'Itinerario (en ruso)',
+      'All itineraries (in Russian)': 'Todos los itinerarios (en ruso)',
+      'Quick view': 'Vista rápida',
     },
     pt: {
       'Private trips in China': 'Viagens privadas pela China',
@@ -2140,6 +2146,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Passeio privado por Shenzhen',
       'Transfer from Bao’an Airport': 'Transfer do aeroporto de Bao’an',
       'Airport Transfers': 'Transfers',
+      'Itinerary (in Russian)': 'Itinerário (em russo)',
+      'All itineraries (in Russian)': 'Todos os itinerários (em russo)',
+      'Quick view': 'Vista rápida',
     },
     cn: {
       'Private trips in China': '中国定制旅行',
@@ -2149,6 +2158,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': '深圳私人导览',
       'Transfer from Bao’an Airport': '宝安机场接送',
       'Airport Transfers': '机场接送',
+      'Itinerary (in Russian)': '查看行程（俄语）',
+      'All itineraries (in Russian)': '全部行程（俄语）',
+      'Quick view': '快速预览',
     }
   };
   Object.entries(SIGNATURE_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
@@ -2663,7 +2675,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeBookingTransferPrice = document.getElementById('routeBookingTransferPrice');
   const routeBookingWhatsApp = document.getElementById('routeBookingWhatsApp');
   const routeBookingSubmit = routeBookingForm?.querySelector('button[type="submit"]');
-  let directBookingTrigger = null;
+  let routeModalTrigger = null;
   let routeBookingSession = 0;
   let routeBookingPending = false;
 
@@ -2689,7 +2701,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!routeModal || !routeBookingForm) return;
     closeLegalModal();
     resetRouteBooking();
-    directBookingTrigger = trigger;
+    routeModalTrigger = trigger;
     const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
     const city = trigger.querySelector('.transfer-city-name');
     const tour = trigger.closest('.excursion-card')?.querySelector('h3');
@@ -2954,19 +2966,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function closeRouteModal() {
-    if (!routeModal) return;
+    if (!routeModal?.classList.contains('open')) return;
     routeModal.classList.remove('open', 'direct-booking');
     routeModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
-    if (directBookingTrigger) {
-      routeBookingSession += 1;
-      const trigger = directBookingTrigger;
-      directBookingTrigger = null;
-      if (trigger.isConnected) trigger.focus({ preventScroll: true });
-    }
+    routeBookingSession += 1;
+    const trigger = routeModalTrigger;
+    routeModalTrigger = null;
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
   }
 
-  function openRouteModal(routeKey) {
+  function openRouteModal(routeKey, trigger) {
     const data = routeDetails[routeKey];
     if (!routeModal || !data) return;
     const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
@@ -2982,8 +2992,9 @@ document.addEventListener('DOMContentLoaded', () => {
     closeLegalModal();
     routeModalTitle.textContent = routeTitle;
     routeModalText.textContent = copy.why;
+    const card = document.querySelector(`.route-card[data-route="${routeKey}"]`);
+    routeModalTrigger = trigger || card?.querySelector('[data-route-preview]');
     if (routeModalVisual) {
-      const card = document.querySelector(`.route-card[data-route="${routeKey}"]`);
       const cardImage = card?.style.getPropertyValue('--bg') || '';
       routeModalVisual.style.setProperty('--route-modal-bg', cardImage || 'linear-gradient(135deg,#2b1a12,#d84a2a)');
     }
@@ -3017,25 +3028,16 @@ document.addEventListener('DOMContentLoaded', () => {
     routeModal.classList.add('open');
     routeModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    applyLanguage(localStorage.getItem('chieasyLanguage') || 'en');
+    applyLanguage(activeLang);
+    const panel = routeModal.querySelector('[role="dialog"]');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll('.route-card[data-route]').forEach(card => {
-    card.setAttribute('aria-label', `Open ${card.querySelector('h3')?.textContent || 'route'} popular places`);
-  });
-
-  document.querySelectorAll('.route-grid').forEach(grid => {
-    grid.addEventListener('click', event => {
-      const card = event.target.closest('.route-card[data-route]');
-      if (!card || !grid.contains(card)) return;
-      openRouteModal(card.dataset.route);
-    });
-    grid.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      const card = event.target.closest('.route-card[data-route]');
-      if (!card || !grid.contains(card)) return;
-      event.preventDefault();
-      openRouteModal(card.dataset.route);
+  document.querySelectorAll('[data-route-preview]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.route-card[data-route]');
+      if (card) openRouteModal(card.dataset.route, button);
     });
   });
   document.querySelectorAll('[data-close-route-modal]').forEach(control => {
@@ -3082,7 +3084,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   routeModal?.addEventListener('keydown', event => {
-    if (event.key !== 'Tab' || !directBookingTrigger) return;
+    if (event.key !== 'Tab' || !routeModal.classList.contains('open')) return;
     const panel = routeModal.querySelector('[role="dialog"]');
     const focusable = [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)')]
       .filter(el => el.tabIndex >= 0 && el.getClientRects().length);
