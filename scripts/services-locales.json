@@ -1,0 +1,810 @@
+{
+  "en": {
+    "china-travel-consultation": {
+      "title": "China travel consultation",
+      "description": "A 45-minute online consultation on travelling in China. Discuss your itinerary, transport, where to stay, mobile connectivity and payments. €149.",
+      "intro": "In 45 minutes, we’ll review your China travel plans and work out what to arrange before you fly. The online consultation costs €149.",
+      "details": [
+        {
+          "heading": "Route and connections",
+          "text": "We’ll look at which cities fit your dates, where to allow time for travel and which neighbourhoods make convenient bases. If you’re starting in Shenzhen, we’ll discuss how it fits into your trip through southern China."
+        },
+        {
+          "heading": "Payments, connectivity and apps",
+          "text": "We’ll cover which apps to set up, how to use mobile payments, and what to arrange in advance for mobile service, hotels and transport."
+        },
+        {
+          "heading": "How to schedule your call",
+          "text": "Pay for the consultation via Stripe and message us on WhatsApp to choose a time. Full itinerary planning and individual arrangements are quoted separately."
+        }
+      ],
+      "ctaLabel": "Book the consultation via Stripe"
+    },
+    "custom-china-itinerary": {
+      "title": "Custom itinerary for China",
+      "description": "Plan a trip to China around your dates and budget. We’ll suggest an order for your cities, transport between stops, neighbourhoods to stay in and tours that fit your interests.",
+      "intro": "We’ll build an itinerary around your dates, pace and interests, with a start and end point, time in each city and practical ways to travel between stops. You can start in Shenzhen or include it in a trip through southern China.",
+      "details": [
+        {
+          "heading": "City order and travel time",
+          "text": "We’ll suggest an order for your stops, transport options between cities and areas to stay. We’ll allow time for connections and exploring on your own."
+        },
+        {
+          "heading": "Tours and local support",
+          "text": "We can suggest tours and activities on request. If you need tickets, hotels, drivers or help on the ground, we’ll discuss what our local partners can arrange."
+        },
+        {
+          "heading": "How pricing works",
+          "text": "Tell us your dates, destinations, group size, approximate budget and accommodation preferences. Pricing depends on the itinerary and the level of support you need."
+        }
+      ],
+      "ctaLabel": "Request a custom itinerary"
+    },
+    "private-driver-china": {
+      "title": "Private car and driver in China",
+      "description": "Request a car and driver for travel in Shenzhen or specific legs of your itinerary in China. Pricing is quoted on request.",
+      "intro": "If your itinerary involves several stops, we can help arrange a car and driver with a local partner. The service is suited to transport planned in advance in Shenzhen or other cities along your route.",
+      "details": [
+        {
+          "heading": "Trips we can discuss",
+          "text": "Request transport for part of a day or for several journeys between addresses. Send us the stops on your itinerary and any arrival deadlines."
+        },
+        {
+          "heading": "Choosing a vehicle",
+          "text": "Tell us the city, dates, number of passengers and amount of luggage. We’ll confirm vehicle availability, type, hours and price once we have your request."
+        }
+      ],
+      "ctaLabel": "Request a car and driver"
+    },
+    "helicopter-flights-china": {
+      "title": "Helicopter sightseeing in Zhangjiajie",
+      "description": "Ask about a sightseeing flight over Zhangjiajie. We’ll check dates, flight routes and conditions with the local operator.",
+      "intro": "We can check availability for a sightseeing flight over Zhangjiajie and help fit it into your trip through the mountains.",
+      "details": [
+        {
+          "heading": "How to add a flight",
+          "text": "Tell us when you’ll be in Zhangjiajie and how many people are interested. We’ll check available departures against your itinerary and confirm the meeting point with the operator."
+        },
+        {
+          "heading": "What we’ll confirm in advance",
+          "text": "Flights depend on suitable conditions and availability. We’ll confirm the route, duration, passenger restrictions and price once the operator responds."
+        }
+      ],
+      "ctaLabel": "Ask about available flights"
+    },
+    "private-boats-china": {
+      "title": "Private boat trips in China",
+      "description": "Private boat trips on the Li River near Yangshuo and evening cruises in Chinese cities. Options depend on your dates and group size.",
+      "intro": "We can help find a boat trip that fits your itinerary. Ask about a private boat among the karst peaks near Yangshuo or an evening city cruise, subject to availability on your dates.",
+      "details": [
+        {
+          "heading": "Karst scenery on the Li River",
+          "text": "If you’d like to see the mountains and riverbanks from the water, we’ll consider stretches around Guilin and Yangshuo. We’ll suggest a boarding time and location based on the rest of that day’s travel."
+        },
+        {
+          "heading": "Boat trip arrangements",
+          "text": "Tell us your city or region, preferred dates and times, and the number of guests. We’ll check the duration, boat type, price and bad-weather policy with the local operator."
+        }
+      ],
+      "ctaLabel": "Request a boat trip"
+    },
+    "hotels-china": {
+      "title": "Help choosing hotels in China",
+      "description": "Find hotels in China that suit your itinerary and budget. Explore convenient neighbourhoods in Shenzhen, boutique stays, upgraded rooms and mountain views.",
+      "intro": "We’ll suggest neighbourhoods and places to stay based on the stops on your trip. In Shenzhen, it helps to stay near the places you’ll visit most. In the countryside, we can look for a stay with a mountain or waterfall view.",
+      "details": [
+        {
+          "heading": "Where to stay",
+          "text": "In cities, we’ll consider transport links and the places you need to reach. For countryside trips, we’ll suggest options near your stops and viewpoints."
+        },
+        {
+          "heading": "What to include in your request",
+          "text": "Send dates, number of guests, nightly budget and any room requirements. Mention if breakfast, a particular view or easy access by road matters. We’ll check availability and prices for your dates."
+        }
+      ],
+      "ctaLabel": "Request hotel suggestions"
+    },
+    "event-logistics-china": {
+      "title": "Business visits and event logistics in China",
+      "description": "Coordinate business visits, private dinners, shoots and group arrivals in Shenzhen and other Chinese cities through local partners.",
+      "intro": "We can help plan the programme and transport for a business or group trip. Ask about coordinating visits, a private dinner or a shoot in Shenzhen or another city on your itinerary.",
+      "details": [
+        {
+          "heading": "Itinerary and group transport",
+          "text": "We’ll take account of meeting addresses, travel time between them and when participants arrive. If you need on-site support, we’ll confirm what local partners can handle."
+        },
+        {
+          "heading": "What to send for a quote",
+          "text": "Tell us the city, dates, group size, format and preferred venues. We’ll discuss an initial plan, availability and pricing once we have your request."
+        }
+      ],
+      "ctaLabel": "Discuss your visit"
+    },
+    "china-travel-experiences": {
+      "title": "Activities and unusual excursions in China",
+      "description": "Add horse riding in Inner Mongolia, a sunrise outing or a visit to a scenic spot for photography to your itinerary.",
+      "intro": "We can suggest an activity that fits your trip. Ask about riding, a sunrise outing or a location for photography or filming. Options depend on the region, season and availability from local partners.",
+      "details": [
+        {
+          "heading": "Nature and scenic trips",
+          "text": "Ask about horse riding in Inner Mongolia. For other destinations, we can suggest sunrise and filming locations based on travel time and your itinerary."
+        },
+        {
+          "heading": "How to add an activity to your trip",
+          "text": "Tell us which cities you’ll visit, your dates and who’s travelling. We’ll check how the activity would fit and confirm the price and conditions for taking part."
+        }
+      ],
+      "ctaLabel": "Ask about available activities"
+    },
+    "waterfall-hotels-china": {
+      "title": "Hotels near waterfalls and cliffs in China",
+      "description": "Find hotels with views of waterfalls, cliffs or mountain valleys. Discuss location, room category and access with Chieasy Travel.",
+      "intro": "We look for unusual places to stay that fit your itinerary, whether that’s near a waterfall, among cliffs or overlooking a mountain valley.",
+      "details": [
+        {
+          "heading": "What to consider when choosing a hotel",
+          "text": "Send your dates, number of guests, budget and essential room requirements. We’ll discuss what matters most, such as a view from the room, access to trails or easy arrival by road."
+        },
+        {
+          "heading": "Fitting the stay into your itinerary",
+          "text": "We’ll consider the hotel’s location in relation to your activities and the next leg of your trip. We’ll check room availability, actual views and prices for your dates."
+        }
+      ],
+      "ctaLabel": "Request hotel suggestions"
+    },
+    "inner-mongolia-horse-riding": {
+      "title": "Horse riding in the grasslands of Inner Mongolia",
+      "description": "Ask about horse riding, a stop at a yurt and a grassland excursion. Options are based on your dates and the group’s riding experience.",
+      "intro": "Add a grassland trip to your China itinerary. We’ll coordinate horse riding, a stop at a yurt and sunset viewpoints with local partners.",
+      "details": [
+        {
+          "heading": "Riding pace",
+          "text": "Tell us how much time you have and whether you’ve ridden before. We’ll suggest an available option for your group and confirm participation requirements with the organiser."
+        },
+        {
+          "heading": "When to go",
+          "text": "Tell us your travel date and where you plan to depart from. Riding availability and the order of stops depend on the season and local conditions."
+        }
+      ],
+      "ctaLabel": "Request a horse ride"
+    },
+    "yangshuo-river-boat": {
+      "title": "Private boat trip in Yangshuo",
+      "description": "A boat trip through the karst peaks around Yangshuo. Discuss the route, departure time and group size with Chieasy Travel.",
+      "intro": "With a local partner, we can arrange a private boat trip through the karst scenery of Yangshuo as a separate stop on your trip.",
+      "details": [
+        {
+          "heading": "Route on the water",
+          "text": "We’ll discuss the best places to start and finish and how the trip fits with your other stops in Yangshuo. The boat type and stretch of river depend on available options."
+        },
+        {
+          "heading": "What to tell us",
+          "text": "Send the date, group size, where you’ll stay and how much time you can set aside. We’ll check availability and the price once we have your request."
+        }
+      ],
+      "ctaLabel": "Request a boat trip"
+    },
+    "chongqing-night-views": {
+      "title": "Chongqing at night with viewpoints and photo stops",
+      "description": "Plan an evening route through Chongqing with neon streets, city panoramas and stops for night photography.",
+      "intro": "We’ll suggest an evening route for sightseeing and photography, with viewpoints, neon-lit streets and panoramas of Chongqing’s layered cityscape.",
+      "details": [
+        {
+          "heading": "Sightseeing or photography",
+          "text": "Tell us whether you’d prefer a relaxed walk or several stops for photos. That will help us choose the order of stops and how long to spend at each."
+        },
+        {
+          "heading": "How to get started",
+          "text": "Send your date, hotel area and group size. We’ll discuss where to start, available viewpoints and the trip arrangements."
+        }
+      ],
+      "ctaLabel": "Request an evening itinerary"
+    }
+  },
+  "es": {
+    "china-travel-consultation": {
+      "title": "Consulta para tu viaje a China",
+      "description": "Consulta en línea de 45 minutos sobre tu viaje a China. Hablaremos del itinerario, el transporte, las zonas donde alojarse, la conexión móvil y los pagos. 149 €.",
+      "intro": "En 45 minutos revisaremos tu plan de viaje a China y veremos qué conviene resolver antes de volar. La consulta en línea cuesta 149 €.",
+      "details": [
+        {
+          "heading": "Itinerario y conexiones",
+          "text": "Veremos qué ciudades caben en tus fechas, cuánto tiempo reservar para los traslados y en qué zonas conviene alojarse. Si empiezas en Shenzhen, hablaremos de cómo encajar la ciudad en el recorrido por el sur de China."
+        },
+        {
+          "heading": "Pagos, conexión móvil y aplicaciones",
+          "text": "Hablaremos de las aplicaciones que conviene instalar, los pagos con el móvil y los aspectos de conectividad, alojamiento y transporte que puedes organizar antes de viajar."
+        },
+        {
+          "heading": "Cómo concertar la llamada",
+          "text": "Paga la consulta a través de Stripe y escríbenos por WhatsApp para elegir la hora. La planificación completa del itinerario y la coordinación de servicios individuales se presupuestan por separado."
+        }
+      ],
+      "ctaLabel": "Reservar la consulta con Stripe"
+    },
+    "custom-china-itinerary": {
+      "title": "Itinerario a medida por China",
+      "description": "Planifica tu viaje a China según tus fechas y presupuesto. Te sugerimos el orden de las ciudades, los traslados, las zonas donde alojarte y excursiones que se ajusten a tus intereses.",
+      "intro": "Diseñaremos un itinerario que se adapte a tus fechas, ritmo e intereses. Veremos dónde empezar y terminar el viaje, cuánto tiempo pasar en cada ciudad y cómo conectar las paradas. Shenzhen puede ser tu primera ciudad o una parada en un recorrido por el sur de China.",
+      "details": [
+        {
+          "heading": "Orden de las ciudades y tiempos de viaje",
+          "text": "Te propondremos un orden para las paradas, opciones de traslado y zonas donde alojarte. Tendremos en cuenta los tiempos de conexión y los paseos por tu cuenta."
+        },
+        {
+          "heading": "Excursiones y apoyo local",
+          "text": "Podemos sugerirte excursiones y actividades a petición. Si necesitas entradas, hoteles, conductores o ayuda en destino, veremos qué pueden organizar nuestros colaboradores locales."
+        },
+        {
+          "heading": "Cómo se calcula el precio",
+          "text": "Indica las fechas, ciudades, número de viajeros, presupuesto aproximado y categoría de alojamiento que buscas. El precio depende del itinerario y del grado de apoyo que necesites."
+        }
+      ],
+      "ctaLabel": "Solicitar un itinerario a medida"
+    },
+    "private-driver-china": {
+      "title": "Vehículo con conductor privado en China",
+      "description": "Solicita un vehículo con conductor para moverte por Shenzhen o cubrir tramos concretos de tu itinerario en China. Precio bajo consulta.",
+      "intro": "Si tu recorrido incluye varias paradas, podemos ayudarte a coordinar un vehículo con conductor a través de colaboradores locales. El servicio está pensado para desplazamientos previstos de antemano en Shenzhen y otras ciudades de tu itinerario.",
+      "details": [
+        {
+          "heading": "Qué desplazamientos puedes consultar",
+          "text": "Puedes pedir transporte para parte del día o varios traslados entre direcciones. Envíanos el plan de visitas, las paradas y las horas a las que necesitas llegar."
+        },
+        {
+          "heading": "Cómo elegir el vehículo",
+          "text": "Indica la ciudad, las fechas, el número de pasajeros y la cantidad de equipaje. Confirmaremos la disponibilidad, el tipo de vehículo, las horas de servicio y el precio tras recibir tu solicitud."
+        }
+      ],
+      "ctaLabel": "Solicitar un vehículo con conductor"
+    },
+    "helicopter-flights-china": {
+      "title": "Vuelo panorámico en helicóptero sobre Zhangjiajie",
+      "description": "Consulta un vuelo panorámico en Zhangjiajie. Verificaremos las fechas, el recorrido y las condiciones con el operador local.",
+      "intro": "Podemos consultar la disponibilidad de un vuelo panorámico en Zhangjiajie y ayudarte a incorporarlo a tu recorrido por la zona montañosa.",
+      "details": [
+        {
+          "heading": "Cómo añadir un vuelo al itinerario",
+          "text": "Indícanos cuándo estarás en Zhangjiajie y cuántas personas quieren volar. Compararemos las salidas disponibles con tu plan y confirmaremos el punto de encuentro con el operador."
+        },
+        {
+          "heading": "Qué se confirma de antemano",
+          "text": "El vuelo está sujeto a condiciones adecuadas y plazas disponibles. Confirmaremos el recorrido, la duración, las restricciones para pasajeros y el precio cuando responda el operador."
+        }
+      ],
+      "ctaLabel": "Consultar vuelos disponibles"
+    },
+    "private-boats-china": {
+      "title": "Paseos privados en barco en China",
+      "description": "Paseos privados en barco por el río Li cerca de Yangshuo y recorridos nocturnos en ciudades de China. Opciones según las fechas y el número de viajeros.",
+      "intro": "Buscaremos un paseo en barco que encaje en tu itinerario. Puedes pedir un barco privado entre las montañas kársticas de Yangshuo o un paseo nocturno por una ciudad, según la disponibilidad en tus fechas.",
+      "details": [
+        {
+          "heading": "Paisaje kárstico del río Li",
+          "text": "Si quieres ver las montañas y las orillas desde el agua, consideraremos los tramos entre Guilin y Yangshuo. Propondremos la hora y el punto de embarque en función de los demás desplazamientos del día."
+        },
+        {
+          "heading": "Condiciones del paseo",
+          "text": "Indica la ciudad o región, las fechas, los horarios que te convienen y el número de personas. Consultaremos con el operador la duración, el tipo de barco, el precio y las condiciones si hace mal tiempo."
+        }
+      ],
+      "ctaLabel": "Solicitar un paseo en barco"
+    },
+    "hotels-china": {
+      "title": "Selección de hoteles para tu viaje a China",
+      "description": "Elige hoteles en China según tu itinerario y presupuesto. Zonas prácticas de Shenzhen, hoteles boutique, habitaciones de categoría superior y vistas a la montaña.",
+      "intro": "Te sugeriremos zonas y alojamientos según las paradas previstas. En Shenzhen, conviene alojarse cerca de los sitios que más vas a visitar. En la naturaleza, podemos buscar una estancia con vistas a las montañas o cascadas.",
+      "details": [
+        {
+          "heading": "Dónde alojarte",
+          "text": "En las ciudades tendremos en cuenta las conexiones de transporte y los lugares que necesitas visitar. En la naturaleza, buscaremos opciones cerca de tus paradas y miradores."
+        },
+        {
+          "heading": "Qué incluir en tu solicitud",
+          "text": "Envía las fechas, el número de viajeros, el presupuesto por noche y los requisitos de la habitación. Dinos si te importan el desayuno, unas vistas concretas o el fácil acceso por carretera. Consultaremos la disponibilidad y el precio para tus fechas."
+        }
+      ],
+      "ctaLabel": "Solicitar recomendaciones de hoteles"
+    },
+    "event-logistics-china": {
+      "title": "Organización de visitas de negocios y eventos en China",
+      "description": "Coordinación de visitas de negocios, cenas privadas, rodajes y llegadas de grupos en Shenzhen y otras ciudades de China con colaboradores locales.",
+      "intro": "Podemos ayudarte a coordinar el programa y los desplazamientos de un viaje de negocios o en grupo. Consulta la coordinación de visitas, una cena privada o un rodaje en Shenzhen u otras ciudades de tu recorrido.",
+      "details": [
+        {
+          "heading": "Programa y transporte de los participantes",
+          "text": "Tendremos en cuenta las direcciones de las reuniones, el tiempo entre ellas y la llegada de los participantes. Si necesitas apoyo en destino, consultaremos qué tareas pueden asumir nuestros colaboradores locales."
+        },
+        {
+          "heading": "Qué enviar para recibir un presupuesto",
+          "text": "Indica la ciudad, las fechas, el número de participantes, el formato y los espacios que prefieres. A partir de tu solicitud, veremos el plan inicial, la disponibilidad y el coste."
+        }
+      ],
+      "ctaLabel": "Consultar la organización de una visita"
+    },
+    "china-travel-experiences": {
+      "title": "Actividades y excursiones diferentes en China",
+      "description": "Añade un paseo a caballo en Mongolia Interior, una salida al amanecer o una visita a un mirador para hacer fotos a tu itinerario.",
+      "intro": "Te sugeriremos una actividad que encaje en tu itinerario por China. Podemos hablar de un paseo a caballo, una salida al amanecer o lugares para fotografiar o grabar. Las opciones dependen de la región, la temporada y la disponibilidad de los colaboradores locales.",
+      "details": [
+        {
+          "heading": "Naturaleza y rutas panorámicas",
+          "text": "Puedes consultar un paseo a caballo en Mongolia Interior. Para otros destinos, propondremos lugares adecuados para ver el amanecer o hacer fotos y vídeos, teniendo en cuenta los desplazamientos y el tiempo disponible."
+        },
+        {
+          "heading": "Cómo añadir una actividad al viaje",
+          "text": "Cuéntanos qué ciudades visitarás, las fechas y quién viaja contigo. Veremos cómo encajar la actividad en el programa y confirmaremos el precio y los requisitos de participación."
+        }
+      ],
+      "ctaLabel": "Consultar actividades disponibles"
+    },
+    "waterfall-hotels-china": {
+      "title": "Hoteles junto a cascadas y acantilados en China",
+      "description": "Busca hoteles en China con vistas a cascadas, acantilados y valles de montaña. Consulta la zona, el tipo de habitación y el acceso con Chieasy Travel.",
+      "intro": "Buscamos alojamientos singulares donde encajen en tu itinerario, ya sea junto a una cascada, entre acantilados o con vistas a un valle de montaña.",
+      "details": [
+        {
+          "heading": "Qué valorar al elegir hotel",
+          "text": "Envíanos las fechas, el número de huéspedes, el presupuesto y lo que necesitas en la habitación. Veremos qué importa más para el viaje, como las vistas desde la habitación, la cercanía a los senderos o un acceso cómodo por carretera."
+        },
+        {
+          "heading": "Cómo encajar el hotel en el itinerario",
+          "text": "Compararemos la ubicación del hotel con las actividades previstas y el siguiente traslado. Para las fechas elegidas consultaremos la disponibilidad, las vistas reales y el precio."
+        }
+      ],
+      "ctaLabel": "Solicitar recomendaciones de hoteles"
+    },
+    "inner-mongolia-horse-riding": {
+      "title": "Paseo a caballo por las estepas de Mongolia Interior",
+      "description": "Consulta un paseo a caballo, una parada en una yurta y un recorrido por la estepa. Buscaremos un plan en Mongolia Interior según las fechas y la experiencia del grupo.",
+      "intro": "Añade una visita a la estepa a tu itinerario por China. Con colaboradores locales, coordinaremos un paseo a caballo, una parada en una yurta y lugares para ver el atardecer.",
+      "details": [
+        {
+          "heading": "Ritmo del paseo",
+          "text": "Cuéntanos de cuánto tiempo dispones y si ya has montado a caballo. Buscaremos una opción disponible para tu grupo y consultaremos los requisitos con el organizador."
+        },
+        {
+          "heading": "Cuándo viajar",
+          "text": "Indícanos la fecha y desde qué ciudad saldrás. La disponibilidad de los paseos y el orden de las paradas dependen de la temporada y de las condiciones locales."
+        }
+      ],
+      "ctaLabel": "Solicitar un paseo a caballo"
+    },
+    "yangshuo-river-boat": {
+      "title": "Paseo privado en barco en Yangshuo",
+      "description": "Un paseo en barco entre las montañas kársticas de Yangshuo. Consulta el recorrido, la hora de salida y el tamaño del grupo con Chieasy Travel.",
+      "intro": "Podemos organizar un paseo en barco privado entre las montañas kársticas de Yangshuo a través de un colaborador local. Puedes añadirlo como una parada más de tu viaje.",
+      "details": [
+        {
+          "heading": "Recorrido por el río",
+          "text": "Veremos dónde conviene empezar y terminar el paseo y cómo combinarlo con tus otras paradas en Yangshuo. El tipo de embarcación y el tramo del río dependen de las opciones disponibles."
+        },
+        {
+          "heading": "Qué datos necesitamos",
+          "text": "Indica la fecha, el número de personas, dónde te alojarás y cuánto tiempo quieres dedicar al paseo. Consultaremos la disponibilidad y el precio después de recibir tu solicitud."
+        }
+      ],
+      "ctaLabel": "Solicitar un paseo en barco"
+    },
+    "chongqing-night-views": {
+      "title": "Chongqing de noche entre miradores y paradas fotográficas",
+      "description": "Planea un recorrido nocturno por Chongqing con calles iluminadas, vistas de la ciudad y paradas para hacer fotos de noche.",
+      "intro": "Te propondremos un itinerario nocturno para pasear y hacer fotos en Chongqing, con miradores, calles de neón y vistas de la ciudad a distintos niveles.",
+      "details": [
+        {
+          "heading": "Paseo o sesión de fotos",
+          "text": "Cuéntanos si prefieres un paseo tranquilo o varias paradas para hacer fotos. Así podremos organizar el orden y el tiempo en cada lugar."
+        },
+        {
+          "heading": "Cómo empezar",
+          "text": "Indica la fecha, la zona del hotel y el número de participantes. Veremos dónde empezar, qué miradores están disponibles y las condiciones del recorrido."
+        }
+      ],
+      "ctaLabel": "Solicitar un itinerario nocturno"
+    }
+  },
+  "pt": {
+    "china-travel-consultation": {
+      "title": "Consultoria para a sua viagem à China",
+      "description": "Consulta online de 45 minutos sobre a sua viagem à China. Converse sobre o itinerário, os transportes, as zonas de alojamento, a rede móvel e os pagamentos. 149 €.",
+      "intro": "Em 45 minutos, revemos o seu plano de viagem à China e identificamos o que convém tratar antes de voar. A consulta online custa 149 €.",
+      "details": [
+        {
+          "heading": "Percurso e ligações",
+          "text": "Vemos que cidades pode visitar nas datas disponíveis, quanto tempo reservar para as deslocações e em que zonas lhe convém ficar. Se começar em Shenzhen, analisamos como integrar a cidade na viagem pelo sul da China."
+        },
+        {
+          "heading": "Pagamentos, rede móvel e aplicações",
+          "text": "Falamos das aplicações a instalar, dos pagamentos pelo telemóvel e do que pode preparar antes de viajar em matéria de rede móvel, alojamento e transportes."
+        },
+        {
+          "heading": "Como marcar a chamada",
+          "text": "Pague a consulta através da Stripe e envie-nos uma mensagem pelo WhatsApp para escolher a hora. O planeamento integral do itinerário e a organização de serviços individuais são orçamentados à parte."
+        }
+      ],
+      "ctaLabel": "Marcar a consulta através da Stripe"
+    },
+    "custom-china-itinerary": {
+      "title": "Roteiro à medida pela China",
+      "description": "Planeie uma viagem à China de acordo com as suas datas e orçamento. Sugerimos a ordem das cidades, as deslocações, as zonas de alojamento e visitas de acordo com os seus interesses.",
+      "intro": "Criamos um roteiro ao seu ritmo, com base nas suas datas e interesses. Pensamos onde começar e terminar a viagem, quanto tempo passar em cada cidade e como ligar as paragens. Pode começar em Shenzhen ou incluí-la numa viagem pelo sul da China.",
+      "details": [
+        {
+          "heading": "Ordem das cidades e tempo de viagem",
+          "text": "Sugerimos uma ordem para as paragens, meios de transporte entre cidades e zonas onde ficar. Contamos com o tempo de ligação e com momentos para passear por sua conta."
+        },
+        {
+          "heading": "Visitas e apoio local",
+          "text": "Podemos sugerir visitas e atividades a pedido. Se precisar de bilhetes, hotéis, motoristas ou apoio no destino, vemos o que os parceiros locais podem organizar."
+        },
+        {
+          "heading": "Como calculamos o preço",
+          "text": "Indique as datas, as cidades, o número de viajantes, o orçamento aproximado e a categoria de alojamento pretendida. O preço depende do percurso e do apoio de que precisar."
+        }
+      ],
+      "ctaLabel": "Pedir um roteiro à medida"
+    },
+    "private-driver-china": {
+      "title": "Viagens na China com carro e motorista privado",
+      "description": "Peça um carro com motorista para deslocações em Shenzhen ou em troços definidos do seu percurso pela China. Preço mediante pedido.",
+      "intro": "Se tem várias paragens programadas, podemos ajudar a combinar um carro com motorista através de parceiros locais. O serviço destina-se a deslocações planeadas em Shenzhen e noutras cidades do seu roteiro.",
+      "details": [
+        {
+          "heading": "Que deslocações pode pedir",
+          "text": "Pode pedir transporte para parte do dia ou para várias deslocações entre moradas. Envie o plano de visitas, as paragens e as horas a que precisa de chegar."
+        },
+        {
+          "heading": "Como escolher o veículo",
+          "text": "Indique a cidade, as datas, o número de passageiros e a quantidade de bagagem. Confirmamos a disponibilidade, o tipo de veículo, o horário e o preço após recebermos o pedido."
+        }
+      ],
+      "ctaLabel": "Pedir um carro com motorista"
+    },
+    "helicopter-flights-china": {
+      "title": "Voo panorâmico de helicóptero sobre Zhangjiajie",
+      "description": "Consulte a possibilidade de um voo panorâmico em Zhangjiajie. Confirmamos as datas disponíveis, o percurso e as condições com o operador local.",
+      "intro": "Podemos verificar a disponibilidade de um voo panorâmico em Zhangjiajie e ajudar a incluí-lo na sua viagem pela região montanhosa.",
+      "details": [
+        {
+          "heading": "Como incluir um voo na viagem",
+          "text": "Diga-nos em que datas estará em Zhangjiajie e quantas pessoas querem voar. Cruzamos as partidas disponíveis com o seu roteiro e confirmamos o ponto de encontro com o operador."
+        },
+        {
+          "heading": "O que confirmamos antecipadamente",
+          "text": "O voo depende de condições adequadas e de lugares disponíveis. Confirmamos o percurso, a duração, as restrições para passageiros e o preço após a resposta do operador."
+        }
+      ],
+      "ctaLabel": "Consultar os voos disponíveis"
+    },
+    "private-boats-china": {
+      "title": "Passeios privados de barco na China",
+      "description": "Passeios privados de barco no rio Li, perto de Yangshuo, e passeios noturnos em cidades chinesas. As opções variam consoante as datas e o número de pessoas.",
+      "intro": "Ajudamos a encontrar um passeio de barco que encaixe no seu roteiro. Pode consultar um barco privado entre as montanhas cársicas de Yangshuo ou um passeio noturno numa cidade, conforme a disponibilidade nas suas datas.",
+      "details": [
+        {
+          "heading": "Paisagem cársica do rio Li",
+          "text": "Se quiser ver as montanhas e as margens a partir da água, avaliamos troços na região de Guilin e Yangshuo. Sugerimos a hora e o local de embarque de acordo com as restantes deslocações do dia."
+        },
+        {
+          "heading": "Condições do passeio",
+          "text": "Indique a cidade ou região, as datas, o número de pessoas e o horário pretendido. Confirmamos a duração, o tipo de barco, o preço e as condições em caso de mau tempo com o operador local."
+        }
+      ],
+      "ctaLabel": "Pedir um passeio de barco"
+    },
+    "hotels-china": {
+      "title": "Seleção de hotéis para viajar pela China",
+      "description": "Encontre hotéis na China adequados ao seu roteiro e orçamento. Zonas práticas em Shenzhen, hotéis boutique, quartos de categoria superior e vistas para a montanha.",
+      "intro": "Sugerimos zonas e opções de alojamento de acordo com as paragens. Em Shenzhen, convém escolher um hotel perto das principais visitas. Na natureza, pode fazer sentido uma estadia com vista para as montanhas ou cascatas.",
+      "details": [
+        {
+          "heading": "Onde ficar",
+          "text": "Na cidade, consideramos as ligações de transporte e os locais que precisa de visitar. Em zonas naturais, sugerimos alojamento perto das paragens e dos miradouros do seu percurso."
+        },
+        {
+          "heading": "O que indicar no pedido",
+          "text": "Envie as datas, o número de hóspedes, o orçamento por noite e os requisitos do quarto. Diga se valoriza o pequeno-almoço, uma vista específica ou o acesso fácil por estrada. Consultamos a disponibilidade e o preço para as datas pretendidas."
+        }
+      ],
+      "ctaLabel": "Pedir sugestões de hotéis"
+    },
+    "event-logistics-china": {
+      "title": "Organização de visitas de negócios e eventos na China",
+      "description": "Coordenação de visitas de negócios, jantares privados, filmagens e chegadas de grupos em Shenzhen e noutras cidades chinesas através de parceiros locais.",
+      "intro": "Ajudamos a coordenar o programa e as deslocações de uma viagem de negócios ou de grupo. Pode pedir ajuda com visitas, um jantar privado ou filmagens em Shenzhen ou noutras cidades do roteiro.",
+      "details": [
+        {
+          "heading": "Programa e transporte dos participantes",
+          "text": "Consideramos as moradas das reuniões, o tempo entre elas e a ordem de chegada dos participantes. Se precisar de apoio no local, confirmamos que tarefas os parceiros locais podem assumir."
+        },
+        {
+          "heading": "O que enviar para pedir um orçamento",
+          "text": "Indique a cidade, as datas, o número de participantes, o formato e os espaços pretendidos. A partir do seu pedido, discutimos um plano inicial, a disponibilidade e o preço."
+        }
+      ],
+      "ctaLabel": "Falar sobre a organização da visita"
+    },
+    "china-travel-experiences": {
+      "title": "Atividades e experiências fora do habitual na China",
+      "description": "Acrescente à viagem um passeio a cavalo na Mongólia Interior, uma saída ao nascer do sol ou uma visita a um local panorâmico para fotografar.",
+      "intro": "Sugerimos uma atividade que se ajuste ao seu roteiro pela China. Podemos falar de um passeio a cavalo, uma saída ao amanhecer ou locais para fotografar e filmar. As opções dependem da região, da estação e da disponibilidade dos parceiros locais.",
+      "details": [
+        {
+          "heading": "Natureza e percursos panorâmicos",
+          "text": "Pode consultar um passeio a cavalo na Mongólia Interior. Para outros destinos, sugerimos locais para ver o nascer do sol ou filmar, tendo em conta as deslocações e o tempo disponível."
+        },
+        {
+          "heading": "Como acrescentar uma atividade à viagem",
+          "text": "Diga-nos que cidades vai visitar, as datas e quem viaja consigo. Vemos como encaixar a atividade no programa e confirmamos o preço e as condições de participação."
+        }
+      ],
+      "ctaLabel": "Consultar as atividades disponíveis"
+    },
+    "waterfall-hotels-china": {
+      "title": "Hotéis junto a cascatas e escarpas na China",
+      "description": "Encontre hotéis com vista para cascatas, escarpas e vales de montanha. Fale com a Chieasy Travel sobre a zona, a categoria do quarto e o acesso.",
+      "intro": "Procuramos alojamentos invulgares quando fazem sentido para o seu itinerário, junto a uma cascata, entre escarpas ou sobre um vale de montanha.",
+      "details": [
+        {
+          "heading": "O que considerar na escolha do hotel",
+          "text": "Envie as datas, o número de hóspedes, o orçamento e os requisitos essenciais do quarto. Falamos do que mais importa na viagem, como a vista, a proximidade de trilhos ou o acesso por estrada."
+        },
+        {
+          "heading": "Como encaixar o hotel no roteiro",
+          "text": "Comparamos a localização do hotel com as atividades previstas e a deslocação seguinte. Para as suas datas, consultamos os quartos disponíveis, a vista efetiva e o preço."
+        }
+      ],
+      "ctaLabel": "Pedir sugestões de hotéis"
+    },
+    "inner-mongolia-horse-riding": {
+      "title": "Passeio a cavalo nas estepes da Mongólia Interior",
+      "description": "Consulte um passeio a cavalo, uma paragem numa iurta e um percurso pela estepe. Procuramos opções na Mongólia Interior de acordo com as datas e a experiência dos participantes.",
+      "intro": "Acrescente uma visita à estepe ao seu roteiro pela China. Com parceiros locais, coordenamos um passeio a cavalo, uma paragem numa iurta e locais para ver o pôr do sol.",
+      "details": [
+        {
+          "heading": "Ritmo do passeio",
+          "text": "Diga-nos quanto tempo tem e se já andou a cavalo. Procuramos uma opção disponível para o seu grupo e confirmamos as condições de participação com o organizador."
+        },
+        {
+          "heading": "Quando ir",
+          "text": "Indique a data da viagem e a cidade de partida. A disponibilidade do passeio e a ordem das paragens dependem da estação e das condições locais."
+        }
+      ],
+      "ctaLabel": "Pedir um passeio a cavalo"
+    },
+    "yangshuo-river-boat": {
+      "title": "Passeio privado de barco em Yangshuo",
+      "description": "Passeio de barco entre as montanhas cársicas de Yangshuo. Fale com a Chieasy Travel sobre o percurso, a hora de partida e o tamanho do grupo.",
+      "intro": "Podemos organizar um passeio de barco privado na paisagem cársica de Yangshuo através de um parceiro local. Pode incluí-lo como uma paragem independente na viagem.",
+      "details": [
+        {
+          "heading": "Percurso no rio",
+          "text": "Vemos onde é mais prático começar e terminar e como combinar o passeio com as restantes paragens em Yangshuo. O tipo de barco e o troço do rio dependem das opções disponíveis."
+        },
+        {
+          "heading": "O que nos deve indicar",
+          "text": "Envie a data, o número de pessoas, onde fica alojado e quanto tempo quer reservar. Consultamos a disponibilidade e o preço depois de recebermos o pedido."
+        }
+      ],
+      "ctaLabel": "Pedir um passeio de barco"
+    },
+    "chongqing-night-views": {
+      "title": "Chongqing à noite com miradouros e paragens para fotografar",
+      "description": "Planeie um percurso noturno em Chongqing por ruas iluminadas, panoramas urbanos e locais para fotografar à noite.",
+      "intro": "Sugerimos um percurso noturno para passear e fotografar em Chongqing, com miradouros, ruas de néon e vistas sobre a cidade a vários níveis.",
+      "details": [
+        {
+          "heading": "Passeio ou fotografia",
+          "text": "Diga-nos se prefere um passeio tranquilo ou várias paragens para tirar fotografias. Assim, podemos escolher a ordem e o tempo a passar em cada local."
+        },
+        {
+          "heading": "Como começar",
+          "text": "Indique a data, a zona do hotel e o número de pessoas. Combinamos o início do percurso, as vistas disponíveis e as condições da visita."
+        }
+      ],
+      "ctaLabel": "Pedir um roteiro noturno"
+    }
+  },
+  "cn": {
+    "china-travel-consultation": {
+      "title": "中国旅行行前咨询",
+      "description": "45 分钟线上咨询，和我们一起梳理中国旅行的路线、交通、住宿区域、手机联网和支付方式。费用为 149 欧元。",
+      "intro": "用 45 分钟梳理你的中国旅行计划，明确出发前需要落实的事项。线上咨询费用为 149 欧元。",
+      "details": [
+        {
+          "heading": "行程与中转",
+          "text": "我们会根据你的出行日期，讨论哪些城市来得及去、需要预留多少交通时间，以及住在哪片区域更方便。如果从深圳出发，也会讨论如何把深圳纳入华南行程。"
+        },
+        {
+          "heading": "支付、联网和常用应用",
+          "text": "我们会讨论应该提前安装哪些应用、如何使用手机支付，以及通信、酒店和交通方面有哪些事项适合提前安排。"
+        },
+        {
+          "heading": "如何预约通话",
+          "text": "通过 Stripe 支付咨询费，再通过 WhatsApp 联系我们选择通话时间。完整行程规划及单项服务另行报价。"
+        }
+      ],
+      "ctaLabel": "通过 Stripe 预约咨询"
+    },
+    "custom-china-itinerary": {
+      "title": "中国定制旅行路线",
+      "description": "根据出行日期和预算规划中国之旅。我们会建议城市游览顺序、城际交通、住宿区域，以及符合你兴趣的游览项目。",
+      "intro": "我们会根据日期、旅行节奏和兴趣设计路线，安排起点、终点、各城市停留时间及不同站点之间的交通。你可以从深圳出发，也可以把深圳安排为华南行程中的一站。",
+      "details": [
+        {
+          "heading": "城市顺序与交通时间",
+          "text": "我们会提供游览顺序、城际交通和住宿区域的建议，并为换乘及自由游览留出时间。"
+        },
+        {
+          "heading": "游览与当地协助",
+          "text": "我们可以按需推荐游览项目和活动。如需门票、酒店、司机或当地协助，我们会和你讨论合作伙伴可以安排哪些事项。"
+        },
+        {
+          "heading": "费用如何计算",
+          "text": "请在申请中注明出行日期、城市、人数、大致预算及住宿要求。费用取决于行程和所需服务。"
+        }
+      ],
+      "ctaLabel": "申请定制行程"
+    },
+    "private-driver-china": {
+      "title": "中国包车及司机服务",
+      "description": "可申请深圳市内或中国行程中特定路段的包车及司机服务。费用根据需求报价。",
+      "intro": "如果行程有多个停靠点，我们可以通过当地合作伙伴协助安排车辆和司机。该服务适用于深圳及行程中其他城市内提前规划好的出行。",
+      "details": [
+        {
+          "heading": "可安排哪些用车需求",
+          "text": "可以咨询部分时段用车或多个地址之间的接送。请发送访问计划、停靠地点及需要抵达的时间。"
+        },
+        {
+          "heading": "如何选择车辆",
+          "text": "请注明城市、日期、乘客人数和行李数量。收到申请后，我们会确认车辆是否可用，并沟通车型、服务时间和费用。"
+        }
+      ],
+      "ctaLabel": "申请包车及司机服务"
+    },
+    "helicopter-flights-china": {
+      "title": "张家界直升机观光",
+      "description": "咨询张家界直升机观光。我们会向当地运营方确认可选日期、飞行路线和参加条件。",
+      "intro": "我们可以查询张家界直升机观光是否有位，并协助把飞行安排到你的山区行程中。",
+      "details": [
+        {
+          "heading": "如何把飞行加入行程",
+          "text": "请告知在张家界停留的日期以及参加人数。我们会将可用班次与你的行程核对，并向运营方确认集合地点。"
+        },
+        {
+          "heading": "出发前需要确认什么",
+          "text": "飞行需具备适宜条件，且视座位情况而定。飞行路线、时长、乘客限制及费用在运营方回复后确认。"
+        }
+      ],
+      "ctaLabel": "查询可选航班"
+    },
+    "private-boats-china": {
+      "title": "中国私人游船体验",
+      "description": "可咨询阳朔一带的漓江私人游船及中国城市的夜间水上游览。按出行日期和人数选择。",
+      "intro": "我们可以协助挑选适合你行程的水上游览，如阳朔喀斯特群山间的私人游船，或城市夜间游船。具体安排视所选日期的供应情况而定。",
+      "details": [
+        {
+          "heading": "从水上欣赏漓江山水",
+          "text": "如果想从水上看山峰和沿岸风景，我们会考虑桂林和阳朔一带的河段。登船时间和地点会结合当天的其他交通安排来选。"
+        },
+        {
+          "heading": "游船安排与条件",
+          "text": "请注明城市或地区、意向日期和时间以及人数。我们会向当地运营方确认时长、船型、费用及遇到恶劣天气时的安排。"
+        }
+      ],
+      "ctaLabel": "申请游船体验"
+    },
+    "hotels-china": {
+      "title": "中国旅行酒店推荐",
+      "description": "根据路线和预算挑选中国的酒店。可咨询深圳住宿区域、精品酒店、更高房型以及山景住宿。",
+      "intro": "我们会根据行程中的停留点推荐住宿区域和酒店。到深圳可选离主要活动地点较近的酒店，前往自然景区时也可考虑住在能看到群山或瀑布的地方。",
+      "details": [
+        {
+          "heading": "住在哪里更方便",
+          "text": "在城市里，我们会考虑交通和你计划前往的地点。在自然景区，我们会推荐离行程停靠点和观景点较近的住宿。"
+        },
+        {
+          "heading": "申请时需要提供什么",
+          "text": "请告知入住日期、人数、每晚预算和房间要求。若看重早餐、特定景观或车辆进出便利，也请一并说明。空房及价格按所选日期查询。"
+        }
+      ],
+      "ctaLabel": "申请酒店推荐"
+    },
+    "event-logistics-china": {
+      "title": "中国商务访问与活动协调",
+      "description": "通过当地合作伙伴，协助协调深圳及中国其他城市的商务访问、私人晚宴、拍摄及团体抵达。",
+      "intro": "我们可以协助制定商务或团体旅行的活动和交通安排。如行程涉及深圳或其他城市，可以咨询访问、私人晚宴或拍摄相关协调服务。",
+      "details": [
+        {
+          "heading": "活动安排与团队交通",
+          "text": "我们会考虑各会面地址、场地间的交通时间和成员的抵达安排。如需现场协助，我们会确认当地合作伙伴可以负责哪些工作。"
+        },
+        {
+          "heading": "申请报价所需信息",
+          "text": "请注明城市、日期、参加人数、活动形式和意向场地。我们会根据需求讨论初步安排、档期和费用。"
+        }
+      ],
+      "ctaLabel": "咨询访问安排"
+    },
+    "china-travel-experiences": {
+      "title": "中国特色活动与体验",
+      "description": "在行程中加入内蒙古骑马、日出之旅，或安排适合拍摄的观景地点。",
+      "intro": "我们会根据你的中国旅行路线推荐合适的活动，如骑马、观日出或前往适合拍照和拍摄视频的地点。具体选项取决于地区、季节及当地合作伙伴的安排。",
+      "details": [
+        {
+          "heading": "自然风光与观景路线",
+          "text": "在内蒙古可以咨询骑马。其他目的地可根据路程和行程时间，选择适合看日出或拍摄的地方。"
+        },
+        {
+          "heading": "如何把活动加入行程",
+          "text": "请告知计划前往的城市、日期和同行成员。我们会考虑如何把活动安排到行程中，并确认费用和参与条件。"
+        }
+      ],
+      "ctaLabel": "查询可选活动"
+    },
+    "waterfall-hotels-china": {
+      "title": "中国瀑布和悬崖边的酒店",
+      "description": "挑选看得见瀑布、悬崖或山谷的酒店。可与 Chieasy Travel 沟通住宿位置、房型及交通。",
+      "intro": "如果符合行程，我们会推荐有特色的住宿，如瀑布边、悬崖间或可俯瞰山谷的酒店。",
+      "details": [
+        {
+          "heading": "挑选酒店时要确认什么",
+          "text": "请告诉我们出行日期、入住人数、预算和房型要求。可以一起权衡你更看重什么，例如房间景观、离步道的距离或乘车抵达是否方便。"
+        },
+        {
+          "heading": "如何把酒店纳入行程",
+          "text": "我们会结合当天的游览计划及下一段车程考虑酒店位置。房间是否有空、实际景观和价格按所选日期核实。"
+        }
+      ],
+      "ctaLabel": "申请酒店推荐"
+    },
+    "inner-mongolia-horse-riding": {
+      "title": "内蒙古草原骑马",
+      "description": "咨询草原骑马、蒙古包停留和草原路线。可根据日期及同行者的骑马经验选择内蒙古的活动方案。",
+      "intro": "把草原之行加入中国旅行路线。我们会与当地合作伙伴协调骑马、蒙古包停留和适合看日落的地点。",
+      "details": [
+        {
+          "heading": "骑行节奏",
+          "text": "请告知有多少时间，以及是否有骑马经验。我们会根据团队情况选择有位的方案，并向组织方确认参加条件。"
+        },
+        {
+          "heading": "什么时候出发",
+          "text": "请告知出行日期和计划出发的城市。骑马活动及停靠顺序取决于季节和当地情况。"
+        }
+      ],
+      "ctaLabel": "申请骑马体验"
+    },
+    "yangshuo-river-boat": {
+      "title": "阳朔私人游船",
+      "description": "乘船游览阳朔一带的喀斯特群山。可与 Chieasy Travel 沟通路线、出发时间和人数。",
+      "intro": "我们可以通过当地合作伙伴安排阳朔喀斯特群山间的私人游船。你可以把它作为旅途中的一站。",
+      "details": [
+        {
+          "heading": "水上路线",
+          "text": "我们会讨论从哪里出发、在哪里结束，以及如何与阳朔的其他行程衔接。船型及游览河段视可用选项而定。"
+        },
+        {
+          "heading": "请提供哪些信息",
+          "text": "请告知日期、人数、住宿地点及愿意留给游船的时间。收到申请后会确认是否有位及费用。"
+        }
+      ],
+      "ctaLabel": "申请游船体验"
+    },
+    "chongqing-night-views": {
+      "title": "重庆夜景观景点与摄影路线",
+      "description": "规划重庆夜游路线，走访霓虹街道、俯瞰城市全景，并安排夜景摄影停靠点。",
+      "intro": "我们会推荐一条适合散步和拍摄的重庆夜间路线，安排观景点、霓虹灯照亮的街道以及立体城市的全景。",
+      "details": [
+        {
+          "heading": "散步还是拍摄",
+          "text": "请告诉我们你想悠闲地逛城市，还是想去几个点拍照。我们会据此确定停靠顺序和每处停留时间。"
+        },
+        {
+          "heading": "如何开始",
+          "text": "请注明日期、酒店所在区域和人数。我们会沟通出发地点、可前往的观景点及行程条件。"
+        }
+      ],
+      "ctaLabel": "申请夜游路线"
+    }
+  }
+}

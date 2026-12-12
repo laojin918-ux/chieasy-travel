@@ -66,7 +66,7 @@ function rootPath(url) {
   return /^(?:assets\/|\.\/assets\/|style\.css(?:[?#]|$)|script\.js(?:[?#]|$)|favicon\.ico(?:[?#]|$))/.test(url) ? `/${url.replace(/^\.\//, '')}` : url;
 }
 
-function translateHome(html, lang, copy, transferRoundTrips) {
+function translateHome(html, lang, copy, transferRoundTrips, routePreviews) {
   const locale = LOCALES[lang];
   const address = SITE_URL + locale.path;
   const prefix = locale.path.slice(0, -1);
@@ -77,13 +77,17 @@ function translateHome(html, lang, copy, transferRoundTrips) {
   const stack = [];
   const metadata = copy.metadata[lang];
   const alternates = [ALTERNATES, ...Object.values(LOCALES).map(({ path, tag }) => `  <link rel="alternate" hreflang="${tag}" href="${SITE_URL}${path}" />`), `  <link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`, ALTERNATES].join('\n');
+  const previews = routePreviews?.[lang];
+  const previewData = previews && !['en', 'ru'].includes(lang)
+    ? `  <script type="application/json" id="localized-route-previews">${JSON.stringify(previews).replace(/</g, '\\u003c')}</script>\n`
+    : '';
 
   const source = html.replace(/^\s*<!-- home language alternates -->[^]*?<!-- home language alternates -->\r?\n/gm, '');
   return [...source.matchAll(TOKENS)].map(([token, rawElement]) => {
     const closing = /^<\/([\w-]+)/.exec(token);
     if (closing) {
       const frame = stack.pop();
-      if (closing[1] === 'head') return `  ${alternates}\n${token}`;
+      if (closing[1] === 'head') return `  ${alternates}\n${previewData}${token}`;
       if (frame?.name === closing[1] && frame.outputName !== frame.name) return `</${frame.outputName}>`;
       return token;
     }
@@ -178,6 +182,6 @@ function translateHome(html, lang, copy, transferRoundTrips) {
   }).join('');
 }
 
-export function localizeHomePages({ html, copy, transferRoundTrips }) {
-  return Object.entries(LOCALES).map(([lang, { path }]) => [path, translateHome(html, lang, copy, transferRoundTrips)]);
+export function localizeHomePages({ html, copy, transferRoundTrips, routePreviews }) {
+  return Object.entries(LOCALES).map(([lang, { path }]) => [path, translateHome(html, lang, copy, transferRoundTrips, routePreviews)]);
 }
