@@ -66,7 +66,7 @@ function rootPath(url) {
   return /^(?:assets\/|\.\/assets\/|style\.css(?:[?#]|$)|script\.js(?:[?#]|$)|favicon\.ico(?:[?#]|$))/.test(url) ? `/${url.replace(/^\.\//, '')}` : url;
 }
 
-function translateHome(html, lang, copy) {
+function translateHome(html, lang, copy, transferRoundTrips) {
   const locale = LOCALES[lang];
   const address = SITE_URL + locale.path;
   const prefix = locale.path.slice(0, -1);
@@ -114,6 +114,7 @@ function translateHome(html, lang, copy) {
     if (name === 'html') Object.assign(changes, { lang: locale.tag, 'data-home-locale': lang });
     if (name === 'link' && attrs.rel === 'canonical') changes.href = address;
     if (name === 'input' && attrs.name === 'page-language') changes.value = locale.tag;
+    if (attrs['data-transfer-id']) changes['data-transfer-round-trip'] = transferRoundTrips[attrs['data-transfer-id']][lang];
     if (name === 'meta') {
       const value = {
         description: metadata.description,
@@ -177,7 +178,7 @@ function translateHome(html, lang, copy) {
   }).join('');
 }
 
-export function localizeHomePages({ html, client }) {
+export function localizeHomePages({ html, client, transferRoundTrips }) {
   const copy = dictionary(client);
-  return Object.entries(LOCALES).map(([lang, { path }]) => [path, translateHome(html, lang, copy)]);
+  return Object.entries(LOCALES).map(([lang, { path }]) => [path, translateHome(html, lang, copy, transferRoundTrips)]);
 }

@@ -13,15 +13,7 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-const nearbyExamples = {
-  shenzhen: 'Дапэнская крепость или побережье Цзяочанвэй',
-  shanghai: 'старинный город на каналах Чжуцзяцзяо',
-  guangzhou: 'старинный город Шавань в районе Паньюй',
-  chengdu: 'Дуцзянъянь',
-  hangzhou: 'озеро Циншаньху',
-};
-
-export function renderCityTransferPages({ transfers, transferRate, transferAddons, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
+export function renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -62,7 +54,7 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
     if (tour) nextLinks.unshift([pathFor(lang, `tours/${tour[0]}`), tour[1]]);
     if (id === 'wuxi') nextLinks.unshift([pathFor(lang, cityTransferPath('suzhou')), 'Трансфер из Шофана в Сучжоу']);
     const related = nextLinks.map(([href, label]) => `<li><a href="${href}">${escape(label)}<span aria-hidden="true">→</span></a></li>`).join('');
-    const example = nearbyExamples[id];
+    const roundTripTitle = [info.name, transferRoundTrips[id][lang], info.name].join(' → ');
     const addonOffers = [
       {
         key: 'driver-day',
@@ -72,10 +64,8 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
       },
       {
         key: 'sightseeing-round-trip',
-        title: id === 'beijing' ? 'К Великой Китайской стене и обратно' : 'Поездка к достопримечательности и обратно',
-        text: id === 'beijing'
-          ? 'Выберите Мутяньюй или Бадалин. Водитель привезёт вас из отеля, подождёт во время прогулки и отвезёт обратно.'
-          : `Водитель отвезёт вас к выбранному месту, дождётся окончания прогулки и отвезёт обратно.${example ? ` Пример направления — ${example}.` : ''}`,
+        title: roundTripTitle,
+        text: 'Частная поездка с водителем туда и обратно. Согласуем адрес подачи, остановку и время возвращения.',
         action: 'Добавить поездку',
       },
     ].map(({ key, title, text, action }) => {

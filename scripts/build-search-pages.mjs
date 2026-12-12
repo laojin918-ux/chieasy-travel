@@ -26,7 +26,7 @@ const tourSlugs = {
   133382: 'zhangjiajie-four-day-tour',
 };
 
-const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile] = await Promise.all([
+const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile, transferRoundTripFile] = await Promise.all([
   readFile(join(site, 'index.html'), 'utf8'),
   readFile(join(site, 'script.js'), 'utf8'),
   readFile(join(scriptsDir, 'search-copy.json'), 'utf8'),
@@ -34,6 +34,7 @@ const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile] = a
   readFile(join(scriptsDir, 'routes-ru.json'), 'utf8'),
   readFile(join(scriptsDir, 'services-ru.json'), 'utf8'),
   readFile(join(scriptsDir, 'offer-details.json'), 'utf8'),
+  readFile(join(scriptsDir, 'transfer-round-trips.json'), 'utf8'),
 ]);
 const copy = JSON.parse(copyFile);
 const shenzhenGuide = JSON.parse(guideFile);
@@ -100,6 +101,16 @@ if (tours.length !== Object.keys(tourSlugs).length) throw new Error('Tour slugs 
 const transfers = [...home.matchAll(/<button[^>]*class="transfer-city"[^>]*data-transfer-id="([a-z0-9-]+)"[^>]*>[\s\S]*?<span class="transfer-city-name">([^<]+)<\/span>[\s\S]*?<\/button>/g)]
   .map(([, id, label]) => ({ id, label: text(label) }));
 if (!transfers.length || new Set(transfers.map(city => city.id)).size !== transfers.length) throw new Error('Transfer IDs should be present and unique');
+const roundTripLocales = ['ru', 'en', 'es', 'pt', 'cn'];
+const roundTripDestinations = JSON.parse(transferRoundTripFile);
+const transferRoundTrips = Object.fromEntries(transfers.map(({ id }) => {
+  const names = roundTripDestinations[id];
+  if (!Array.isArray(names) || names.length !== roundTripLocales.length || names.some(name => typeof name !== 'string' || !name.trim())) {
+    throw new Error(`Missing translated round-trip destination for ${id}`);
+  }
+  return [id, Object.fromEntries(roundTripLocales.map((lang, index) => [lang, names[index]]))];
+}));
+if (Object.keys(roundTripDestinations).length !== transfers.length) throw new Error('Round-trip destinations should match the transfer cities');
 const transferRate = classText(home, 'p', 'transfer-rate');
 const transferAddons = Object.fromEntries([...home.matchAll(/value="(driver-day|sightseeing-round-trip)" data-price-usd="(\d+)" data-duration-hours="(\d+)"/g)]
   .map(([, id, price, hours]) => [id, { price, hours }]));
@@ -397,7 +408,7 @@ function offerCatalog(section, offers) {
     photo: offers.find(offer => offer.photo)?.photo || '/assets/chieasy-logo.jpg', body, availableLanguages: russianOnly });
 }
 
-const pages = localizeHomePages({ html: home, client });
+const pages = localizeHomePages({ html: home, client, transferRoundTrips });
 for (const lang of codes) {
   pages.push([pathFor(lang, 'tours'), catalogPage(lang)], [pathFor(lang, 'airport-transfers'), transferPage(lang)]);
   for (const tour of tours) pages.push([tourPath(lang, tour), tourPage(tour, lang)]);
@@ -407,7 +418,7 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {

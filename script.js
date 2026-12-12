@@ -1924,9 +1924,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Optional transfer services": "Дополнительные услуги к трансферу",
       "Driver for a day": "Автомобиль с водителем на день",
       "8 hours in the city in a sedan or minivan.": "8 часов поездок по городу на седане или минивэне.",
-      "Private sightseeing round trip": "Поездка к достопримечательности и обратно",
-      "8 hours for a private round trip to a nearby destination.": "8 часов на индивидуальную поездку к достопримечательности поблизости и обратно.",
-      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 часов на индивидуальную поездку из Пекина к Великой Китайской стене на участке Мутяньюй или Бадалин и обратно.",
+      "Private round trip": "Индивидуальная поездка туда и обратно",
+      "8 hours with a private driver.": "8 часов на автомобиле с водителем.",
       "+US$300 per vehicle": "+$300 за машину",
       "+US$525 per vehicle": "+$525 за машину",
       "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Укажите желаемые даты и адреса для этих услуг в поле с деталями трансфера выше. Подтвердим доступность и согласуем маршрут до бронирования.",
@@ -2023,9 +2022,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Optional transfer services": "Servicios opcionales del traslado",
       "Driver for a day": "Vehículo con conductor por un día",
       "8 hours in the city in a sedan or minivan.": "8 horas por la ciudad en un sedán o un monovolumen.",
-      "Private sightseeing round trip": "Viaje privado de ida y vuelta",
-      "8 hours for a private round trip to a nearby destination.": "8 horas para una visita privada de ida y vuelta a un lugar cercano.",
-      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 horas para ir desde Pekín a la Gran Muralla en Mutianyu o Badaling y volver en un vehículo privado.",
+      "Private round trip": "Viaje privado de ida y vuelta",
+      "8 hours with a private driver.": "8 horas en un vehículo con conductor privado.",
       "+US$300 per vehicle": "+300 USD por vehículo",
       "+US$525 per vehicle": "+525 USD por vehículo",
       "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indica las fechas y direcciones que prefieras para estos servicios en los detalles del traslado, más arriba. Confirmaremos la disponibilidad y el itinerario antes de la reserva.",
@@ -2058,9 +2056,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Optional transfer services": "Serviços opcionais do transfer",
       "Driver for a day": "Veículo com motorista por um dia",
       "8 hours in the city in a sedan or minivan.": "8 horas na cidade num sedan ou monovolume.",
-      "Private sightseeing round trip": "Viagem privada de ida e volta",
-      "8 hours for a private round trip to a nearby destination.": "8 horas para uma viagem privada de ida e volta a um destino próximo.",
-      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 horas para ir de Pequim à Grande Muralha em Mutianyu ou Badaling e regressar num veículo privado.",
+      "Private round trip": "Viagem privada de ida e volta",
+      "8 hours with a private driver.": "8 horas em veículo com motorista privado.",
       "+US$300 per vehicle": "+300 USD por veículo",
       "+US$525 per vehicle": "+525 USD por veículo",
       "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indique as datas e moradas que prefere para estes serviços nos detalhes do transfer acima. Confirmaremos a disponibilidade e o percurso antes da reserva.",
@@ -2092,9 +2089,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Optional transfer services": "接机可选服务",
       "Driver for a day": "市内包车一天",
       "8 hours in the city in a sedan or minivan.": "在市内提供 8 小时包车服务，车型为轿车或商务车。",
-      "Private sightseeing round trip": "景点专车往返",
-      "8 hours for a private round trip to a nearby destination.": "提供 8 小时包车，往返附近的景点。",
-      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "提供 8 小时包车，从北京往返慕田峪长城或八达岭长城。",
+      "Private round trip": "往返包车",
+      "8 hours with a private driver.": "8 小时包车，配专属司机。",
       "+US$300 per vehicle": "每车加 300 美元",
       "+US$525 per vehicle": "每车加 525 美元",
       "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "请在上方接机详情中填写这些服务的期望日期和地址。预订前，我们会与您确认是否有车及行程路线。",
@@ -2766,7 +2762,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeBookingTransferPrice = document.getElementById('routeBookingTransferPrice');
   const routeBookingTransferAddons = document.getElementById('routeBookingTransferAddons');
   const transferAddons = [...(routeBookingTransferAddons?.querySelectorAll('input[type="checkbox"]') || [])];
-  const transferRoundTripDescriptions = routeBookingTransferAddons?.querySelectorAll('[data-transfer-round-trip]');
+  const routeBookingRoundTrip = document.getElementById('routeBookingRoundTrip');
   const routeBookingWhatsApp = document.getElementById('routeBookingWhatsApp');
   const routeBookingSubmit = routeBookingForm?.querySelector('button[type="submit"]');
   let routeModalTrigger = null;
@@ -2804,7 +2800,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const city = trigger.querySelector('.transfer-city-name');
     const tour = trigger.closest('.excursion-card');
     const isTransfer = Boolean(city);
-    const title = isTransfer ? `${translateString('Airport transfer', activeLang)} · ${city.textContent.trim()}` : tour?.querySelector('h3')?.textContent.trim();
+    const cityName = city?.textContent.trim();
+    const title = isTransfer ? `${translateString('Airport transfer', activeLang)} · ${cityName}` : tour?.querySelector('h3')?.textContent.trim();
     routeModalTitle.textContent = title;
     routeBookingRoute.value = trigger.dataset.bookingLabel;
     routeBookingForm.elements.namedItem('product-type').value = isTransfer ? 'transfer' : 'tour';
@@ -2818,8 +2815,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isTransfer && routeBookingTransferAddons) {
       routeBookingTransferAddons.hidden = false;
       routeBookingTransferAddons.disabled = false;
-      const description = trigger.dataset.transferId === 'beijing' ? 'beijing' : 'other';
-      transferRoundTripDescriptions.forEach(item => { item.hidden = item.dataset.transferRoundTrip !== description; });
+      const destination = trigger.dataset.transferRoundTrip;
+      if (routeBookingRoundTrip) {
+        routeBookingRoundTrip.textContent = destination ? [cityName, destination, cityName].join(' → ') : translateString('Private round trip', activeLang);
+      }
       const addon = transferAddons.find(input => input.value === preselectedAddon);
       if (addon) addon.checked = true;
     }
@@ -3176,7 +3175,10 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.set('form-name', 'route-booking-request');
       const selectedAddons = transferAddons.filter(input => formData.get(input.name) === input.value);
       if (selectedAddons.length) {
-        const services = selectedAddons.map(input => `${input.value} (US$${input.dataset.priceUsd})`).join(', ');
+        const services = selectedAddons.map(input => {
+          const label = input.value === 'sightseeing-round-trip' ? routeBookingRoundTrip?.textContent || input.value : translateString('Driver for a day', lang);
+          return `${label} (US$${input.dataset.priceUsd})`;
+        }).join(', ');
         const summary = `${translateString('Optional transfer services', lang)}: ${services}`;
         formData.set('transfer-details', [formData.get('transfer-details')?.trim(), summary].filter(Boolean).join('\n'));
       }
