@@ -1,0 +1,82 @@
+{
+  "labels": {
+    "en": { "nav": "Travel services", "format": "Format", "duration": "Duration", "group": "Group size", "language": "Tour language", "russian": "Russian", "gallery": "Photos from the destination", "included": "Included", "extra": "Paid separately", "terms": "Booking terms", "refund": "Refund policy", "view": "View tour", "requested": "We confirm availability and details after your request." },
+    "ru": { "nav": "Услуги для путешествия", "format": "Формат", "duration": "Продолжительность", "group": "Участники", "language": "Язык экскурсии", "russian": "Русский", "gallery": "Фотографии направления", "included": "Входит в стоимость", "extra": "Оплачивается отдельно", "terms": "Публичная оферта", "refund": "Условия возврата", "view": "Смотреть экскурсию", "requested": "Подтвердим доступность и детали после заявки." },
+    "es": { "nav": "Servicios de viaje", "format": "Formato", "duration": "Duración", "group": "Tamaño del grupo", "language": "Idioma del tour", "russian": "Ruso", "gallery": "Fotos del destino", "included": "Incluido", "extra": "Se paga por separado", "terms": "Condiciones de reserva (en inglés)", "refund": "Política de reembolso (en inglés)", "view": "Ver excursión", "requested": "Confirmaremos la disponibilidad y los detalles tras recibir tu solicitud." },
+    "pt": { "nav": "Serviços de viagem", "format": "Formato", "duration": "Duração", "group": "Tamanho do grupo", "language": "Idioma da visita", "russian": "Russo", "gallery": "Fotografias do destino", "included": "Incluído", "extra": "Pago à parte", "terms": "Condições de reserva (em inglês)", "refund": "Política de reembolso (em inglês)", "view": "Ver excursão", "requested": "Confirmaremos a disponibilidade e os pormenores após recebermos o seu pedido." },
+    "cn": { "nav": "旅行服务", "format": "行程形式", "duration": "行程时间", "group": "人数", "language": "导览语言", "russian": "俄语", "gallery": "目的地照片", "included": "费用包含", "extra": "另行支付", "terms": "预订条款（英语）", "refund": "退款政策（英语）", "view": "查看行程", "requested": "收到申请后，我们会确认名额及行程细节。" }
+  },
+  "costs": {
+    "127432": {
+      "extra": { "en": "Optional observation deck admission and lunch.", "ru": "Посещение смотровой площадки и обед, по желанию.", "es": "Entrada al mirador y almuerzo opcionales.", "pt": "Entrada no miradouro e almoço, opcionais.", "cn": "观景台门票和午餐为自选项目。" }
+    },
+    "134396": {
+      "extra": { "en": "Lunch, the optional cable car and any paid exhibitions.", "ru": "Обед, канатная дорога по желанию и платные выставки.", "es": "Almuerzo, teleférico opcional y exposiciones de pago.", "pt": "Almoço, teleférico opcional e exposições pagas.", "cn": "午餐、可选缆车及收费展览。" }
+    },
+    "133345": {
+      "included": { "en": "Drinking water.", "ru": "Питьевая вода.", "es": "Agua potable.", "pt": "Água potável.", "cn": "饮用水。" },
+      "extra": { "en": "Museum tickets, the optional Canton Tower observation deck and meals.", "ru": "Билеты в музеи, подъём на Кантонскую башню по желанию и питание.", "es": "Entradas a museos, mirador opcional de la Torre de Cantón y comidas.", "pt": "Bilhetes de museu, miradouro opcional da Torre de Cantão e refeições.", "cn": "博物馆门票、可选的广州塔观景台门票和餐饮。" }
+    },
+    "133640": {
+      "extra": { "en": "Bamboo rafting, attraction tickets and optional evening show.", "ru": "Бамбуковые плоты, билеты на достопримечательности и вечернее шоу по желанию.", "es": "Paseo en balsa de bambú, entradas y espectáculo nocturno opcional.", "pt": "Passeio de jangada de bambu, bilhetes e espetáculo noturno opcional.", "cn": "竹筏、景点门票及可选的夜间演出。" }
+    },
+    "133644": {
+      "included": { "en": "Drinking water during the trip.", "ru": "Питьевая вода во время поездки.", "es": "Agua potable durante la excursión.", "pt": "Água potável durante a excursão.", "cn": "行程中的饮用水。" },
+      "extra": { "en": "Optional boat rides, paid attractions, tea tasting and meals.", "ru": "Прогулка на лодке по желанию, платные достопримечательности, дегустация чая и питание.", "es": "Paseo opcional en barco, atracciones de pago, cata de té y comidas.", "pt": "Passeio opcional de barco, atrações pagas, prova de chá e refeições.", "cn": "可选游船、收费景点、茶品鉴和餐饮。" }
+    },
+    "133382": {
+      "included": { "en": "Guide and vehicle with driver.", "ru": "Гид и автомобиль с водителем.", "es": "Guía y vehículo con conductor.", "pt": "Guia e veículo com motorista.", "cn": "导游和带司机的车辆。" },
+      "extra": { "en": "Accommodation, meals, attraction tickets and shows.", "ru": "Проживание, питание, входные билеты и билеты на шоу.", "es": "Alojamiento, comidas y entradas a atracciones y espectáculos.", "pt": "Alojamento, refeições e bilhetes para atrações e espetáculos.", "cn": "住宿、餐饮、景点门票及演出票。" }
+    }
+  },
+  "photos": {
+    "/assets/editorial/destinations/public-beijing-forbidden-city.jpg": {"size": [1280, 853]},
+    "/assets/editorial/destinations/public-furong-waterfall.jpg": {"size": [787, 1050]},
+    "/assets/editorial/destinations/public-hangzhou-west-lake.jpg": {"size": [1280, 853]},
+    "/assets/editorial/destinations/hong-kong-victoria-harbour.jpg": {"size": [1280, 853]},
+    "/assets/editorial/destinations/public-huangguoshu-waterfall.jpg": {"size": [1280, 853]},
+    "/assets/editorial/destinations/public-huangshan-sunrise.jpg": {"size": [1440, 960]},
+    "/assets/editorial/destinations/huashan-north-peak.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/public-jinshanling-great-wall.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/shanghai-bund.jpg": {"size": [1280, 570]},
+    "/assets/editorial/destinations/public-shenzhen-bay-night.jpg": {"size": [1440, 755]},
+    "/assets/editorial/destinations/public-shenzhen-shekou-sea-world.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/public-tianmen-mountain.jpg": {"size": [700, 1050]},
+    "/assets/editorial/destinations/public-inner-mongolia-horses.jpg": {"size": [1440, 960]},
+    "/assets/editorial/destinations/public-yangshuo-li-river.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/yangshuo-li-river-cruise.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/yangshuo-li-river.jpg": {"size": [1280, 960]},
+    "/assets/editorial/destinations/yangshuo-yulong-river.jpg": {"size": [1280, 960]},
+    "/assets/excursions/133345.jpg": {"size": [900, 563]},
+    "/assets/excursions/134396.jpg": {"size": [900, 563]},
+    "/assets/images/addon-event-logistics.jpg": {"size": [3928, 2617]},
+    "/assets/images/addon-helicopter-flights.png": {"size": [2606, 1352]},
+    "/assets/images/addon-signature-stays.jpg": {"size": [1320, 1741]},
+    "/assets/images/chongqing-after-dark.jpg": {"size": [1600, 1065]},
+    "/assets/images/content-creator-route.jpg": {"size": [1080, 1620]},
+    "/assets/images/cyber-china-chongqing.jpg": {"size": [800, 450]},
+    "/assets/images/founder-interview.jpg": {"size": [2200, 1465]},
+    "/assets/images/gastro-tour-food.jpeg": {"size": [1200, 800]},
+    "/assets/images/inner-mongolia-escape.jpg": {"size": [1200, 800]},
+    "/assets/images/inside-shenzhen-founder.jpg": {"size": [1320, 770]},
+    "/assets/images/tianmen-mountain-.jpeg": {"size": [669, 335]},
+    "/assets/images/xinjiang-road-trip.jpg": {"size": [1320, 660]},
+    "/assets/images/yangshuo-river.jpg": {"size": [1200, 799]},
+    "/assets/images/yunnan-explorer.jpeg": {"size": [2048, 1367]},
+    "/assets/images/zhangjiajie1.webp": {"size": [1267, 844]},
+    "/assets/transfers/vehicle-24.jpg": {"size": [1200, 730]}
+  },
+  "galleries": {
+    "127432": [
+      {"src": "/assets/images/inside-shenzhen-founder.jpg", "caption": {"en": "Ilya on the Shenzhen waterfront at sunset", "ru": "Илья на набережной Шэньчжэня на закате", "es": "Ilya junto al agua en Shenzhen al atardecer", "pt": "Ilya junto à água em Shenzhen ao pôr do sol", "cn": "夕阳下的深圳滨水区与伊利亚"}}
+    ],
+    "133640": [
+      {"src": "/assets/editorial/destinations/yangshuo-yulong-river.jpg", "caption": {"en": "Mist over the Yulong River in Yangshuo", "ru": "Туман над рекой Юйлун в Яншо", "es": "Niebla sobre el río Yulong, Yangshuo", "pt": "Névoa sobre o rio Yulong, em Yangshuo", "cn": "薄雾中的阳朔遇龙河"}},
+      {"src": "/assets/editorial/destinations/yangshuo-li-river.jpg", "caption": {"en": "Karst peaks by the Li River in Yangshuo County", "ru": "Карстовые горы у реки Ли в уезде Яншо", "es": "Montañas kársticas junto al río Li, en el condado de Yangshuo", "pt": "Montanhas cársicas junto ao rio Li, no condado de Yangshuo", "cn": "阳朔县漓江畔的喀斯特山峰"}}
+    ],
+    "133382": [
+      {"src": "/assets/images/zhangjiajie1.webp", "caption": {"en": "Sandstone pillars in Zhangjiajie", "ru": "Каменные столбы Чжанцзяцзе", "es": "Pilares de arenisca en Zhangjiajie", "pt": "Pilares de arenito em Zhangjiajie", "cn": "张家界的砂岩峰柱"}},
+      {"src": "/assets/images/tianmen-mountain-.jpeg", "caption": {"en": "Tianmen Mountain", "ru": "Гора Тяньмэнь", "es": "Montaña de Tianmen", "pt": "Montanha de Tianmen", "cn": "天门山"}}
+    ]
+  }
+}

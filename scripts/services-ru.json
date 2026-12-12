@@ -19,8 +19,7 @@
       }
     ],
     "cta": {
-      "label": "Перейти к оплате консультации",
-      "href": "/#service/ru/consultation"
+      "label": "Оплатить через СБП"
     },
     "photo": "/assets/images/founder-interview.jpg"
   },
@@ -47,7 +46,7 @@
       "label": "Оставить заявку на маршрут",
       "href": "/#service/ru/quiz/custom-china-itinerary"
     },
-    "photo": "/assets/images/golden-triangle-shenzhen.jpg"
+    "photo": "/assets/editorial/destinations/public-shenzhen-shekou-sea-world.jpg"
   },
   {
     "slug": "private-driver-china",
@@ -109,7 +108,7 @@
       "label": "Запросить прогулку на лодке",
       "href": "/#service/ru/quiz/private-boats-china"
     },
-    "photo": "/assets/images/addon-private-boats.png"
+    "photo": "/assets/editorial/destinations/yangshuo-li-river-cruise.jpg"
   },
   {
     "slug": "hotels-china",
@@ -172,7 +171,7 @@
       "label": "Запросить варианты активностей",
       "href": "/#service/ru/quiz/china-travel-experiences"
     },
-    "photo": "/assets/images/grasslands-ride-experience.jpg"
+    "photo": "/assets/editorial/destinations/public-huangshan-sunrise.jpg"
   },
   {
     "slug": "waterfall-hotels-china",
@@ -193,7 +192,7 @@
       "label": "Запросить подбор отеля",
       "href": "/#service/ru/quiz/waterfall-hotels-china"
     },
-    "photo": "/assets/images/cliff-waterfall-hotels-view.jpg"
+    "photo": "/assets/editorial/destinations/public-huangguoshu-waterfall.jpg"
   },
   {
     "slug": "inner-mongolia-horse-riding",
@@ -214,7 +213,7 @@
       "label": "Запросить конную прогулку",
       "href": "/#service/ru/quiz/inner-mongolia-horse-riding"
     },
-    "photo": "/assets/images/grasslands-road-trip.jpg"
+    "photo": "/assets/editorial/destinations/public-inner-mongolia-horses.jpg"
   },
   {
     "slug": "yangshuo-river-boat",

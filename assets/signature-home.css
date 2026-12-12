@@ -111,7 +111,50 @@
 }
 .signature-home :is(.route-card, .experience-grid article)::after { display: none; }
 .signature-home .route-card span { padding: 0; background: none; letter-spacing: .03em; text-transform: none; }
-.signature-home .route-card strong { text-decoration: underline; text-underline-offset: .22em; }
+.signature-home .route-card { cursor: auto; }
+.signature-home .route-catalog-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--signature-link);
+  font-weight: 650;
+  text-underline-offset: .22em;
+}
+.signature-home .route-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.signature-home .route-card-actions :is(a, button) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px;
+  border: 1px solid var(--signature-rule);
+  border-radius: 6px;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  text-align: center;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.signature-home .route-card-actions a {
+  background: #fff;
+  color: var(--signature-link-hover);
+  text-decoration: none;
+}
+.signature-home .route-card-actions a:hover { background: var(--signature-paper); text-decoration: underline; }
+.signature-home .route-card-actions button { background: #1b2c37; color: #fff; cursor: pointer; }
+.signature-home .route-card-actions button:hover { background: var(--signature-link); }
+.signature-home .route-card-actions :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--signature-link-hover);
+}
 .signature-home .consultation-card, .signature-home .quiz-form { background: var(--paper); }
 .signature-home .consultation-price {
   background: #fff;

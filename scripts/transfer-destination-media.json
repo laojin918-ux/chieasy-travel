@@ -1,0 +1,18 @@
+{
+  "beijing": {
+    "src": "/assets/transfers/destinations/public-mutianyu-great-wall.jpg",
+    "alt": "Великая Китайская стена на зелёных холмах Мутяньюй"
+  },
+  "shanghai": {
+    "src": "/assets/transfers/destinations/public-shanghai-disneyland.jpg",
+    "alt": "Сказочный замок в шанхайском Диснейленде среди деревьев"
+  },
+  "shenzhen": {
+    "src": "/assets/transfers/destinations/public-guangzhou-pearl-river.jpg",
+    "alt": "Телебашня Гуанчжоу и вечерние огни вдоль Жемчужной реки"
+  },
+  "guangzhou": {
+    "src": "/assets/transfers/destinations/public-shenzhen-futian.jpg",
+    "alt": "Вечерние огни делового района Футянь в Шэньчжэне со стороны залива"
+  }
+}

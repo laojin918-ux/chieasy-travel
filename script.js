@@ -1,7 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const HOME_PATHS = { en: '/', ru: '/ru/', es: '/es/', pt: '/pt/', cn: '/zh-cn/' };
+  const pageLocale = document.documentElement.dataset.homeLocale;
+  const activeHomeLanguage = () => pageLocale || localStorage.getItem('chieasyLanguage') || 'en';
+
+  function bookingFromHash() {
+    const request = location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)(?:\/(driver-day|sightseeing-round-trip))?$/);
+    return request && (request[2] === 'transfer' || !request[4]) ? request : null;
+  }
+  function routeFromHash() {
+    return location.hash.match(/^#route\/(ru)\/([a-z0-9-]+)$/);
+  }
+  function serviceFromHash() {
+    return location.hash.match(/^#service\/(ru)\/(quiz|consultation)(?:\/([a-z0-9-]+))?$/);
+  }
+  function requestedLocale() {
+    return location.hash.match(/^#language\/(en|ru|es|pt|cn)$/)?.[1] ||
+      bookingFromHash()?.[1] || routeFromHash()?.[1] || serviceFromHash()?.[1];
+  }
+  function redirectToRequestedLocale() {
+    const requested = requestedLocale();
+    if (!pageLocale || !requested || requested === pageLocale) return false;
+    location.replace(HOME_PATHS[requested] + location.search + location.hash);
+    return true;
+  }
+  if (redirectToRequestedLocale()) return;
+
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (toggle && nav) {
+    const header = toggle.closest('.site-header');
+    const updateHeader = () => header?.classList.toggle('is-compact', window.scrollY > 130);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
     const setMenuOpen = (isOpen) => {
       nav.classList.toggle('open', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
@@ -31,24 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const META_TRANSLATIONS = {
     en: {
-      title: 'China Tours, Airport Transfers & Custom Trips | Chieasy Travel',
-      description: 'Explore China with Chieasy Travel. Find guided excursions, multi-day tours, private airport transfers and custom trip planning.'
+      title: 'Tailor-made China Trips, Private Tours & Transfers | Chieasy Travel',
+      description: 'Plan a trip through China around your interests and pace. Explore private tours, multi-day itineraries and airport transfers with Chieasy Travel.'
     },
     ru: {
-      title: 'Chieasy Travel — планирование путешествий и премиум-впечатления в Китае',
-      description: 'Персональные маршруты по Китаю, частные впечатления и премиальная поддержка в поездке через проверенных локальных партнёров.'
+      title: 'Индивидуальные туры по Китаю, экскурсии и трансферы | Chieasy Travel',
+      description: 'Спланируйте путешествие по Китаю в своём темпе. Индивидуальные маршруты, экскурсии с гидом и трансферы из аэропортов от Chieasy Travel.'
     },
     es: {
-      title: 'Chieasy Travel — viajes personalizados y experiencias premium en China',
-      description: 'Planificación privada para China con criterio local, apoyo premium y experiencias coordinadas con socios locales de confianza.'
+      title: 'Viajes a medida por China, excursiones y traslados | Chieasy Travel',
+      description: 'Diseña tu viaje por China a tu ritmo. Descubre excursiones privadas, itinerarios de varios días y traslados desde el aeropuerto con Chieasy Travel.'
     },
     pt: {
-      title: 'Chieasy Travel — viagens personalizadas e experiências premium na China',
-      description: 'Planejamento privado para a China com curadoria local, apoio premium e experiências coordenadas com parceiros locais de confiança.'
+      title: 'Viagens à medida pela China, excursões e transfers | Chieasy Travel',
+      description: 'Planeie uma viagem pela China ao seu ritmo. Explore visitas guiadas privadas, itinerários de vários dias e transfers de aeroporto com a Chieasy Travel.'
     },
     cn: {
-      title: 'Chieasy Travel — 中国定制路线规划与高端体验',
-      description: '以本地经验、私人体验和高端旅行支持，协调可信赖的本地伙伴，设计更有质感的中国路线。'
+      title: '中国定制旅行、私人导览与机场接送 | Chieasy Travel',
+      description: '按自己的兴趣和节奏规划中国之旅。Chieasy Travel 提供多日行程规划、私人导览和机场接送，可根据需要单独预订。'
     }
   };
 
@@ -1974,6 +2004,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Мы свяжемся с вами, чтобы подтвердить доступность и согласовать детали встречи.",
       "Number of guests": "Количество человек",
       "Flight, airport, destination address and luggage (optional)": "Рейс, аэропорт, адрес назначения и багаж (необязательно)",
+      "Optional transfer services": "Дополнительные услуги к трансферу",
+      "Driver for a day": "Автомобиль с водителем на день",
+      "8 hours in the city in a sedan or minivan.": "8 часов поездок по городу на седане или минивэне.",
+      "Private round trip": "Индивидуальная поездка туда и обратно",
+      "8 hours with a private driver.": "8 часов на автомобиле с водителем.",
+      "+US$300 per vehicle": "+$300 за машину",
+      "+US$525 per vehicle": "+$525 за машину",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Укажите желаемые даты и адреса для этих услуг в поле с деталями трансфера выше. Подтвердим доступность и согласуем маршрут до бронирования.",
       "Your booking request has been sent.": "Ваша заявка на бронирование отправлена.",
       "We could not send your request. Try again or contact us on WhatsApp.": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
       "Contact us on WhatsApp": "Написать нам в WhatsApp",
@@ -2064,6 +2102,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Nos pondremos en contacto contigo para confirmar la disponibilidad y los detalles de la recogida.",
       "Number of guests": "Número de personas",
       "Flight, airport, destination address and luggage (optional)": "Vuelo, aeropuerto, dirección de destino y equipaje (opcional)",
+      "Optional transfer services": "Servicios opcionales del traslado",
+      "Driver for a day": "Vehículo con conductor por un día",
+      "8 hours in the city in a sedan or minivan.": "8 horas por la ciudad en un sedán o un monovolumen.",
+      "Private round trip": "Viaje privado de ida y vuelta",
+      "8 hours with a private driver.": "8 horas en un vehículo con conductor privado.",
+      "+US$300 per vehicle": "+300 USD por vehículo",
+      "+US$525 per vehicle": "+525 USD por vehículo",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indica las fechas y direcciones que prefieras para estos servicios en los detalles del traslado, más arriba. Confirmaremos la disponibilidad y el itinerario antes de la reserva.",
       "Your booking request has been sent.": "Tu solicitud de reserva se ha enviado.",
       "We could not send your request. Try again or contact us on WhatsApp.": "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.",
       "Contact us on WhatsApp": "Escríbenos por WhatsApp",
@@ -2090,6 +2136,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Entraremos em contacto consigo para confirmar a disponibilidade e combinar os pormenores da recolha.",
       "Number of guests": "Número de pessoas",
       "Flight, airport, destination address and luggage (optional)": "Voo, aeroporto, morada de destino e bagagem (opcional)",
+      "Optional transfer services": "Serviços opcionais do transfer",
+      "Driver for a day": "Veículo com motorista por um dia",
+      "8 hours in the city in a sedan or minivan.": "8 horas na cidade num sedan ou monovolume.",
+      "Private round trip": "Viagem privada de ida e volta",
+      "8 hours with a private driver.": "8 horas em veículo com motorista privado.",
+      "+US$300 per vehicle": "+300 USD por veículo",
+      "+US$525 per vehicle": "+525 USD por veículo",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indique as datas e moradas que prefere para estes serviços nos detalhes do transfer acima. Confirmaremos a disponibilidade e o percurso antes da reserva.",
       "Your booking request has been sent.": "O seu pedido de reserva foi enviado.",
       "We could not send your request. Try again or contact us on WhatsApp.": "Não conseguimos enviar o seu pedido. Tente novamente ou fale connosco pelo WhatsApp.",
       "Contact us on WhatsApp": "Fale connosco pelo WhatsApp",
@@ -2115,6 +2169,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "我们会与您联系，确认是否可以安排用车，并商定接送细节。",
       "Number of guests": "人数",
       "Flight, airport, destination address and luggage (optional)": "航班、机场、目的地地址及行李信息（选填）",
+      "Optional transfer services": "接机可选服务",
+      "Driver for a day": "市内包车一天",
+      "8 hours in the city in a sedan or minivan.": "在市内提供 8 小时包车服务，车型为轿车或商务车。",
+      "Private round trip": "往返包车",
+      "8 hours with a private driver.": "8 小时包车，配专属司机。",
+      "+US$300 per vehicle": "每车加 300 美元",
+      "+US$525 per vehicle": "每车加 525 美元",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "请在上方接机详情中填写这些服务的期望日期和地址。预订前，我们会与您确认是否有车及行程路线。",
       "Your booking request has been sent.": "您的预订申请已提交。",
       "We could not send your request. Try again or contact us on WhatsApp.": "无法提交申请。请重试，或通过 WhatsApp 联系我们。",
       "Contact us on WhatsApp": "通过 WhatsApp 联系我们",
@@ -2194,6 +2256,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const SIGNATURE_TRANSLATIONS = {
     ru: {
+      'Chieasy Travel logo': 'Логотип Chieasy Travel',
+      'Footer navigation': 'Навигация в подвале сайта',
+      'Ilya in Shenzhen': 'Илья в Шэньчжэне',
+      'Inner Mongolia': 'Внутренняя Монголия',
+      'Itineraries (in Russian)': 'Маршруты',
+      'Legal documents': 'Юридические документы',
+      'Social links': 'Социальные сети',
+      'Yangshuo': 'Яншо',
+      'Yunnan': 'Юньнань',
       'Private trips in China': 'Частные поездки по Китаю',
       'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Поможем составить маршрут, выбрать отели и транспорт. Экскурсию с гидом или трансфер можно заказать отдельно.',
       'Discuss your trip': 'Обсудить поездку',
@@ -2201,8 +2272,18 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Экскурсия по Шэньчжэню с русскоязычным гидом',
       'Transfer from Bao’an Airport': 'Трансфер из аэропорта Баоань',
       'Airport Transfers': 'Трансферы',
+      'Itinerary (in Russian)': 'Смотреть программу',
+      'All itineraries (in Russian)': 'Все маршруты',
+      'Quick view': 'Краткий обзор',
     },
     es: {
+      'Chieasy Travel logo': 'Logotipo de Chieasy Travel',
+      'Footer navigation': 'Navegación al pie de página',
+      'Ilya in Shenzhen': 'Ilya en Shenzhen',
+      'Inner Mongolia': 'Mongolia Interior',
+      'Itineraries (in Russian)': 'Itinerarios (en ruso)',
+      'Legal documents': 'Documentos legales',
+      'Social links': 'Redes sociales',
       'Private trips in China': 'Viajes privados por China',
       'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Te ayudamos a organizar la ruta, los hoteles y el transporte. También puedes reservar una visita guiada o un traslado por separado.',
       'Discuss your trip': 'Hablemos de tu viaje',
@@ -2210,8 +2291,18 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Visita privada por Shenzhen',
       'Transfer from Bao’an Airport': 'Traslado desde el aeropuerto de Bao’an',
       'Airport Transfers': 'Traslados',
+      'Itinerary (in Russian)': 'Itinerario (en ruso)',
+      'All itineraries (in Russian)': 'Todos los itinerarios (en ruso)',
+      'Quick view': 'Vista rápida',
     },
     pt: {
+      'Chieasy Travel logo': 'Logótipo da Chieasy Travel',
+      'Footer navigation': 'Navegação no rodapé',
+      'Ilya in Shenzhen': 'Ilya em Shenzhen',
+      'Inner Mongolia': 'Mongólia Interior',
+      'Itineraries (in Russian)': 'Itinerários (em russo)',
+      'Legal documents': 'Documentos legais',
+      'Social links': 'Redes sociais',
       'Private trips in China': 'Viagens privadas pela China',
       'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Ajudamos a organizar o roteiro, os hotéis e o transporte. Você também pode reservar apenas um passeio guiado ou um transfer.',
       'Discuss your trip': 'Conversar sobre a viagem',
@@ -2219,8 +2310,20 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Passeio privado por Shenzhen',
       'Transfer from Bao’an Airport': 'Transfer do aeroporto de Bao’an',
       'Airport Transfers': 'Transfers',
+      'Itinerary (in Russian)': 'Itinerário (em russo)',
+      'All itineraries (in Russian)': 'Todos os itinerários (em russo)',
+      'Quick view': 'Vista rápida',
     },
     cn: {
+      'Chieasy Travel logo': 'Chieasy Travel 标志',
+      'Footer navigation': '页脚导航',
+      'Ilya in Shenzhen': '伊利亚在深圳',
+      'Inner Mongolia': '内蒙古',
+      'Itineraries (in Russian)': '旅行线路（俄语）',
+      'Legal documents': '法律文件',
+      'Social links': '社交媒体',
+      'Yangshuo': '阳朔',
+      'Yunnan': '云南',
       'Private trips in China': '中国定制旅行',
       'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': '我们为您安排路线、酒店和交通。导游服务和机场接送也可单独预订。',
       'Discuss your trip': '聊聊您的行程',
@@ -2228,11 +2331,20 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': '深圳私人导览',
       'Transfer from Bao’an Airport': '宝安机场接送',
       'Airport Transfers': '机场接送',
+      'Itinerary (in Russian)': '查看行程（俄语）',
+      'All itineraries (in Russian)': '全部行程（俄语）',
+      'Quick view': '快速预览',
     }
   };
   Object.entries(SIGNATURE_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
 
   const originalTextNodes = new WeakMap();
+
+  if (pageLocale) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) originalTextNodes.set(walker.currentNode, null);
+  }
+
   function shouldSkipTranslationNode(node) {
     const parent = node.parentElement;
     return !parent || parent.closest('script, style, noscript, .lang-switch');
@@ -2252,8 +2364,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', META_TRANSLATIONS[activeLang].title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', META_TRANSLATIONS[activeLang].description);
 
-    document.querySelectorAll('.lang-switch button').forEach(button => {
-      button.classList.toggle('active', button.dataset.lang === activeLang);
+    document.querySelectorAll('.lang-switch [data-lang]').forEach(control => {
+      const current = control.dataset.lang === activeLang;
+      control.classList.toggle('active', current);
+      if (current) control.setAttribute('aria-current', 'page');
+      else control.removeAttribute('aria-current');
     });
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -2263,6 +2378,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (shouldSkipTranslationNode(node)) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const original = originalTextNodes.get(node);
+      if (original === null) return;
       const trimmed = original.trim();
       if (!trimmed) return;
       const leading = original.match(/^\s*/)?.[0] || '';
@@ -2286,9 +2402,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('[data-booking-consent-link]').forEach(link => {
-      link.href = activeLang === 'ru' ? 'assets/legal/personal-data-consent-ru.html' : 'assets/legal/personal-data-consent-eu.html';
+      link.href = activeLang === 'ru' ? '/assets/legal/personal-data-consent-ru.html' : '/assets/legal/personal-data-consent-eu.html';
     });
-    const pagePrefix = activeLang === 'en' ? '' : activeLang === 'cn' ? '/zh-cn' : `/${activeLang}`;
+    const pagePrefix = HOME_PATHS[activeLang].slice(0, -1);
     document.querySelectorAll('[data-search-path]').forEach(link => {
       link.href = pagePrefix + link.dataset.searchPath;
     });
@@ -2324,18 +2440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  function bookingFromHash() {
-    return location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)$/);
-  }
-  function routeFromHash() {
-    return location.hash.match(/^#route\/(ru)\/([a-z0-9-]+)$/);
-  }
-  function serviceFromHash() {
-    return location.hash.match(/^#service\/(ru)\/(quiz|consultation)(?:\/([a-z0-9-]+))?$/);
-  }
-  const localeFromLink = location.hash.match(/^#language\/(en|ru|es|pt|cn)$/)?.[1];
-  const linkedLocale = bookingFromHash()?.[1] || routeFromHash()?.[1] || serviceFromHash()?.[1];
-  const savedLanguage = localeFromLink || linkedLocale || localStorage.getItem('chieasyLanguage') || 'en';
+  const savedLanguage = pageLocale || requestedLocale() || activeHomeLanguage();
   applyLanguage(savedLanguage);
 
   const legalDocuments = {
@@ -2508,11 +2613,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-legal-key]').forEach(link => {
       const documentData = legalDocuments[link.dataset.legalKey];
       if (!documentData) return;
-      const localDoc = documentData.localDocs?.[activeLang] || documentData.localDocs?.en || '#';
-      link.dataset.legalSrc = localDoc;
-      link.setAttribute('href', `#legal-${link.dataset.legalKey}`);
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
+      const localDoc = documentData.localDocs?.[activeLang] || documentData.localDocs?.en;
+      link.href = localDoc ? `/${localDoc}` : `#legal-${link.dataset.legalKey}`;
     });
   }
 
@@ -2532,7 +2634,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openLegalModal(key) {
     const documentData = legalDocuments[key];
     if (!legalModal || !documentData) return;
-    const savedActiveLang = localStorage.getItem('chieasyLanguage') || 'en';
+    const savedActiveLang = activeHomeLanguage();
     const activeLang = META_TRANSLATIONS[savedActiveLang] ? savedActiveLang : 'en';
     const [title, text] = documentData.content[activeLang] || documentData.content.en || Object.values(documentData.content)[0] || ['', ''];
     const localDoc = documentData.localDocs?.[activeLang] || documentData.localDocs?.en;
@@ -2542,7 +2644,7 @@ document.addEventListener('DOMContentLoaded', () => {
       legalModalText.hidden = true;
       legalModalText.textContent = '';
       legalModalFrame.hidden = false;
-      legalModalFrame.setAttribute('src', localDoc);
+      legalModalFrame.setAttribute('src', `/${localDoc}`);
     } else {
       legalModalText.hidden = false;
       legalModalText.textContent = text;
@@ -2558,6 +2660,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-legal-key]').forEach(link => {
     link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openLegalModal(link.dataset.legalKey);
     });
@@ -2740,9 +2843,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeBookingError = document.getElementById('routeBookingError');
   const routeBookingTransferNotes = document.getElementById('routeBookingTransferNotes');
   const routeBookingTransferPrice = document.getElementById('routeBookingTransferPrice');
+  const routeBookingTransferAddons = document.getElementById('routeBookingTransferAddons');
+  const transferAddons = [...(routeBookingTransferAddons?.querySelectorAll('input[type="checkbox"]') || [])];
+  const routeBookingRoundTrip = document.getElementById('routeBookingRoundTrip');
   const routeBookingWhatsApp = document.getElementById('routeBookingWhatsApp');
   const routeBookingSubmit = routeBookingForm?.querySelector('button[type="submit"]');
-  let directBookingTrigger = null;
+  let routeModalTrigger = null;
   let routeBookingSession = 0;
   let routeBookingPending = false;
 
@@ -2756,32 +2862,49 @@ document.addEventListener('DOMContentLoaded', () => {
     routeBookingGuests.removeAttribute('max');
     routeBookingTransferNotes.hidden = true;
     routeBookingTransferPrice.hidden = true;
+    if (routeBookingTransferAddons) {
+      routeBookingTransferAddons.hidden = true;
+      routeBookingTransferAddons.disabled = true;
+    }
     routeBookingTransferNotes.querySelector('textarea').disabled = true;
     routeBookingDate?.removeAttribute('min');
     routeBookingError.hidden = true;
     routeBookingThanks.hidden = true;
     routeBookingSubmit.disabled = routeBookingPending;
-    routeBookingSubmit.textContent = translateString(routeBookingPending ? 'Sending...' : 'Send booking request', localStorage.getItem('chieasyLanguage') || 'en');
+    routeBookingSubmit.textContent = translateString(routeBookingPending ? 'Sending...' : 'Send booking request', activeHomeLanguage());
   }
 
-  function openDirectBooking(trigger) {
+  function openDirectBooking(trigger, focusOnClose = trigger, preselectedAddon) {
     if (!routeModal || !routeBookingForm) return;
     closeLegalModal();
     resetRouteBooking();
-    directBookingTrigger = trigger;
-    const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
+    routeModalTrigger = focusOnClose;
+    const activeLang = activeHomeLanguage();
     const city = trigger.querySelector('.transfer-city-name');
-    const tour = trigger.closest('.excursion-card')?.querySelector('h3');
+    const tour = trigger.closest('.excursion-card');
     const isTransfer = Boolean(city);
-    const title = isTransfer ? `${translateString('Airport transfer', activeLang)} · ${city.textContent.trim()}` : tour?.textContent.trim();
+    const cityName = city?.textContent.trim();
+    const title = isTransfer ? `${translateString('Airport transfer', activeLang)} · ${cityName}` : tour?.querySelector('h3')?.textContent.trim();
     routeModalTitle.textContent = title;
     routeBookingRoute.value = trigger.dataset.bookingLabel;
+    routeBookingForm.elements.namedItem('product-type').value = isTransfer ? 'transfer' : 'tour';
+    routeBookingForm.elements.namedItem('product-id').value = isTransfer ? trigger.dataset.transferId : tour.id.replace(/^excursion-/, '');
     routeBookingGuests.max = trigger.dataset.maxGuests;
     routeBookingExtras.hidden = false;
     routeBookingExtras.disabled = false;
     routeBookingTransferNotes.hidden = !isTransfer;
     routeBookingTransferPrice.hidden = !isTransfer;
     routeBookingTransferNotes.querySelector('textarea').disabled = !isTransfer;
+    if (isTransfer && routeBookingTransferAddons) {
+      routeBookingTransferAddons.hidden = false;
+      routeBookingTransferAddons.disabled = false;
+      const destination = trigger.dataset.transferRoundTrip;
+      if (routeBookingRoundTrip) {
+        routeBookingRoundTrip.textContent = destination ? [cityName, destination, cityName].join(' → ') : translateString('Private round trip', activeLang);
+      }
+      const addon = transferAddons.find(input => input.value === preselectedAddon);
+      if (addon) addon.checked = true;
+    }
     const today = new Date();
     const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     if (routeBookingDate) routeBookingDate.min = localDate;
@@ -3033,22 +3156,20 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function closeRouteModal() {
-    if (!routeModal) return;
+    if (!routeModal?.classList.contains('open')) return;
     routeModal.classList.remove('open', 'direct-booking');
     routeModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
-    if (directBookingTrigger) {
-      routeBookingSession += 1;
-      const trigger = directBookingTrigger;
-      directBookingTrigger = null;
-      if (trigger.isConnected) trigger.focus({ preventScroll: true });
-    }
+    routeBookingSession += 1;
+    const trigger = routeModalTrigger;
+    routeModalTrigger = null;
+    if (trigger?.isConnected && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
   }
 
-  function openRouteModal(routeKey) {
+  function openRouteModal(routeKey, trigger) {
     const data = routeDetails[routeKey];
     if (!routeModal || !data) return;
-    const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
+    const activeLang = activeHomeLanguage();
     const copyLang = routeModalCopy[routeKey]?.[activeLang] ? activeLang : (activeLang === 'ru' ? 'ru' : 'en');
     const copy = routeModalCopy[routeKey]?.[copyLang] || {
       why: data.text,
@@ -3061,15 +3182,20 @@ document.addEventListener('DOMContentLoaded', () => {
     closeLegalModal();
     routeModalTitle.textContent = routeTitle;
     routeModalText.textContent = copy.why;
+    const card = document.querySelector(`.route-card[data-route="${routeKey}"]`);
+    routeModalTrigger = trigger || (card?.getClientRects().length ? card.querySelector('[data-route-preview]') : document.querySelector('#routes a'));
     if (routeModalVisual) {
-      const card = document.querySelector(`.route-card[data-route="${routeKey}"]`);
       const cardImage = card?.style.getPropertyValue('--bg') || '';
       routeModalVisual.style.setProperty('--route-modal-bg', cardImage || 'linear-gradient(135deg,#2b1a12,#d84a2a)');
     }
     routeModal.classList.remove('direct-booking');
     resetRouteBooking();
     if (routeBookingWhatsApp) routeBookingWhatsApp.href = 'https://wa.me/79173679853';
-    if (routeBookingRoute) routeBookingRoute.value = `${routeKey}: ${routeTitle}`;
+    if (routeBookingRoute) {
+      routeBookingRoute.value = `${routeKey}: ${routeTitle}`;
+      routeBookingForm.elements.namedItem('product-type').value = 'route';
+      routeBookingForm.elements.namedItem('product-id').value = routeKey;
+    }
     const renderRouteCardText = (description) => {
       const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
         '&': '&amp;',
@@ -3096,25 +3222,16 @@ document.addEventListener('DOMContentLoaded', () => {
     routeModal.classList.add('open');
     routeModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    applyLanguage(localStorage.getItem('chieasyLanguage') || 'en');
+    applyLanguage(activeLang);
+    const panel = routeModal.querySelector('[role="dialog"]');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll('.route-card[data-route]').forEach(card => {
-    card.setAttribute('aria-label', `Open ${card.querySelector('h3')?.textContent || 'route'} popular places`);
-  });
-
-  document.querySelectorAll('.route-grid').forEach(grid => {
-    grid.addEventListener('click', event => {
-      const card = event.target.closest('.route-card[data-route]');
-      if (!card || !grid.contains(card)) return;
-      openRouteModal(card.dataset.route);
-    });
-    grid.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      const card = event.target.closest('.route-card[data-route]');
-      if (!card || !grid.contains(card)) return;
-      event.preventDefault();
-      openRouteModal(card.dataset.route);
+  document.querySelectorAll('[data-route-preview]').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.route-card[data-route]');
+      if (card) openRouteModal(card.dataset.route, button);
     });
   });
   document.querySelectorAll('[data-close-route-modal]').forEach(control => {
@@ -3133,12 +3250,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (routeBookingPending || !routeBookingForm.reportValidity()) return;
       routeBookingPending = true;
       const session = routeBookingSession;
-      const lang = localStorage.getItem('chieasyLanguage') || 'en';
+      const lang = activeHomeLanguage();
       routeBookingSubmit.disabled = true;
       routeBookingSubmit.textContent = translateString('Sending...', lang);
       routeBookingError.hidden = true;
       const formData = new FormData(routeBookingForm);
       formData.set('form-name', 'route-booking-request');
+      const selectedAddons = transferAddons.filter(input => formData.get(input.name) === input.value);
+      if (selectedAddons.length) {
+        const services = selectedAddons.map(input => {
+          const label = input.value === 'sightseeing-round-trip' ? routeBookingRoundTrip?.textContent || input.value : translateString('Driver for a day', lang);
+          return `${label} (US$${input.dataset.priceUsd})`;
+        }).join(', ');
+        const summary = `${translateString('Optional transfer services', lang)}: ${services}`;
+        formData.set('transfer-details', [formData.get('transfer-details')?.trim(), summary].filter(Boolean).join('\n'));
+      }
       try {
         const response = await fetch('/', {
           method: 'POST',
@@ -3156,12 +3282,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         routeBookingPending = false;
         routeBookingSubmit.disabled = false;
-        routeBookingSubmit.textContent = translateString('Send booking request', localStorage.getItem('chieasyLanguage') || 'en');
+        routeBookingSubmit.textContent = translateString('Send booking request', activeHomeLanguage());
       }
     });
   }
   routeModal?.addEventListener('keydown', event => {
-    if (event.key !== 'Tab' || !directBookingTrigger) return;
+    if (event.key !== 'Tab' || !routeModal.classList.contains('open')) return;
     const panel = routeModal.querySelector('[role="dialog"]');
     const focusable = [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)')]
       .filter(el => el.tabIndex >= 0 && el.getClientRects().length);
@@ -3184,64 +3310,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  let step = 1;
-  const steps = Array.from(document.querySelectorAll('.quiz-step'));
-  const prev = document.getElementById('prevStep');
-  const next = document.getElementById('nextStep');
   const submit = document.getElementById('submitQuiz');
   const quizForm = document.querySelector('form[name="china-trip-request"]');
-
-  function showStep(n) {
-    step = Math.max(1, Math.min(n, steps.length));
-    steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === step));
-    if (prev) prev.style.display = step === 1 ? 'none' : 'inline-flex';
-    if (next) next.style.display = step === steps.length ? 'none' : 'inline-flex';
-    if (submit) submit.classList.toggle('show', step === steps.length);
-  }
-  if (prev && next && submit) {
-    prev.addEventListener('click', () => showStep(step - 1));
-    next.addEventListener('click', () => showStep(step + 1));
-    showStep(1);
-  }
 
   const successCopy = {
     en: {
       eyebrow: 'Request sent',
       sending: 'Sending...',
-      title: 'Your request is in.',
-      text: 'We received your answers and will review the route details.',
+      title: 'Thank you for your request.',
+      text: 'We’ll review your dates and travel plans.',
       note: 'We will contact you soon with the next step. If the trip is urgent, message us on WhatsApp as well.',
       button: 'Message on WhatsApp'
     },
     ru: {
       eyebrow: 'Заявка отправлена',
       sending: 'Отправляем...',
-      title: 'Спасибо, мы получили вашу заявку.',
-      text: 'Посмотрим ответы и детали маршрута.',
+      title: 'Спасибо за заявку.',
+      text: 'Посмотрим ваши даты и пожелания по поездке.',
       note: 'Скоро свяжемся с вами и обсудим следующий шаг. Если поездка срочная, напишите нам также в WhatsApp.',
       button: 'Написать в WhatsApp'
     },
     es: {
       eyebrow: 'Solicitud enviada',
       sending: 'Enviando...',
-      title: 'Hemos recibido tu solicitud.',
-      text: 'Revisaremos tus respuestas y los detalles de la ruta.',
+      title: 'Gracias por tu solicitud.',
+      text: 'Revisaremos tus fechas y tus planes de viaje.',
       note: 'Te contactaremos pronto con el siguiente paso. Si el viaje es urgente, escríbenos también por WhatsApp.',
       button: 'Escribir por WhatsApp'
     },
     pt: {
       eyebrow: 'Pedido enviado',
       sending: 'A enviar...',
-      title: 'Recebemos o seu pedido.',
-      text: 'Vamos rever as suas respostas e os detalhes do roteiro.',
+      title: 'Obrigado pelo seu pedido.',
+      text: 'Vamos analisar as suas datas e os planos para a viagem.',
       note: 'Entraremos em contacto em breve com o próximo passo. Se a viagem for urgente, envie-nos também uma mensagem no WhatsApp.',
       button: 'Enviar WhatsApp'
     },
     cn: {
       eyebrow: '申请已发送',
       sending: '正在发送...',
-      title: '我们已收到你的旅行申请。',
-      text: '我们会查看你的答案和路线细节。',
+      title: '感谢提交旅行申请。',
+      text: '我们会查看您的出行日期和旅行需求。',
       note: '我们会尽快联系你确认下一步。如果行程比较紧急，也可以通过 WhatsApp 联系我们。',
       button: 'WhatsApp 联系'
     }
@@ -3257,7 +3366,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const buttonText = submit?.textContent;
 
       if (submit) {
-        const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
+        const activeLang = activeHomeLanguage();
         const copy = successCopy[activeLang] || successCopy.en;
         submit.disabled = true;
         submit.textContent = copy.sending;
@@ -3274,11 +3383,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (!response.ok) throw new Error(`Form submit failed: ${response.status}`);
 
-        const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
+        const activeLang = activeHomeLanguage();
         const copy = successCopy[activeLang] || successCopy.en;
         quizForm.classList.add('submitted');
         quizForm.innerHTML = `
-          <div class="quiz-success">
+          <div class="quiz-success" role="status" tabindex="-1">
             <div class="quiz-success-mark" aria-hidden="true">✓</div>
             <span class="step-label">${copy.eyebrow}</span>
             <h3>${copy.title}</h3>
@@ -3287,6 +3396,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a class="btn primary" href="https://wa.me/79173679853" target="_blank" rel="noopener">${copy.button}</a>
           </div>
         `;
+        quizForm.querySelector('.quiz-success').focus();
       } catch {
         if (quizError) quizError.hidden = false;
         if (submit) {
@@ -3300,29 +3410,33 @@ document.addEventListener('DOMContentLoaded', () => {
   function openLinkedBooking() {
     const request = bookingFromHash();
     if (!request) return;
-    const [, lang, type, id] = request;
+    const [, lang, type, id, preselectedAddon] = request;
     const tour = type === 'tour' ? document.getElementById(`excursion-${id}`) : null;
     const trigger = type === 'tour' ? tour?.querySelector('[data-booking-label]')
       : [...document.querySelectorAll('[data-transfer-id]')].find(button => button.dataset.transferId === id);
     if (!trigger) return;
-    if (lang !== localStorage.getItem('chieasyLanguage')) {
+    if (lang !== activeHomeLanguage()) {
       applyLanguage(lang);
       syncLegalLinks(lang);
     }
-    const destination = tour || document.getElementById('airport-transfers');
-    history.replaceState(history.state, '', `#${destination.id}`);
-    destination.scrollIntoView({ block: 'start', behavior: 'instant' });
-    openDirectBooking(trigger);
+    const destination = tour?.closest('[hidden]') ? document.getElementById('excursions') : tour || document.getElementById('airport-transfers');
+    if (destination instanceof HTMLDetailsElement) destination.open = true;
+    if (destination) {
+      history.replaceState(history.state, '', `#${destination.id}`);
+      destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    openDirectBooking(trigger, trigger.getClientRects().length ? trigger : destination?.querySelector('summary, a[href]'), preselectedAddon);
   }
 
   function openRequestedPage() {
+    if (redirectToRequestedLocale()) return;
     const service = serviceFromHash();
     const route = routeFromHash();
     if (!service && !route) {
       openLinkedBooking();
       return;
     }
-    if (localStorage.getItem('chieasyLanguage') !== 'ru') {
+    if (activeHomeLanguage() !== 'ru') {
       applyLanguage('ru');
       syncLegalLinks('ru');
     }
@@ -3337,10 +3451,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     const [, , section, serviceId] = service;
-    const destination = document.getElementById(section);
+    const requestForm = document.getElementById('quiz');
+    const destination = document.getElementById(section) || requestForm;
     if (!destination) return;
     const requestedService = document.getElementById('quizRequestedService');
-    if (section === 'quiz' && requestedService) requestedService.value = serviceId || 'custom-china-itinerary';
+    if (destination === requestForm && requestedService) requestedService.value = serviceId || (section === 'consultation' ? 'consultation' : 'custom-china-itinerary');
     destination.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
