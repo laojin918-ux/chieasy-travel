@@ -196,7 +196,7 @@
   .signature-home .hero-v5 h1 { font-size: clamp(2.85rem, 6vw, 4.3rem); }
 }
 @media (max-width: 700px) {
-  .signature-home { --header-height: 61px; }
+  .signature-home { --header-height: 61px; padding-bottom: 0; }
   .signature-home .brand img { width: 34px; height: 34px; }
   .signature-home .brand { font-size: 1.14rem; }
   .signature-home .hero-v5 { padding-block: 23px 20px; }
