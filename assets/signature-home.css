@@ -62,7 +62,7 @@
   align-items: center;
 }
 .signature-home .signature-intro { grid-area: intro; min-width: 0; padding-block: 12px; }
-.signature-home .hero-v5 h1 {
+.signature-home .hero-v5 .signature-intro h1 {
   margin: 0;
   font-size: clamp(2.4rem, 4vw, 3.45rem);
   line-height: 1.08;
@@ -162,7 +162,7 @@
   .signature-home .hero-v5 { padding-block: 15px 17px; }
   .signature-home .hero-v5-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "image"; gap: 16px; }
   .signature-home .signature-intro { padding-block: 0; }
-  .signature-home .hero-v5 h1 { font-size: clamp(2.15rem, 8.6vw, 3.3rem); max-width: 18ch; }
+  .signature-home .hero-v5 .signature-intro h1 { font-size: clamp(2rem, 8.6vw, 3rem); max-width: 100%; }
   .signature-home .hero-v5 .lead { margin-block: 11px 13px; font-size: .96rem; }
   .signature-home .hero-actions .btn { min-height: 40px; font-size: .84rem; }
   .signature-shenzhen { align-items: start; flex-direction: column; }
