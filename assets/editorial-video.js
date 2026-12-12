@@ -7,6 +7,7 @@
 
   const id = new URL(source.href).pathname.slice(1);
   if (!/^[\w-]{11}$/.test(id)) return;
+  const poster = [...player.children];
   button.hidden = false;
   button.addEventListener('click', () => {
     const frame = document.createElement('iframe');
@@ -16,5 +17,13 @@
     frame.allowFullscreen = true;
     player.replaceChildren(frame);
     frame.focus();
-  }, { once: true });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting || document.fullscreenElement) return;
+        observer.disconnect();
+        player.replaceChildren(...poster);
+      });
+      observer.observe(player);
+    }
+  });
 })();

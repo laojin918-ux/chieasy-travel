@@ -1,7 +1,22 @@
 {
+  "Main navigation": { "ru": "Основная навигация", "es": "Navegación principal", "pt": "Navegação principal", "cn": "主导航" },
+  "Phone (optional)": { "ru": "Телефон (необязательно)", "es": "Teléfono (opcional)", "pt": "Telefone (opcional)", "cn": "电话（选填）" },
+  "Yangshuo after dark": { "ru": "Вечерний Яншо", "es": "Yangshuo de noche", "pt": "Yangshuo à noite", "cn": "阳朔夜景" },
+  "Illuminated karst hills above the river in Yangshuo": { "ru": "Подсвеченные карстовые горы над рекой в Яншо", "es": "Montañas kársticas iluminadas junto al río en Yangshuo", "pt": "Montanhas cársicas iluminadas junto ao rio em Yangshuo", "cn": "阳朔河畔亮灯的喀斯特山峰" },
+  "Tianmen Mountain": { "ru": "Гора Тяньмэнь", "es": "Montaña de Tianmen", "pt": "Montanha de Tianmen", "cn": "天门山" },
+  "Sandstone peaks in Zhangjiajie": { "ru": "Скалы из песчаника в Чжанцзяцзе", "es": "Picos de arenisca en Zhangjiajie", "pt": "Picos de arenito em Zhangjiajie", "cn": "张家界砂岩峰林" },
+  "Historic street in Guangzhou": { "ru": "Улица в историческом районе Гуанчжоу", "es": "Calle del barrio histórico de Guangzhou", "pt": "Rua no bairro histórico de Cantão", "cn": "广州历史街区的街道" },
+  "Black minivan parked outdoors": { "ru": "Чёрный минивэн на открытой парковке", "es": "Monovolumen negro aparcado al aire libre", "pt": "Monovolume preto estacionado ao ar livre", "cn": "停在室外的黑色商务车" },
+  "Pavilion among trees in Hangzhou": { "ru": "Павильон среди деревьев в Ханчжоу", "es": "Pabellón entre árboles en Hangzhou", "pt": "Pavilhão entre árvores em Hangzhou", "cn": "杭州绿树掩映中的亭阁" },
+  "Silver minivan at a building entrance": { "ru": "Серебристый минивэн у входа в здание", "es": "Monovolumen plateado a la entrada de un edificio", "pt": "Monovolume prateado à entrada de um edifício", "cn": "停在建筑入口处的银色商务车" },
+  "Hong Kong skyline at night": { "ru": "Панорама ночного Гонконга", "es": "Silueta nocturna de Hong Kong", "pt": "Panorama noturno de Hong Kong", "cn": "香港城市夜景" },
+  "Aerial view of a riverside town among trees": { "ru": "Вид с воздуха на город у реки среди деревьев", "es": "Vista aérea de un pueblo junto al río", "pt": "Vista aérea de uma vila à beira do rio entre árvores", "cn": "俯瞰绿树环绕的河畔小镇" },
+  "A different side of Zhangjiajie": { "ru": "Чжанцзяцзе, о котором вам не рассказывали", "es": "Otra cara de Zhangjiajie", "pt": "Outro lado de Zhangjiajie", "cn": "不一样的张家界" },
+  "Ilya shares a four-day itinerary through Zhangjiajie, Fenghuang and Furong, with tips on getting around. The video is in Russian.": { "ru": "Илья делится маршрутом на четыре дня по Чжанцзяцзе, Фэнхуану и Фужуну и рассказывает, как удобнее перемещаться между городами.", "es": "Ilya comparte un itinerario de cuatro días por Zhangjiajie, Fenghuang y Furong, con consejos para desplazarse. El vídeo está en ruso.", "pt": "Ilya partilha um itinerário de quatro dias por Zhangjiajie, Fenghuang e Furong, com sugestões para as deslocações. O vídeo está em russo.", "cn": "伊利亚分享张家界、凤凰古城和芙蓉镇的四日行程，并介绍如何安排交通。视频为俄语。" },
   "Play video": { "ru": "Смотреть видео", "es": "Reproducir vídeo", "pt": "Ver vídeo", "cn": "播放视频" },
   "Experience details (in Russian)": { "ru": "Узнать подробнее", "es": "Más información (en ruso)", "pt": "Saiba mais (em russo)", "cn": "体验详情（俄语）" },
   "Ilya in Shenzhen": { "ru": "Илья в Шэньчжэне", "es": "Ilya en Shenzhen", "pt": "Ilya em Shenzhen", "cn": "伊利亚在深圳" },
+  "Ilya at a travel conference in China": { "ru": "Илья на туристической конференции в Китае", "es": "Ilya en una conferencia de turismo en China", "pt": "Ilya numa conferência de turismo na China", "cn": "伊利亚在中国的旅游业会议上" },
   "Itineraries (in Russian)": { "ru": "Маршруты", "es": "Itinerarios (en ruso)", "pt": "Roteiros (em russo)", "cn": "行程（俄语）" },
   "Tailor-made journeys through China": {
     "ru": "Индивидуальные путешествия по Китаю",
@@ -9,11 +24,11 @@
     "pt": "Viagens à medida pela China",
     "cn": "中国定制旅行"
   },
-  "We’ll plan an itinerary around your interests and pace. We can help with hotels, transport and private tours, from the first plan to the details of your trip.": {
-    "ru": "Составим маршрут под ваши интересы и темп. Поможем с отелями, транспортом и частными экскурсиями — от первого плана до деталей поездки.",
-    "es": "Diseñamos un itinerario que se adapte a tus intereses y a tu ritmo. Te ayudamos con los hoteles, el transporte y las excursiones privadas, desde la planificación hasta los detalles del viaje.",
-    "pt": "Preparamos um itinerário de acordo com os seus interesses e o seu ritmo. Ajudamos com hotéis, transportes e excursões privadas, do primeiro plano aos detalhes da viagem.",
-    "cn": "根据您的兴趣和节奏设计行程，从规划路线到落实细节，协助安排酒店、交通和私人游览。"
+  "Itineraries, private tours and travel arrangements that fit your interests and pace.": {
+    "ru": "Маршруты, частные экскурсии и комфортная организация поездки — под ваши интересы и темп.",
+    "es": "Itinerarios, excursiones privadas y preparativos adaptados a tus intereses y a tu ritmo.",
+    "pt": "Itinerários, visitas privadas e uma viagem organizada ao seu ritmo e à medida dos seus interesses.",
+    "cn": "根据您的兴趣和节奏安排旅行路线、私人导览和出行细节，让旅途更轻松。"
   },
   "Discuss your trip": {
     "ru": "Обсудить поездку",
@@ -27,23 +42,23 @@
     "pt": "Ver itinerários",
     "cn": "查看旅行线路"
   },
-  "In China since 2015": {
-    "ru": "Китай с 2015 года",
-    "es": "En China desde 2015",
-    "pt": "Na China desde 2015",
-    "cn": "从2015年开始认识中国"
-  },
   "Meet Ilya, the founder of Chieasy": {
     "ru": "Илья, основатель Chieasy",
     "es": "Ilya, fundador de Chieasy",
     "pt": "Ilya, fundador da Chieasy",
     "cn": "认识 Chieasy 创始人伊利亚"
   },
-  "I’m Ilya, the founder of Chieasy. I’ve been living, studying and travelling in China since 2015. My team and I help you connect the places you want to see into a practical itinerary, with straightforward logistics and time to enjoy the trip.": {
-    "ru": "Я Илья, основатель Chieasy. С 2015 года живу в Китае, учусь и путешествую по стране. Вместе с командой помогаю соединить интересные вам места в удобный маршрут — с понятной логистикой и временем на саму поездку.",
-    "es": "Soy Ilya, fundador de Chieasy. Desde 2015 vivo y estudio en China, y sigo recorriendo el país. Con mi equipo te ayudo a reunir los lugares que quieres conocer en un itinerario cómodo, con desplazamientos claros y tiempo para disfrutar del viaje.",
-    "pt": "Sou Ilya, fundador da Chieasy. Vivo na China desde 2015 e continuo a estudar e a viajar pelo país. Com a minha equipa, ajudo a ligar os lugares que lhe interessam num itinerário prático, com deslocações simples e tempo para aproveitar a viagem.",
-    "cn": "我是 Chieasy 的创始人伊利亚。从2015年至今，我一直在中国生活、学习，也在各地旅行。我和团队会把您想去的地方串成一条好走的路线，提前理顺交通，为旅行本身留出时间。"
+  "I’ve been living, studying and travelling in China since 2015.": {
+    "ru": "С 2015 года живу в Китае, учусь и путешествую по стране.",
+    "es": "Desde 2015 vivo y estudio en China, y sigo recorriendo el país.",
+    "pt": "Vivo na China desde 2015 e continuo a estudar e a viajar pelo país.",
+    "cn": "从2015年至今，我一直在中国生活、学习，也在各地旅行。"
+  },
+  "My team and I help you connect the places you want to see into a practical itinerary, with straightforward logistics and time to enjoy the trip.": {
+    "ru": "Вместе с командой собираю маршрут из мест, которые вам интересны. Продумываем переезды и оставляем время на саму поездку.",
+    "es": "Con mi equipo te ayudo a reunir los lugares que quieres conocer en un itinerario cómodo, con desplazamientos claros y tiempo para disfrutar del viaje.",
+    "pt": "Com a minha equipa, ajudo a ligar os lugares que lhe interessam num itinerário prático, com deslocações simples e tempo para aproveitar a viagem.",
+    "cn": "我和团队会把您想去的地方串成一条好走的路线，提前理顺交通，为旅行本身留出时间。"
   },
   "Selected itineraries": {
     "ru": "Избранные маршруты",

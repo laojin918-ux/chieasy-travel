@@ -13,7 +13,7 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
+export function renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, heroPhoto, introBand, relatedBand }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -78,12 +78,11 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
           </li>`;
     }).join('\n          ');
     const body = `<article class="search-transfer">
-    <header class="search-offer-header">
-      <h1>${escape(title)}</h1>
+    ${heroPhoto({ src: photo, alt: 'Пример автомобиля для трансфера', caption: 'Пример автомобиля', variant: 'vehicle' })}
+    ${introBand(`<h1>${escape(title)}</h1>
       <p class="search-lead">${escape(intro)}</p>
-      <dl class="search-offer-facts"><div><dt>Пассажиры</dt><dd>${escape(capacity)}</dd></div><div><dt>Формат</dt><dd>Индивидуальный трансфер</dd></div></dl>
-    </header>
-    <div class="search-offer-layout">
+      <dl class="search-offer-facts"><div><dt>Пассажиры</dt><dd>${escape(capacity)}</dd></div><div><dt>Формат</dt><dd>Индивидуальный трансфер</dd></div></dl>`)}
+    <div class="search-wrap search-offer-layout">
       <aside class="search-reservation" aria-label="Заявка на трансфер">
         <p class="search-price"><strong class="search-fare">${escape(fare)}</strong> <small>${escape(fareDetails.join(' '))}</small></p>
         <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
@@ -94,11 +93,8 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
       <div class="search-offer-main">
         <section class="search-transfer-airport"><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
         <figure class="search-transfer-photos">
-          <div class="search-transfer-image-grid">
-            <img class="search-hero-photo" src="${photo}" alt="" decoding="async" />
-            <img class="search-hero-detail" src="${vehiclePhoto(detail)}" alt="" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>Примеры автомобилей</figcaption>
+          <img class="search-hero-detail" src="${vehiclePhoto(detail)}" alt="" loading="lazy" decoding="async" />
+          <figcaption>Ещё один пример автомобиля</figcaption>
         </figure>
         <section class="search-transfer-addons" id="transfer-addons">
           <h2>Дополнительные услуги</h2>
@@ -115,7 +111,7 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
       </div>
     </div>
   </article>
-  <section class="search-related search-related-links"><h2>Другие предложения</h2><ul>${related}</ul></section>`;
+  ${relatedBand('Другие предложения', related, 'search-related-links')}`;
     return [pathFor(lang, path), page({ lang, path, title, metaTitle, description, photo, body, availableLanguages: [lang], parent })];
   });
 }

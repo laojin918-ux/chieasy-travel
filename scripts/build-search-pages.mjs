@@ -91,7 +91,8 @@ const tours = [...home.matchAll(/<article class="excursion-card" id="excursion-(
     price: text(readPart(price, /<strong>([^<]+)<\/strong>/, 'price amount')),
     unit: text(readPart(price, /<span>([^<]+)<\/span>/, 'price unit')),
     priceNote: classText(card, 'p', 'excursion-price-note', true),
-    photo: `/${readPart(card, /<img src="\/?(assets\/excursions\/[^"/]+)"/, 'tour photo')}`,
+    photo: id === '127432' ? '/assets/images/inside-shenzhen-founder.jpg' :
+      `/${readPart(card, /<img src="\/?(assets\/excursions\/[^"/]+)"/, 'tour photo')}`,
     itinerary: programDays.length ? programDays : programParagraphs,
     multiDay: programDays.length > 0,
     logistics,
@@ -117,6 +118,40 @@ const transferAddons = Object.fromEntries([...home.matchAll(/value="(driver-day|
 if (Object.keys(transferAddons).length !== 2) throw new Error('Missing airport transfer add-ons');
 const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
+const vehicleExample = { en: 'Example transfer vehicle', ru: 'Пример автомобиля для трансфера', es: 'Ejemplo de vehículo de traslado', pt: 'Exemplo de veículo de transfer', cn: '接送车辆示例' };
+const tourHeroDescriptions = {
+  127432: { en: 'Ilya on the Shenzhen waterfront at sunset', ru: 'Илья на набережной Шэньчжэня на закате', es: 'Ilya junto al agua en Shenzhen al atardecer', pt: 'Ilya junto à água em Shenzhen ao pôr do sol', cn: '夕阳下的深圳滨水区与伊利亚' },
+  134396: { en: 'Ilya in front of the young Mao Zedong monument at Orange Isle', ru: 'Илья у памятника молодому Мао Цзэдуну на Оранжевом острове', es: 'Ilya ante el monumento al joven Mao Zedong en la Isla de las Naranjas', pt: 'Ilya diante do monumento ao jovem Mao Zedong na Ilha das Laranjas', cn: '伊利亚站在橘子洲青年毛泽东雕像前' },
+  133345: { en: 'Historic building on a tree-lined street in Guangzhou', ru: 'Историческое здание на тенистой улице Гуанчжоу', es: 'Edificio histórico en una calle arbolada de Cantón', pt: 'Edifício histórico numa rua arborizada de Cantão', cn: '广州绿树掩映的街道与历史建筑' },
+  133640: { en: 'Illuminated karst hills above the river in Yangshuo', ru: 'Подсвеченные карстовые горы над рекой в Яншо', es: 'Montañas kársticas iluminadas junto al río en Yangshuo', pt: 'Montanhas cársicas iluminadas junto ao rio em Yangshuo', cn: '阳朔河畔亮灯的喀斯特山峰' },
+  133644: { en: 'Traditional pavilion among trees in Hangzhou', ru: 'Традиционный павильон среди деревьев в Ханчжоу', es: 'Pabellón tradicional entre árboles en Hangzhou', pt: 'Pavilhão tradicional entre árvores em Hangzhou', cn: '杭州绿树间的传统楼阁' },
+  133382: { en: 'Aerial view of a riverside town among trees', ru: 'Вид с воздуха на город у реки среди деревьев', es: 'Vista aérea de un pueblo junto al río', pt: 'Vista aérea de uma vila à beira do rio', cn: '俯瞰绿树环绕的河畔小镇' },
+};
+const offerPhotoOverrides = {
+  'first-time-in-china': '/assets/images/zhangjiajie1.webp',
+  'south-china-golden-triangle': '/assets/images/inside-shenzhen-founder.jpg',
+  'custom-china-itinerary': '/assets/images/founder-interview.jpg',
+  'private-driver-china': vehiclePhoto(24),
+};
+const offerPhoto = offer => offerPhotoOverrides[offer.slug] || offer.photo;
+const offerPhotoDescriptions = {
+  'inside-shenzhen': 'Илья на набережной Шэньчжэня на закате',
+  'first-time-in-china': 'Каменные столбы Чжанцзяцзе',
+  'avatar-mountains': 'Каменные столбы Чжанцзяцзе',
+  'china-nature': 'Река и карстовые холмы в окрестностях Яншо',
+  'south-china-golden-triangle': tourHeroDescriptions[127432].ru,
+  'historical-china': 'Каменная буддийская скульптура',
+  'cyber-china': 'Огни вечернего Чунцина',
+  'china-content-creator': 'Вечерняя панорама Чунцина',
+  'china-gastro-tour': 'Китайские блюда на столе',
+  'china-travel-consultation': 'Илья даёт интервью на туристическом мероприятии',
+  'custom-china-itinerary': 'Илья даёт интервью на туристическом мероприятии',
+  'private-driver-china': 'Пример автомобиля с водителем',
+  'xinjiang-road-trip': 'Автомобиль на дороге среди гор и равнин Синьцзяна',
+  'helicopter-flights-china': 'Вертолёт над скалами Чжанцзяцзе',
+  'yangshuo-river-boat': 'Бамбуковый плот у карстовых гор в Яншо',
+  'chongqing-night-views': 'Зрители смотрят вечернее световое шоу над Чунцином',
+};
 
 const pathFor = (lang, path) => `${language[lang].folder}/${path}/`;
 const homepageFor = lang => `${language[lang].folder}/`;
@@ -155,7 +190,7 @@ function navigation(lang, path, availableLanguages) {
     return `\n      ${navLink(section, labels.nav)}`;
   }).join('') : '';
   return `<header class="search-header"><div class="search-wrap search-header-inner">
-    <a class="search-brand" href="${homepageFor(lang)}"><img src="/assets/chieasy-logo.jpg" alt="" width="42" height="42" />${brand}</a>
+    <a class="search-brand" href="${homepageFor(lang)}">${brand}</a>
     <nav class="search-nav" aria-label="${escape(offerDetails.labels[lang].nav)}">
       ${navLink('tours', lang === 'ru' ? 'Экскурсии' : pack.catalog)}
       ${navLink('airport-transfers', lang === 'ru' ? 'Трансферы' : pack.transfers)}${additionalLinks}
@@ -217,21 +252,23 @@ ${alternates.join('\n')}
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
-  <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=6" />
+  <link rel="stylesheet" href="/assets/signature.css?v=platinum" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=platinum" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
 ${navigation(lang, path, availableLanguages)}
-<main class="search-wrap search-main" id="top">
-  ${crumb.markup}
+<main class="search-main" id="top">
+  <div class="search-crumb-band"><div class="search-wrap">${crumb.markup}</div></div>
   ${body}
 </main>
 <footer class="search-footer"><div class="search-wrap search-footer-inner">
-  <a href="${homepageFor(lang)}">${brand}</a>
-  <a href="${pathFor(lang, 'tours')}">${escape(pack.catalog)}</a>
-  <a href="${pathFor(lang, 'airport-transfers')}">${escape(pack.transfers)}</a>
-  ${legalLinks(lang)}
+  <a class="search-footer-brand" href="${homepageFor(lang)}">${brand}</a>
+  <div class="search-footer-links">
+    <a href="${pathFor(lang, 'tours')}">${escape(pack.catalog)}</a>
+    <a href="${pathFor(lang, 'airport-transfers')}">${escape(pack.transfers)}</a>
+    ${legalLinks(lang)}
+  </div>
 </div></footer>
 </body>
 </html>
@@ -242,11 +279,22 @@ function tourPrice(tour, lang) {
   return `${escape(translate(tour.price, lang))} <small>${escape(translate(tour.unit, lang))}</small>`;
 }
 
-function heroPhoto({ src, alt = '', caption }) {
-  return `<figure class="search-hero-media">
-      <img class="search-hero-photo" src="${escape(src)}" alt="${escape(alt)}" fetchpriority="high" />${caption ? `
+function heroPhoto({ src, alt = '', caption, variant = 'landscape' }) {
+  const upperCrop = ['/assets/images/founder-interview.jpg', '/assets/excursions/134396.jpg'].includes(src);
+  return `<figure class="search-hero-media search-hero-media--${variant}${upperCrop ? ' search-hero-media--upper' : ''}">
+      <img class="search-hero-photo" src="${escape(src)}" alt="${escape(alt)}" fetchpriority="high" decoding="async" />${caption ? `
       <figcaption class="search-hero-caption">${escape(caption)}</figcaption>` : ''}
     </figure>`;
+}
+
+function introBand(content, variant = 'offer') {
+  return `<header class="search-intro-band search-intro-band--${variant}"><div class="search-wrap">
+      ${content}
+    </div></header>`;
+}
+
+function relatedBand(title, items, className = '') {
+  return `<section class="search-related-band ${className}"><div class="search-wrap search-related"><h2>${escape(title)}</h2><ul>${items}</ul></div></section>`;
 }
 
 function tourFacts(tour, lang) {
@@ -270,8 +318,8 @@ function tourCosts(tour, lang) {
 }
 
 function tourGallery(tour, lang) {
-  const gallery = offerDetails.galleries[tour.id];
-  if (!gallery) return '';
+  const gallery = offerDetails.galleries[tour.id]?.filter(({ file }) => tour.photo !== `/assets/images/${file}`);
+  if (!gallery?.length) return '';
   return `<section class="search-gallery">
     <h2>${escape(offerDetails.labels[lang].gallery)}</h2>
     <div class="search-gallery-grid">${gallery.map(({ file, caption }) => `<figure>
@@ -295,15 +343,14 @@ function tourPage(tour, lang) {
   const related = tours.filter(item => item.id !== tour.id).map(item => `<li><a href="${tourPath(lang, item)}">${escape(translate(item.title, lang))}</a></li>`).join('');
   const guideDetails = guide ? `<p>${escape(guide.organizer)}</p><p>${escape(guide.booking)}</p>` : `<p>${escape(pack.meetingByArrangement)}</p>`;
   const tourName = guide ? `<p class="search-facts">${escape(originalTitle)}</p>` : '';
-  const localLinks = guide ? `<section class="search-related"><h2>Ещё в Шэньчжэне</h2><ul><li><a href="${shenzhenTransferPath}">${escape(guide.transferLink)}</a></li><li><a href="${shenzhenCustomTourPath}">Авторский день «Шэньчжэнь изнутри»</a></li></ul></section>` : '';
+  const localLinks = guide ? relatedBand('Ещё в Шэньчжэне', `<li><a href="${shenzhenTransferPath}">${escape(guide.transferLink)}</a></li><li><a href="${shenzhenCustomTourPath}">Авторский день «Шэньчжэнь изнутри»</a></li>`) : '';
   const body = `<article class="search-tour">
-    <header class="search-offer-header">
-      <p class="search-eyebrow">${local('city')}</p>
+    ${heroPhoto({ src: tour.photo, alt: tourHeroDescriptions[tour.id][lang] })}
+    ${introBand(`<p class="search-eyebrow">${local('city')}</p>
       <h1>${escape(title)}</h1>${tourName}
       <p class="search-lead">${guide ? escape(guide.intro) : local('teaser')}</p>
-      ${tourFacts(tour, lang)}
-    </header>
-    <div class="search-offer-layout">
+      ${tourFacts(tour, lang)}`)}
+    <div class="search-wrap search-offer-layout">
       <aside class="search-reservation" aria-label="${escape(guide?.cta || pack.book)}">
         <p class="search-price">${tourPrice(tour, lang)}</p>${priceNote}
         <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}">${escape(guide?.cta || pack.book)}</a>
@@ -311,7 +358,6 @@ function tourPage(tour, lang) {
         <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
       <div class="search-offer-main">
-        ${heroPhoto({ src: tour.photo, alt: translate(tour.city, lang) })}
         <div class="search-details">
           <section><h2>${escape(guide?.programHeading || pack.program)}</h2>${itinerary}</section>
           <section><h2>${escape(guide?.practicalHeading || pack.practicalDetails)}</h2><p>${guide ? escape(guide.practical) : local('logistics')}</p>${guideDetails}</section>
@@ -321,7 +367,7 @@ function tourPage(tour, lang) {
       </div>
     </div>
   </article>${localLinks}
-  <section class="search-related"><h2>${escape(pack.relatedTours)}</h2><ul>${related}</ul></section>`;
+  ${relatedBand(pack.relatedTours, related)}`;
   return page({ lang, path: `tours/${tour.slug}`, title, metaTitle: guide?.metaTitle, description: guide?.metaDescription || pack.tourMeta[tour.id], photo: tour.photo, body,
     parent: { name: pack.catalog, url: pathFor(lang, 'tours') } });
 }
@@ -342,8 +388,9 @@ function catalogPage(lang) {
     </article>`;
   }).join('\n    ');
   return page({ lang, path: 'tours', title: pack.catalog, description: pack.catalogMeta, photo: tours[0].photo,
-    body: `<div class="search-catalog-hero"><h1>${escape(pack.catalog)}</h1><p class="search-lead search-catalog-intro">${escape(pack.catalogIntro)}</p></div>
-    <div class="search-cards">${cards}</div>` });
+    body: `${heroPhoto({ src: tours[0].photo, alt: tourHeroDescriptions[tours[0].id][lang] })}
+    ${introBand(`<h1>${escape(pack.catalog)}</h1><p class="search-lead">${escape(pack.catalogIntro)}</p>`, 'catalog')}
+    <div class="search-catalog-band"><div class="search-wrap search-cards">${cards}</div></div>` });
 }
 
 function transferPage(lang) {
@@ -358,40 +405,42 @@ function transferPage(lang) {
     return `<li id="${city.id}"><a href="${href}" aria-label="${escape(label)}">${escape(city.name)}<span aria-hidden="true">→</span></a></li>`;
   }).join('\n      ');
   return page({ lang, path: 'airport-transfers', title: pack.transferTitle, description: pack.transferMeta, photo: transferPhoto,
-    body: `<div class="search-tour-hero">
-    <div class="search-tour-heading"><h1>${escape(pack.transferTitle)}</h1>
+    body: `${heroPhoto({ src: transferPhoto, alt: vehicleExample[lang], caption: photoCaption, variant: 'vehicle' })}
+    ${introBand(`<h1>${escape(pack.transferTitle)}</h1>
       <p class="search-lead">${escape(pack.transferIntro)}</p>
       <div class="search-book"><p class="search-price">${escape(translate(transferRate, lang))}</p>
       <a class="search-button" href="#transfer-cities">${escape(pack.transferCities)}</a>
       <p class="search-book-note">${escape(pack.transferNote)}</p>
-      <div class="search-conditions">${legalLinks(lang)}</div></div>
-    </div>${heroPhoto({ src: transferPhoto, caption: photoCaption })}
-  </div>
-  <section class="search-related" id="transfer-cities"><h2>${escape(pack.transferCities)}</h2>
-    <ul class="search-city-list">${cityLinks}</ul></section>` });
+      <div class="search-conditions">${legalLinks(lang)}</div></div>`, 'catalog')}
+    <section class="search-related-band" id="transfer-cities"><div class="search-wrap search-related"><h2>${escape(pack.transferCities)}</h2>
+      <ul class="search-city-list">${cityLinks}</ul></div></section>` });
 }
 
 function russianOfferPage(section, offer) {
   const lang = 'ru';
   const sectionCopy = russianOfferSections[section];
-  const photo = offer.photo || '/assets/chieasy-logo.jpg';
+  const photo = offerPhoto(offer);
   const ctaHref = offer.routeId ? `/#route/ru/${offer.routeId}` : offer.cta.href;
   const sections = offer.details.map(({ heading, text }) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('\n    ');
-  const cover = offer.photo ? heroPhoto({ src: photo }) : '';
+  const variant = offer.slug === 'private-driver-china' ? 'vehicle' :
+    ['hotels-china', 'waterfall-hotels-china'].includes(offer.slug) ? 'portrait' : 'landscape';
+  const cover = photo ? heroPhoto({ src: photo, alt: offerPhotoDescriptions[offer.slug] || '',
+    caption: variant === 'vehicle' ? 'Пример автомобиля' : '', variant }) : '';
   const requestNote = offer.slug === 'china-travel-consultation' ? '' : `<p class="search-book-note">${escape(offerDetails.labels[lang].requested)}</p>`;
-  const relatedShenzhen = offer.routeId === 'shenzhen-guide' ? `<section class="search-related"><h2>Ещё в Шэньчжэне</h2><ul><li><a href="${shenzhenGuidePath}">Экскурсия с русскоязычным гидом</a></li><li><a href="${shenzhenTransferPath}">Трансфер из аэропорта Баоань</a></li></ul></section>` : '';
+  const relatedShenzhen = offer.routeId === 'shenzhen-guide' ? relatedBand('Ещё в Шэньчжэне', `<li><a href="${shenzhenGuidePath}">Экскурсия с русскоязычным гидом</a></li><li><a href="${shenzhenTransferPath}">Трансфер из аэропорта Баоань</a></li>`) : '';
   const body = `<article class="search-standalone-offer">
-    <header class="search-offer-header"><h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p></header>
-    <div class="search-offer-layout">
+    ${cover}
+    ${introBand(`<h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p>`)}
+    <div class="search-wrap search-offer-layout">
       <aside class="search-reservation" aria-label="${escape(offer.cta.label)}">
         <a class="search-button" href="${escape(ctaHref)}">${escape(offer.cta.label)}</a>
         ${requestNote}
         <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
-      <div class="search-offer-main">${cover}<div class="search-details">${sections}</div></div>
+      <div class="search-offer-main"><div class="search-details">${sections}</div></div>
     </div>
   </article>${relatedShenzhen}`;
-  return page({ lang, path: `${section}/${offer.slug}`, title: offer.title, description: offer.description, photo, body,
+  return page({ lang, path: `${section}/${offer.slug}`, title: offer.title, description: offer.description, photo: photo || '/assets/chieasy-logo.jpg', body,
     parent: { name: sectionCopy.nav, url: pathFor(lang, section) }, availableLanguages: russianOnly });
 }
 
@@ -399,13 +448,18 @@ function offerCatalog(section, offers) {
   const lang = 'ru';
   const labels = russianOfferSections[section];
   const tiles = offers.map(offer => {
-    const photo = offer.photo ? `\n    <img src="${escape(offer.photo)}" alt="" width="900" height="563" loading="lazy" />` : '';
+    const src = offerPhoto(offer);
+    const photo = src ? `\n    <img src="${escape(src)}" alt="" width="900" height="563" loading="lazy" />` : '';
     return `<article class="search-card"><a href="${pathFor(lang, `${section}/${offer.slug}`)}">${photo}
     <div class="search-card-content"><h2>${escape(offer.title)}</h2><p>${escape(offer.description)}</p></div></a></article>`;
   }).join('\n');
-  const body = `<div class="search-catalog-hero"><h1>${escape(labels.title)}</h1><p class="search-lead search-catalog-intro">${escape(labels.intro)}</p></div><div class="search-cards">${tiles}</div>`;
+  const hero = section === 'routes'
+    ? heroPhoto({ src: '/assets/images/xinjiang-road-trip.jpg', alt: offerPhotoDescriptions['xinjiang-road-trip'] })
+    : heroPhoto({ src: '/assets/images/founder-interview.jpg', alt: offerPhotoDescriptions['china-travel-consultation'] });
+  const body = `${hero}${introBand(`<h1>${escape(labels.title)}</h1><p class="search-lead">${escape(labels.intro)}</p>`, 'catalog')}
+    <div class="search-catalog-band"><div class="search-wrap search-cards">${tiles}</div></div>`;
   return page({ lang, path: section, title: labels.title, description: labels.intro,
-    photo: offers.find(offer => offer.photo)?.photo || '/assets/chieasy-logo.jpg', body, availableLanguages: russianOnly });
+    photo: section === 'routes' ? '/assets/images/xinjiang-road-trip.jpg' : '/assets/images/founder-interview.jpg', body, availableLanguages: russianOnly });
 }
 
 const pages = localizeHomePages({ html: home, client, transferRoundTrips });
@@ -418,7 +472,7 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, heroPhoto, introBand, relatedBand }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {

@@ -27,9 +27,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Chieasy Travel","url":"https://chieasytravel.com/","logo":"https://chieasytravel.com/assets/chieasy-logo.jpg"}</script>
 
   <link rel="stylesheet" href="/style.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
+  <link rel="stylesheet" href="/assets/signature.css?v=platinum" />
   <link rel="stylesheet" href="/assets/signature-home.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/home-editorial.css?v=transfer-addons" />
+  <link rel="stylesheet" href="/assets/home-editorial.css?v=platinum" />
   <!-- home language alternates -->
   <link rel="alternate" hreflang="en" href="https://chieasytravel.com/" />
   <link rel="alternate" hreflang="ru" href="https://chieasytravel.com/ru/" />
@@ -42,16 +42,11 @@
 <body class="signature-home editorial-home">
 <header class="site-header">
   <a class="brand" href="#top">
-    <img src="/assets/chieasy-logo.jpg" alt="Logotipo de Chieasy Travel" />
+    <img src="/assets/chieasy-logo.jpg" alt="" />
     <span>Chieasy Travel</span>
   </a>
-  <button class="menu-toggle" aria-label="Abrir menú">☰</button>
-  <nav class="nav">
-    <a href="/ru/routes/" hreflang="ru">Itinerarios (en ruso)</a>
-    <a href="/es/tours/" data-search-path="/tours/">Excursiones</a>
-    <a href="/es/airport-transfers/" data-search-path="/airport-transfers/">Traslados</a>
-    <a href="#about">Quiénes somos</a>
-    <a href="#faq">Información útil</a>
+  <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+  <nav class="nav" id="primary-navigation" aria-label="Navegación principal">
     <div class="lang-switch" aria-label="Selector de idioma">
       <a href="/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
       <a href="/ru/" data-lang="ru" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
@@ -59,48 +54,162 @@
       <a href="/pt/" data-lang="pt" hreflang="pt" lang="pt" aria-label="Português">PT</a>
       <a href="/zh-cn/" data-lang="cn" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文">CN</a>
     </div>
-    <div class="nav-social-links" aria-label="Redes sociales">
-      <a class="social-link" href="https://youtu.be/4837e_teFuw" target="_blank" rel="noopener" data-video-link aria-label="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.4V8.6l5.8 3.4L10 15.4Z"/></svg>
-      </a>
-      <a class="social-link" href="https://instagram.com/king.kongcn" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2Zm4.8 3.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Zm5-2.7a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
-      </a>
-      <a class="social-link social-link-text" href="https://vk.com/kingkongoff" target="_blank" rel="noopener" aria-label="VK">VK</a>
-      <a class="social-link" href="https://t.me/kingkongoff" target="_blank" rel="noopener" aria-label="Telegram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.2 18.4 20c-.2 1-.9 1.2-1.7.7l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.8 13.3.8 11.7c-1-.3-1-1.1.2-1.5L20.4 2.7c.9-.3 1.7.2 1.3 1.5Z"/></svg>
-      </a>
-      <a class="social-link" href="https://wa.me/79173679853" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 1 8.4 14.9L21.7 22l-5.2-1.3A9.9 9.9 0 0 1 2 12 10 10 0 0 1 12 2Zm0 2a8 8 0 0 0-6.7 12.3l.3.5-.8 2.9 3-.8.5.3A8 8 0 1 0 12 4Zm-3.1 3.9c.2 0 .5 0 .7.5l.8 1.8c.1.3.1.5 0 .7l-.5.7c-.2.2-.2.4 0 .7.4.8 1 1.5 1.7 2 .8.6 1.5.9 1.8 1 .3.1.5.1.7-.2l.8-1c.2-.3.5-.3.8-.2l1.9.9c.3.2.5.3.5.5 0 .7-.5 1.5-1.1 1.9-.7.4-1.7.5-3.1 0a10.6 10.6 0 0 1-5.8-5.1c-.8-1.4-.8-2.5-.5-3.2.4-.8 1-1.4 1.6-1.5Z"/></svg>
-      </a>
+    <div class="editorial-header-contact">
+      <a class="editorial-header-whatsapp" href="https://wa.me/79173679853" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="nav-cta" href="#quiz">Hablemos de tu viaje</a>
     </div>
-    <a class="nav-cta nav-whatsapp-cta" href="#quiz">Hablemos de tu viaje</a>
-    <a class="nav-cta nav-mobile-cta" href="#quiz">Hablemos de tu viaje</a>
+    <div class="editorial-main-nav">
+      <a href="/ru/routes/" hreflang="ru">Itinerarios (en ruso)</a>
+      <a href="/es/tours/" data-search-path="/tours/">Excursiones</a>
+      <a href="/es/airport-transfers/" data-search-path="/airport-transfers/">Traslados</a>
+      <a href="#about">Quiénes somos</a>
+      <a href="#faq">Información útil</a>
+    </div>
   </nav>
 </header>
 
 <main id="top">
-  <section class="editorial-hero editorial-wrap" aria-labelledby="home-heading">
-    <div class="editorial-hero-copy">
-      <h1 id="home-heading">Viajes a medida por China</h1>
-      <p>Diseñamos un itinerario que se adapte a tus intereses y a tu ritmo. Te ayudamos con los hoteles, el transporte y las excursiones privadas, desde la planificación hasta los detalles del viaje.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#quiz">Hablemos de tu viaje</a>
-        <a class="editorial-text-link" href="#routes">Ver itinerarios</a>
+  <section class="editorial-hero" aria-labelledby="home-heading">
+    <figure class="editorial-hero-photo">
+      <img src="/assets/excursions/133640.jpg" width="900" height="563" alt="Montañas kársticas iluminadas junto al río en Yangshuo" fetchpriority="high" />
+      <figcaption>Yangshuo de noche</figcaption>
+    </figure>
+    <div class="editorial-wrap editorial-hero-inner">
+      <div class="editorial-hero-copy">
+        <h1 id="home-heading">Viajes a medida por China</h1>
+        <p>Itinerarios, excursiones privadas y preparativos adaptados a tus intereses y a tu ritmo.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#quiz">Hablemos de tu viaje</a>
+          <a class="editorial-text-link" href="#routes">Ver itinerarios</a>
+        </div>
       </div>
     </div>
-    <figure class="editorial-hero-photo">
-      <img src="/assets/editorial/shenzhen-bay-680.jpg" srcset="/assets/editorial/shenzhen-bay-680.jpg 680w, /assets/editorial/shenzhen-bay-960.jpg 960w, /assets/editorial/shenzhen-bay-1360.jpg 1360w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 57vw, 716px" width="1360" height="908" alt="Bahía de Shenzhen" fetchpriority="high" />
-      <figcaption>Bahía de Shenzhen</figcaption>
-    </figure>
   </section>
 
-  <section class="editorial-section editorial-founder editorial-wrap" id="about" aria-labelledby="about-heading">
-    <figure><img src="/assets/editorial/ilya-interview-840.jpg" width="840" height="559" alt="Ilya en una conferencia de turismo en China" loading="lazy" decoding="async" /></figure>
-    <div>
-      <p class="editorial-kicker">En China desde 2015</p>
-      <h2 id="about-heading">Ilya, fundador de Chieasy</h2>
-      <p>Soy Ilya, fundador de Chieasy. Desde 2015 vivo y estudio en China, y sigo recorriendo el país. Con mi equipo te ayudo a reunir los lugares que quieres conocer en un itinerario cómodo, con desplazamientos claros y tiempo para disfrutar del viaje.</p>
+  <section class="editorial-section editorial-founder" id="about" aria-labelledby="about-heading">
+    <div class="editorial-wrap editorial-founder-inner">
+      <div class="editorial-founder-copy">
+        <h2 id="about-heading">Ilya, fundador de Chieasy</h2>
+        <p>Desde 2015 vivo y estudio en China, y sigo recorriendo el país.</p>
+        <p>Con mi equipo te ayudo a reunir los lugares que quieres conocer en un itinerario cómodo, con desplazamientos claros y tiempo para disfrutar del viaje.</p>
+      </div>
+      <figure><img src="/assets/editorial/ilya-interview-840.jpg" width="840" height="559" alt="Ilya en una conferencia de turismo en China" loading="lazy" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="editorial-section editorial-services" id="services" aria-labelledby="services-heading">
+    <div class="editorial-wrap">
+      <div class="editorial-section-head"><h2 id="services-heading">Servicios de viaje</h2></div>
+      <div class="editorial-services-grid">
+        <article class="editorial-service-card">
+          <img class="editorial-service-photo" src="/assets/images/zhangjiajie1.webp" width="1267" height="844" alt="Picos de arenisca en Zhangjiajie" loading="lazy" decoding="async" />
+          <h3>Diseño de itinerarios a medida</h3>
+          <p>Veremos qué ciudades visitar, cómo desplazarte entre ellas y en qué zonas conviene alojarte.</p>
+          <a class="editorial-text-link" href="/ru/services/custom-china-itinerary/" hreflang="ru" data-hide-lang="en es pt cn" hidden>Cómo diseñamos tu itinerario</a>
+          <a class="editorial-text-link" href="#quiz" data-hide-lang="ru">Hablemos de tu viaje</a>
+        </article>
+        <article class="editorial-service-card" id="excursions">
+          <img class="editorial-service-photo" src="/assets/excursions/133345.jpg" width="900" height="563" alt="Calle del barrio histórico de Guangzhou" loading="lazy" decoding="async" />
+          <h3>Excursiones guiadas</h3>
+          <p>Encuentra visitas urbanas y viajes de varios días. Cada ficha indica el programa, el tamaño del grupo y el idioma del guía.</p>
+          <a class="editorial-text-link" href="/es/tours/" data-search-path="/tours/">Ver excursiones</a>
+        </article>
+        <article class="editorial-service-card">
+          <img class="editorial-service-photo" src="/assets/transfers/vehicle-19.jpg" width="1200" height="885" alt="Monovolumen negro aparcado al aire libre" loading="lazy" decoding="async" />
+          <h3>Recogida en el aeropuerto y traslado al hotel</h3>
+          <p>Indícanos el aeropuerto, la hora de llegada, el número de pasajeros y el equipaje. Te confirmaremos el vehículo, el punto de encuentro y el precio.</p>
+          <p class="transfer-rate">150 USD por vehículo · 1–5 pasajeros</p>
+          <a class="editorial-text-link" href="/es/airport-transfers/" data-search-path="/airport-transfers/">Ver traslados desde aeropuertos</a>
+        </article>
+        <article class="editorial-service-card" id="consultation">
+          <img class="editorial-service-photo" src="/assets/excursions/133644.jpg" width="900" height="563" alt="Pabellón entre árboles en Hangzhou" loading="lazy" decoding="async" />
+          <h3>Revisamos tu viaje en 45 minutos</h3>
+          <p>Hablaremos del itinerario, los desplazamientos, las zonas donde alojarte y los preparativos del viaje. Te ayudaremos a decidir qué conviene resolver antes de reservar.</p>
+          <p class="editorial-consult-price" data-price-text="consultation-price">€149</p>
+          <a class="editorial-text-link" href="/ru/services/china-travel-consultation/" hreflang="ru" data-hide-lang="en es pt cn" hidden>Detalles de la consulta</a>
+          <a class="editorial-text-link" href="https://book.stripe.com/4gMaEWfXRgyQfcugOU8so1u" target="_blank" rel="noopener" data-payment-link data-hide-lang="ru">Reservar</a>
+        </article>
+      </div>
+      <details class="editorial-transfer-picker" id="airport-transfers">
+        <summary>Buscar ciudades</summary>
+        <div class="transfer-cities">
+          <div class="transfer-picker-tools">
+            <label class="transfer-search"><span>Buscar ciudades</span><input id="transferCitySearch" type="search" autocomplete="off" aria-controls="transferCityList" /></label>
+            <a class="transfer-all" href="/es/airport-transfers/" data-search-path="/airport-transfers/">Todas las ciudades</a>
+          </div>
+          <div class="transfer-city-list" id="transferCityList">
+            <button type="button" class="transfer-city" id="excursion-133884" data-booking-label="Трансфер из аэропорта · Пекин (Beijing) · USD 150" data-max-guests="5" data-city-search="Beijing | Пекин | Pekín | Pequim | 北京 | " aria-haspopup="dialog" data-transfer-id="beijing" data-transfer-round-trip="Gran Muralla China en Mutianyu"><span class="transfer-city-name">Pekín</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шанхай (Shanghai) · USD 150" data-max-guests="5" data-city-search="Shanghai | Шанхай | Shanghái | Xangai | 上海 | " aria-haspopup="dialog" data-transfer-id="shanghai" data-transfer-round-trip="Disneyland de Shanghái"><span class="transfer-city-name">Shanghái</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шэньчжэнь (Shenzhen) · USD 150" data-max-guests="5" data-city-search="Shenzhen | Шэньчжэнь | Shenzhen | Shenzhen | 深圳 | " aria-haspopup="dialog" data-transfer-id="shenzhen" data-transfer-round-trip="Guangzhou"><span class="transfer-city-name">Shenzhen</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чунцин (Chongqing) · USD 150" data-max-guests="5" data-city-search="Chongqing | Чунцин | Chongqing | Chongqing | 重庆 | " aria-haspopup="dialog" data-transfer-id="chongqing" data-transfer-round-trip="Esculturas rupestres de Baodingshan, Dazu"><span class="transfer-city-name">Chongqing</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуанчжоу (Guangzhou) · USD 150" data-max-guests="5" data-city-search="Guangzhou | Гуанчжоу | Guangzhou | Guangzhou | 广州 | " aria-haspopup="dialog" data-transfer-id="guangzhou" data-transfer-round-trip="Shenzhen"><span class="transfer-city-name">Guangzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чэнду (Chengdu) · USD 150" data-max-guests="5" data-city-search="Chengdu | Чэнду | Chengdu | Chengdu | 成都 | " aria-haspopup="dialog" data-transfer-id="chengdu" data-transfer-round-trip="Sistema de riego de Dujiangyan"><span class="transfer-city-name">Chengdu</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Тяньцзинь (Tianjin) · USD 150" data-max-guests="5" data-city-search="Tianjin | Тяньцзинь | Tianjin | Tianjin | 天津 | " aria-haspopup="dialog" data-transfer-id="tianjin" data-transfer-round-trip="Casco antiguo de Yangliuqing"><span class="transfer-city-name">Tianjin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ухань (Wuhan) · USD 150" data-max-guests="5" data-city-search="Wuhan | Ухань | Wuhan | Wuhan | 武汉 | " aria-haspopup="dialog" data-transfer-id="wuhan" data-transfer-round-trip="Parque de Moshan, lago del Este"><span class="transfer-city-name">Wuhan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дунгуань (Dongguan) · USD 150" data-max-guests="5" data-city-search="Dongguan | Дунгуань | Dongguan | Dongguan | 东莞 | " aria-haspopup="dialog" data-transfer-id="dongguan" data-transfer-round-trip="Lago Songshan"><span class="transfer-city-name">Dongguan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сиань (Xi’an) · USD 150" data-max-guests="5" data-city-search="Xi’an | Сиань | Xi’an | Xi’an | 西安 | " aria-haspopup="dialog" data-transfer-id="xian" data-transfer-round-trip="Ejército de Terracota"><span class="transfer-city-name">Xi’an</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ханчжоу (Hangzhou) · USD 150" data-max-guests="5" data-city-search="Hangzhou | Ханчжоу | Hangzhou | Hangzhou | 杭州 | " aria-haspopup="dialog" data-transfer-id="hangzhou" data-transfer-round-trip="Bosque inundado del lago Qingshan"><span class="transfer-city-name">Hangzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Фошань (Foshan) · USD 150" data-max-guests="5" data-city-search="Foshan | Фошань | Foshan | Foshan | 佛山 | " aria-haspopup="dialog" data-transfer-id="foshan" data-transfer-round-trip="Monte Xiqiao"><span class="transfer-city-name">Foshan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Нанкин (Nanjing) · USD 150" data-max-guests="5" data-city-search="Nanjing | Нанкин | Nanjing | Nanjing | 南京 | " aria-haspopup="dialog" data-transfer-id="nanjing" data-transfer-round-trip="Monte Qixia"><span class="transfer-city-name">Nanjing</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шэньян (Shenyang) · USD 150" data-max-guests="5" data-city-search="Shenyang | Шэньян | Shenyang | Shenyang | 沈阳 | " aria-haspopup="dialog" data-transfer-id="shenyang" data-transfer-round-trip="Parque paisajístico de Qipanshan"><span class="transfer-city-name">Shenyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Циндао (Qingdao) · USD 150" data-max-guests="5" data-city-search="Qingdao | Циндао | Qingdao | Qingdao | 青岛 | " aria-haspopup="dialog" data-transfer-id="qingdao" data-transfer-round-trip="Área paisajística del monte Laoshan"><span class="transfer-city-name">Qingdao</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзинань (Jinan) · USD 150" data-max-guests="5" data-city-search="Jinan | Цзинань | Jinan | Jinan | 济南 | " aria-haspopup="dialog" data-transfer-id="jinan" data-transfer-round-trip="Parque de la montaña Jiuru"><span class="transfer-city-name">Jinan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанша (Changsha) · USD 150" data-max-guests="5" data-city-search="Changsha | Чанша | Changsha | Changsha | 长沙 | " aria-haspopup="dialog" data-transfer-id="changsha" data-transfer-round-trip="Museo de Cerámica de Tongguan"><span class="transfer-city-name">Changsha</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Харбин (Harbin) · USD 150" data-max-guests="5" data-city-search="Harbin | Харбин | Harbin | Harbin | 哈尔滨 | " aria-haspopup="dialog" data-transfer-id="harbin" data-transfer-round-trip="Parque de la Isla del Sol"><span class="transfer-city-name">Harbin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжэнчжоу (Zhengzhou) · USD 150" data-max-guests="5" data-city-search="Zhengzhou | Чжэнчжоу | Zhengzhou | Zhengzhou | 郑州 | " aria-haspopup="dialog" data-transfer-id="zhengzhou" data-transfer-round-trip="Templo Shaolin"><span class="transfer-city-name">Zhengzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Куньмин (Kunming) · USD 150" data-max-guests="5" data-city-search="Kunming | Куньмин | Kunming | Kunming | 昆明 | " aria-haspopup="dialog" data-transfer-id="kunming" data-transfer-round-trip="Bosque de Piedra de Shilin"><span class="transfer-city-name">Kunming</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Далянь (Dalian) · USD 150" data-max-guests="5" data-city-search="Dalian | Далянь | Dalian | Dalian | 大连 | " aria-haspopup="dialog" data-transfer-id="dalian" data-transfer-round-trip="Zona turística de Jinshitan"><span class="transfer-city-name">Dalian</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сучжоу (Suzhou) · USD 150" data-max-guests="5" data-city-search="Suzhou | Сучжоу | Suzhou | Suzhou | 苏州 | " aria-haspopup="dialog" data-transfer-id="suzhou" data-transfer-round-trip="Casco antiguo de Tongli"><span class="transfer-city-name">Suzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанчунь (Changchun) · USD 150" data-max-guests="5" data-city-search="Changchun | Чанчунь | Changchun | Changchun | 长春 | " aria-haspopup="dialog" data-transfer-id="changchun" data-transfer-round-trip="Parque forestal nacional de Jingyuetan"><span class="transfer-city-name">Changchun</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Фучжоу (Fuzhou) · USD 150" data-max-guests="5" data-city-search="Fuzhou | Фучжоу | Fuzhou | Fuzhou | 福州 | " aria-haspopup="dialog" data-transfer-id="fuzhou" data-transfer-round-trip="Monte Gushan"><span class="transfer-city-name">Fuzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуйян (Guiyang) · USD 150" data-max-guests="5" data-city-search="Guiyang | Гуйян | Guiyang | Guiyang | 贵阳 | " aria-haspopup="dialog" data-transfer-id="guiyang" data-transfer-round-trip="Casco antiguo de Qingyan"><span class="transfer-city-name">Guiyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хайкоу (Haikou) · USD 150" data-max-guests="5" data-city-search="Haikou | Хайкоу | Haikou | Haikou | 海口 | " aria-haspopup="dialog" data-transfer-id="haikou" data-transfer-round-trip="Geoparque volcánico de Shishan"><span class="transfer-city-name">Haikou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хэфэй (Hefei) · USD 150" data-max-guests="5" data-city-search="Hefei | Хэфэй | Hefei | Hefei | 合肥 | " aria-haspopup="dialog" data-transfer-id="hefei" data-transfer-round-trip="Casco antiguo de Sanhe"><span class="transfer-city-name">Hefei</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хух-Хото (Hohhot) · USD 150" data-max-guests="5" data-city-search="Hohhot | Хух-Хото | Hohhot | Hohhot | 呼和浩特 | " aria-haspopup="dialog" data-transfer-id="hohhot" data-transfer-round-trip="Templo Dazhao"><span class="transfer-city-name">Hohhot</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ланьчжоу (Lanzhou) · USD 150" data-max-guests="5" data-city-search="Lanzhou | Ланьчжоу | Lanzhou | Lanzhou | 兰州 | " aria-haspopup="dialog" data-transfer-id="lanzhou" data-transfer-round-trip="Parque de la Montaña de la Pagoda Blanca"><span class="transfer-city-name">Lanzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лхаса (Lhasa) · USD 150" data-max-guests="5" data-city-search="Lhasa | Лхаса | Lhasa | Lhasa | 拉萨 | " aria-haspopup="dialog" data-transfer-id="lhasa" data-transfer-round-trip="Palacio de Norbulingka"><span class="transfer-city-name">Lhasa</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньчан (Nanchang) · USD 150" data-max-guests="5" data-city-search="Nanchang | Наньчан | Nanchang | Nanchang | 南昌 | " aria-haspopup="dialog" data-transfer-id="nanchang" data-transfer-round-trip="Pabellón del Príncipe de Teng"><span class="transfer-city-name">Nanchang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньнин (Nanning) · USD 150" data-max-guests="5" data-city-search="Nanning | Наньнин | Nanning | Nanning | 南宁 | " aria-haspopup="dialog" data-transfer-id="nanning" data-transfer-round-trip="Monte Qingxiu"><span class="transfer-city-name">Nanning</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шицзячжуан (Shijiazhuang) · USD 150" data-max-guests="5" data-city-search="Shijiazhuang | Шицзячжуан | Shijiazhuang | Shijiazhuang | 石家庄 | " aria-haspopup="dialog" data-transfer-id="shijiazhuang" data-transfer-round-trip="Casco antiguo de Zhengding"><span class="transfer-city-name">Shijiazhuang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Тайюань (Taiyuan) · USD 150" data-max-guests="5" data-city-search="Taiyuan | Тайюань | Taiyuan | Taiyuan | 太原 | " aria-haspopup="dialog" data-transfer-id="taiyuan" data-transfer-round-trip="Complejo de templos de Jinci"><span class="transfer-city-name">Taiyuan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Урумчи (Ürümqi) · USD 150" data-max-guests="5" data-city-search="Ürümqi | Урумчи | Ürümqi | Ürümqi | 乌鲁木齐 | " aria-haspopup="dialog" data-transfer-id="urumqi" data-transfer-round-trip="Parque Hongshan"><span class="transfer-city-name">Ürümqi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Синин (Xining) · USD 150" data-max-guests="5" data-city-search="Xining | Синин | Xining | Xining | 西宁 | " aria-haspopup="dialog" data-transfer-id="xining" data-transfer-round-trip="Monasterio de Kumbum"><span class="transfer-city-name">Xining</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Иньчуань (Yinchuan) · USD 150" data-max-guests="5" data-city-search="Yinchuan | Иньчуань | Yinchuan | Yinchuan | 银川 | " aria-haspopup="dialog" data-transfer-id="yinchuan" data-transfer-round-trip="Tumbas imperiales de Xia Occidental"><span class="transfer-city-name">Yinchuan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Баотоу (Baotou) · USD 150" data-max-guests="5" data-city-search="Baotou | Баотоу | Baotou | Baotou | 包头 | " aria-haspopup="dialog" data-transfer-id="baotou" data-transfer-round-trip="Monasterio de Wudangzhao"><span class="transfer-city-name">Baotou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Бэйхай (Beihai) · USD 150" data-max-guests="5" data-city-search="Beihai | Бэйхай | Beihai | Beihai | 北海 | " aria-haspopup="dialog" data-transfer-id="beihai" data-transfer-round-trip="Playa de Plata de Beihai"><span class="transfer-city-name">Beihai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанчжоу (Changzhou) · USD 150" data-max-guests="5" data-city-search="Changzhou | Чанчжоу | Changzhou | Changzhou | 常州 | " aria-haspopup="dialog" data-transfer-id="changzhou" data-transfer-round-trip="Parque arqueológico de Yancheng"><span class="transfer-city-name">Changzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дали (Dali) · USD 150" data-max-guests="5" data-city-search="Dali | Дали | Dali | Dali | 大理 | " aria-haspopup="dialog" data-transfer-id="dali" data-transfer-round-trip="Casco antiguo de Xizhou"><span class="transfer-city-name">Dali</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Датун (Datong) · USD 150" data-max-guests="5" data-city-search="Datong | Датун | Datong | Datong | 大同 | " aria-haspopup="dialog" data-transfer-id="datong" data-transfer-round-trip="Grutas de Yungang"><span class="transfer-city-name">Datong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дуньхуан (Dunhuang) · USD 150" data-max-guests="5" data-city-search="Dunhuang | Дуньхуан | Dunhuang | Dunhuang | 敦煌 | " aria-haspopup="dialog" data-transfer-id="dunhuang" data-transfer-round-trip="Dunas Mingsha y manantial de la Media Luna"><span class="transfer-city-name">Dunhuang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуйлинь (Guilin) · USD 150" data-max-guests="5" data-city-search="Guilin | Гуйлинь | Guilin | Guilin | 桂林 | " aria-haspopup="dialog" data-transfer-id="guilin" data-transfer-round-trip="Yangshuo"><span class="transfer-city-name">Guilin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хуаншань (Huangshan) · USD 150" data-max-guests="5" data-city-search="Huangshan | Хуаншань | Huangshan | Huangshan | 黄山 | " aria-haspopup="dialog" data-transfer-id="huangshan" data-transfer-round-trip="Aldea de Hongcun"><span class="transfer-city-name">Huangshan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзеян (Jieyang) · USD 150" data-max-guests="5" data-city-search="Jieyang | Цзеян | Jieyang | Jieyang | 揭阳 | " aria-haspopup="dialog" data-transfer-id="jieyang" data-transfer-round-trip="Cascadas de Huangmanzhai"><span class="transfer-city-name">Jieyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзинхун (Jinghong) · USD 150" data-max-guests="5" data-city-search="Jinghong | Цзинхун | Jinghong | Jinghong | 景洪 | " aria-haspopup="dialog" data-transfer-id="jinghong" data-transfer-round-trip="Jardín Imperial de Manting"><span class="transfer-city-name">Jinghong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Кашгар (Kashgar) · USD 150" data-max-guests="5" data-city-search="Kashgar | Кашгар | Kashgar | Kashgar | 喀什 | " aria-haspopup="dialog" data-transfer-id="kashgar" data-transfer-round-trip="Jardín Xiangfei"><span class="transfer-city-name">Kashgar</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лицзян (Lijiang) · USD 150" data-max-guests="5" data-city-search="Lijiang | Лицзян | Lijiang | Lijiang | 丽江 | " aria-haspopup="dialog" data-transfer-id="lijiang" data-transfer-round-trip="Casco antiguo de Shuhe"><span class="transfer-city-name">Lijiang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Линьи (Linyi) · USD 150" data-max-guests="5" data-city-search="Linyi | Линьи | Linyi | Linyi | 临沂 | " aria-haspopup="dialog" data-transfer-id="linyi" data-transfer-round-trip="Paraje de Guimeng, monte Mengshan"><span class="transfer-city-name">Linyi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лоян (Luoyang) · USD 150" data-max-guests="5" data-city-search="Luoyang | Лоян | Luoyang | Luoyang | 洛阳 | " aria-haspopup="dialog" data-transfer-id="luoyang" data-transfer-round-trip="Grutas de Longmen"><span class="transfer-city-name">Luoyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньтун (Nantong) · USD 150" data-max-guests="5" data-city-search="Nantong | Наньтун | Nantong | Nantong | 南通 | " aria-haspopup="dialog" data-transfer-id="nantong" data-transfer-round-trip="Parque forestal nacional de Langshan"><span class="transfer-city-name">Nantong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Нинбо (Ningbo) · USD 150" data-max-guests="5" data-city-search="Ningbo | Нинбо | Ningbo | Ningbo | 宁波 | " aria-haspopup="dialog" data-transfer-id="ningbo" data-transfer-round-trip="Lago Dongqian"><span class="transfer-city-name">Ningbo</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цюаньчжоу (Quanzhou) · USD 150" data-max-guests="5" data-city-search="Quanzhou | Цюаньчжоу | Quanzhou | Quanzhou | 泉州 | " aria-haspopup="dialog" data-transfer-id="quanzhou" data-transfer-round-trip="Monte Qingyuan"><span class="transfer-city-name">Quanzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Санья (Sanya) · USD 150" data-max-guests="5" data-city-search="Sanya | Санья | Sanya | Sanya | 三亚 | " aria-haspopup="dialog" data-transfer-id="sanya" data-transfer-round-trip="Parque Cultural de Nanshan"><span class="transfer-city-name">Sanya</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шангри-Ла (Shangri-La) · USD 150" data-max-guests="5" data-city-search="Shangri-La | Шангри-Ла | Shangri-La | Shangri-La | 香格里拉 | " aria-haspopup="dialog" data-transfer-id="shangri-la" data-transfer-round-trip="Casco antiguo de Dukezong"><span class="transfer-city-name">Shangri-La</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Вэйхай (Weihai) · USD 150" data-max-guests="5" data-city-search="Weihai | Вэйхай | Weihai | Weihai | 威海 | " aria-haspopup="dialog" data-transfer-id="weihai" data-transfer-round-trip="Parque costero de Yuehai"><span class="transfer-city-name">Weihai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Вэньчжоу (Wenzhou) · USD 150" data-max-guests="5" data-city-search="Wenzhou | Вэньчжоу | Wenzhou | Wenzhou | 温州 | " aria-haspopup="dialog" data-transfer-id="wenzhou" data-transfer-round-trip="Paraje de Lingfeng, monte Yandang"><span class="transfer-city-name">Wenzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Уси (Wuxi) · USD 150" data-max-guests="5" data-city-search="Wuxi | Уси | Wuxi | Wuxi | 无锡 | " aria-haspopup="dialog" data-transfer-id="wuxi" data-transfer-round-trip="Parque de Yuantouzhu, lago Taihu"><span class="transfer-city-name">Wuxi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сямынь (Xiamen) · USD 150" data-max-guests="5" data-city-search="Xiamen | Сямынь | Xiamen | Xiamen | 厦门 | " aria-haspopup="dialog" data-transfer-id="xiamen" data-transfer-round-trip="Aldea Escolar de Jimei"><span class="transfer-city-name">Xiamen</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сюйчжоу (Xuzhou) · USD 150" data-max-guests="5" data-city-search="Xuzhou | Сюйчжоу | Xuzhou | Xuzhou | 徐州 | " aria-haspopup="dialog" data-transfer-id="xuzhou" data-transfer-round-trip="Lago Yunlong"><span class="transfer-city-name">Xuzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Яньтай (Yantai) · USD 150" data-max-guests="5" data-city-search="Yantai | Яньтай | Yantai | Yantai | 烟台 | " aria-haspopup="dialog" data-transfer-id="yantai" data-transfer-round-trip="Pabellón de Penglai"><span class="transfer-city-name">Yantai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Иу (Yiwu) · USD 150" data-max-guests="5" data-city-search="Yiwu | Иу | Yiwu | Yiwu | 义乌 | " aria-haspopup="dialog" data-transfer-id="yiwu" data-transfer-round-trip="Casco antiguo de Fotang"><span class="transfer-city-name">Yiwu</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжанцзяцзе (Zhangjiajie) · USD 150" data-max-guests="5" data-city-search="Zhangjiajie | Чжанцзяцзе | Zhangjiajie | Zhangjiajie | 张家界 | " aria-haspopup="dialog" data-transfer-id="zhangjiajie" data-transfer-round-trip="Gran Cañón de Zhangjiajie"><span class="transfer-city-name">Zhangjiajie</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжухай (Zhuhai) · USD 150" data-max-guests="5" data-city-search="Zhuhai | Чжухай | Zhuhai | Zhuhai | 珠海 | " aria-haspopup="dialog" data-transfer-id="zhuhai" data-transfer-round-trip="Paseo de los Enamorados junto a la Estatua de la Pescadora"><span class="transfer-city-name">Zhuhai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гонконг (Hong Kong) · USD 150" data-max-guests="5" data-city-search="Hong Kong | Гонконг | Hong Kong | Hong Kong | 香港 | " aria-haspopup="dialog" data-transfer-id="hong-kong" data-transfer-round-trip="Playa de Repulse Bay"><span class="transfer-city-name">Hong Kong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Макао (Macau) · USD 150" data-max-guests="5" data-city-search="Macau | Макао | Macao | Macau | 澳门 | " aria-haspopup="dialog" data-transfer-id="macau" data-transfer-round-trip="Playa de Hac Sá"><span class="transfer-city-name">Macao</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <p id="transferCityEmpty" class="transfer-confirmation" role="status" hidden>No hay ciudades que coincidan con tu búsqueda.</p>
+          <p class="transfer-confirmation">Antes del traslado te confirmaremos el aeropuerto, la hora de recogida y el vehículo.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -124,14 +233,14 @@
           <button type="button" data-route-preview aria-haspopup="dialog" aria-controls="routeModal" aria-describedby="route-card-title-avatar">Vista rápida</button>
         </div>
       </div></article>
-      <article class="route-card editorial-route" data-route="golden-triangle" style="--bg:url('/assets/images/golden-triangle-shenzhen.jpg')" aria-labelledby="route-card-title-golden-triangle"><img src="/assets/excursions/127432.jpg" width="900" height="675" alt="Bahía de Shenzhen" loading="lazy" decoding="async" /><div class="editorial-route-copy">
+      <article class="route-card editorial-route" data-route="golden-triangle" style="--bg:url('/assets/images/pdf-routes/golden-triangle-clean.jpg')" aria-labelledby="route-card-title-golden-triangle"><img src="/assets/images/pdf-routes/golden-triangle-clean.jpg" width="1600" height="900" alt="Silueta nocturna de Hong Kong" loading="lazy" decoding="async" /><div class="editorial-route-copy">
         <span>7–10 días</span><h3 id="route-card-title-golden-triangle">Triángulo Dorado</h3><p>Hong Kong → Macao → Guangzhou → Shenzhen. Sur de China: vistas urbanas, gastronomía, negocios e historia.</p>
         <div class="route-card-actions">
           <a href="/ru/routes/south-china-golden-triangle/" hreflang="ru" aria-describedby="route-card-title-golden-triangle">Itinerario (en ruso)</a>
           <button type="button" data-route-preview aria-haspopup="dialog" aria-controls="routeModal" aria-describedby="route-card-title-golden-triangle">Vista rápida</button>
         </div>
       </div></article>
-      <article class="route-card editorial-route" data-route="nature" style="--bg:url('/assets/images/yangshuo.jpg')" aria-labelledby="route-card-title-nature"><img src="/assets/excursions/133640.jpg" width="900" height="675" alt="Yangshuo" loading="lazy" decoding="async" /><div class="editorial-route-copy">
+      <article class="route-card editorial-route" data-route="nature" style="--bg:url('/assets/images/tianmen-mountain-.jpeg')" aria-labelledby="route-card-title-nature"><img src="/assets/images/tianmen-mountain-.jpeg" width="669" height="335" alt="Montaña de Tianmen" loading="lazy" decoding="async" /><div class="editorial-route-copy">
         <span>7–9 días</span><h3 id="route-card-title-nature">Ruta de naturaleza en China</h3><p>Yangshuo → Zhangjiajie → Yunnan. Ríos, montañas kársticas, pueblos antiguos y paisajes dramáticos.</p>
         <div class="route-card-actions">
           <a href="/ru/routes/china-nature/" hreflang="ru" aria-describedby="route-card-title-nature">Itinerario (en ruso)</a>
@@ -163,116 +272,6 @@
     </article>
   </section>
 
-  <section class="editorial-section editorial-wrap editorial-services" id="services" aria-labelledby="services-heading">
-    <div class="editorial-section-head"><h2 id="services-heading">Servicios de viaje</h2></div>
-    <div class="editorial-services-grid">
-      <article id="excursions">
-        <h3>Excursiones guiadas</h3>
-        <p>Encuentra visitas urbanas y viajes de varios días. Cada ficha indica el programa, el tamaño del grupo y el idioma del guía.</p>
-        <a class="editorial-text-link" href="/es/tours/" data-search-path="/tours/">Ver excursiones</a>
-      </article>
-      <article>
-        <h3>Recogida en el aeropuerto y traslado al hotel</h3>
-        <p>Indícanos el aeropuerto, la hora de llegada, el número de pasajeros y el equipaje. Te confirmaremos el vehículo, el punto de encuentro y el precio.</p>
-        <p class="transfer-rate">150 USD por vehículo · 1–5 pasajeros</p>
-        <a class="editorial-text-link" href="/es/airport-transfers/" data-search-path="/airport-transfers/">Ver traslados desde aeropuertos</a>
-      </article>
-      <article>
-        <h3>Diseño de itinerarios a medida</h3>
-        <p>Veremos qué ciudades visitar, cómo desplazarte entre ellas y en qué zonas conviene alojarte.</p>
-        <a class="editorial-text-link" href="/ru/services/custom-china-itinerary/" hreflang="ru" data-hide-lang="en es pt cn" hidden>Cómo diseñamos tu itinerario</a>
-        <a class="editorial-text-link" href="#quiz" data-hide-lang="ru">Hablemos de tu viaje</a>
-      </article>
-      <article id="consultation">
-        <h3>Revisamos tu viaje en 45 minutos</h3>
-        <p>Hablaremos del itinerario, los desplazamientos, las zonas donde alojarte y los preparativos del viaje. Te ayudaremos a decidir qué conviene resolver antes de reservar.</p>
-        <p class="editorial-consult-price" data-price-text="consultation-price">€149</p>
-        <a class="editorial-text-link" href="/ru/services/china-travel-consultation/" hreflang="ru" data-hide-lang="en es pt cn" hidden>Detalles de la consulta</a>
-        <a class="editorial-text-link" href="https://book.stripe.com/4gMaEWfXRgyQfcugOU8so1u" target="_blank" rel="noopener" data-payment-link data-hide-lang="ru">Reservar</a>
-      </article>
-    </div>
-    <details class="editorial-transfer-picker" id="airport-transfers">
-      <summary>Buscar ciudades</summary>
-    <div class="transfer-cities">
-      <div class="transfer-picker-tools">
-        <label class="transfer-search"><span>Buscar ciudades</span><input id="transferCitySearch" type="search" autocomplete="off" aria-controls="transferCityList" /></label>
-        <a class="transfer-all" href="/es/airport-transfers/" data-search-path="/airport-transfers/">Todas las ciudades</a>
-      </div>
-        <div class="transfer-city-list" id="transferCityList">
-          <button type="button" class="transfer-city" id="excursion-133884" data-booking-label="Трансфер из аэропорта · Пекин (Beijing) · USD 150" data-max-guests="5" data-city-search="Beijing | Пекин | Pekín | Pequim | 北京 | " aria-haspopup="dialog" data-transfer-id="beijing" data-transfer-round-trip="Gran Muralla China en Mutianyu"><span class="transfer-city-name">Pekín</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шанхай (Shanghai) · USD 150" data-max-guests="5" data-city-search="Shanghai | Шанхай | Shanghái | Xangai | 上海 | " aria-haspopup="dialog" data-transfer-id="shanghai" data-transfer-round-trip="Disneyland de Shanghái"><span class="transfer-city-name">Shanghái</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шэньчжэнь (Shenzhen) · USD 150" data-max-guests="5" data-city-search="Shenzhen | Шэньчжэнь | Shenzhen | Shenzhen | 深圳 | " aria-haspopup="dialog" data-transfer-id="shenzhen" data-transfer-round-trip="Guangzhou"><span class="transfer-city-name">Shenzhen</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чунцин (Chongqing) · USD 150" data-max-guests="5" data-city-search="Chongqing | Чунцин | Chongqing | Chongqing | 重庆 | " aria-haspopup="dialog" data-transfer-id="chongqing" data-transfer-round-trip="Esculturas rupestres de Baodingshan, Dazu"><span class="transfer-city-name">Chongqing</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуанчжоу (Guangzhou) · USD 150" data-max-guests="5" data-city-search="Guangzhou | Гуанчжоу | Guangzhou | Guangzhou | 广州 | " aria-haspopup="dialog" data-transfer-id="guangzhou" data-transfer-round-trip="Shenzhen"><span class="transfer-city-name">Guangzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чэнду (Chengdu) · USD 150" data-max-guests="5" data-city-search="Chengdu | Чэнду | Chengdu | Chengdu | 成都 | " aria-haspopup="dialog" data-transfer-id="chengdu" data-transfer-round-trip="Sistema de riego de Dujiangyan"><span class="transfer-city-name">Chengdu</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Тяньцзинь (Tianjin) · USD 150" data-max-guests="5" data-city-search="Tianjin | Тяньцзинь | Tianjin | Tianjin | 天津 | " aria-haspopup="dialog" data-transfer-id="tianjin" data-transfer-round-trip="Casco antiguo de Yangliuqing"><span class="transfer-city-name">Tianjin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ухань (Wuhan) · USD 150" data-max-guests="5" data-city-search="Wuhan | Ухань | Wuhan | Wuhan | 武汉 | " aria-haspopup="dialog" data-transfer-id="wuhan" data-transfer-round-trip="Parque de Moshan, lago del Este"><span class="transfer-city-name">Wuhan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дунгуань (Dongguan) · USD 150" data-max-guests="5" data-city-search="Dongguan | Дунгуань | Dongguan | Dongguan | 东莞 | " aria-haspopup="dialog" data-transfer-id="dongguan" data-transfer-round-trip="Lago Songshan"><span class="transfer-city-name">Dongguan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сиань (Xi’an) · USD 150" data-max-guests="5" data-city-search="Xi’an | Сиань | Xi’an | Xi’an | 西安 | " aria-haspopup="dialog" data-transfer-id="xian" data-transfer-round-trip="Ejército de Terracota"><span class="transfer-city-name">Xi’an</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ханчжоу (Hangzhou) · USD 150" data-max-guests="5" data-city-search="Hangzhou | Ханчжоу | Hangzhou | Hangzhou | 杭州 | " aria-haspopup="dialog" data-transfer-id="hangzhou" data-transfer-round-trip="Bosque inundado del lago Qingshan"><span class="transfer-city-name">Hangzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Фошань (Foshan) · USD 150" data-max-guests="5" data-city-search="Foshan | Фошань | Foshan | Foshan | 佛山 | " aria-haspopup="dialog" data-transfer-id="foshan" data-transfer-round-trip="Monte Xiqiao"><span class="transfer-city-name">Foshan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Нанкин (Nanjing) · USD 150" data-max-guests="5" data-city-search="Nanjing | Нанкин | Nanjing | Nanjing | 南京 | " aria-haspopup="dialog" data-transfer-id="nanjing" data-transfer-round-trip="Monte Qixia"><span class="transfer-city-name">Nanjing</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шэньян (Shenyang) · USD 150" data-max-guests="5" data-city-search="Shenyang | Шэньян | Shenyang | Shenyang | 沈阳 | " aria-haspopup="dialog" data-transfer-id="shenyang" data-transfer-round-trip="Parque paisajístico de Qipanshan"><span class="transfer-city-name">Shenyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Циндао (Qingdao) · USD 150" data-max-guests="5" data-city-search="Qingdao | Циндао | Qingdao | Qingdao | 青岛 | " aria-haspopup="dialog" data-transfer-id="qingdao" data-transfer-round-trip="Área paisajística del monte Laoshan"><span class="transfer-city-name">Qingdao</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзинань (Jinan) · USD 150" data-max-guests="5" data-city-search="Jinan | Цзинань | Jinan | Jinan | 济南 | " aria-haspopup="dialog" data-transfer-id="jinan" data-transfer-round-trip="Parque de la montaña Jiuru"><span class="transfer-city-name">Jinan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанша (Changsha) · USD 150" data-max-guests="5" data-city-search="Changsha | Чанша | Changsha | Changsha | 长沙 | " aria-haspopup="dialog" data-transfer-id="changsha" data-transfer-round-trip="Museo de Cerámica de Tongguan"><span class="transfer-city-name">Changsha</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Харбин (Harbin) · USD 150" data-max-guests="5" data-city-search="Harbin | Харбин | Harbin | Harbin | 哈尔滨 | " aria-haspopup="dialog" data-transfer-id="harbin" data-transfer-round-trip="Parque de la Isla del Sol"><span class="transfer-city-name">Harbin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжэнчжоу (Zhengzhou) · USD 150" data-max-guests="5" data-city-search="Zhengzhou | Чжэнчжоу | Zhengzhou | Zhengzhou | 郑州 | " aria-haspopup="dialog" data-transfer-id="zhengzhou" data-transfer-round-trip="Templo Shaolin"><span class="transfer-city-name">Zhengzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Куньмин (Kunming) · USD 150" data-max-guests="5" data-city-search="Kunming | Куньмин | Kunming | Kunming | 昆明 | " aria-haspopup="dialog" data-transfer-id="kunming" data-transfer-round-trip="Bosque de Piedra de Shilin"><span class="transfer-city-name">Kunming</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Далянь (Dalian) · USD 150" data-max-guests="5" data-city-search="Dalian | Далянь | Dalian | Dalian | 大连 | " aria-haspopup="dialog" data-transfer-id="dalian" data-transfer-round-trip="Zona turística de Jinshitan"><span class="transfer-city-name">Dalian</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сучжоу (Suzhou) · USD 150" data-max-guests="5" data-city-search="Suzhou | Сучжоу | Suzhou | Suzhou | 苏州 | " aria-haspopup="dialog" data-transfer-id="suzhou" data-transfer-round-trip="Casco antiguo de Tongli"><span class="transfer-city-name">Suzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанчунь (Changchun) · USD 150" data-max-guests="5" data-city-search="Changchun | Чанчунь | Changchun | Changchun | 长春 | " aria-haspopup="dialog" data-transfer-id="changchun" data-transfer-round-trip="Parque forestal nacional de Jingyuetan"><span class="transfer-city-name">Changchun</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Фучжоу (Fuzhou) · USD 150" data-max-guests="5" data-city-search="Fuzhou | Фучжоу | Fuzhou | Fuzhou | 福州 | " aria-haspopup="dialog" data-transfer-id="fuzhou" data-transfer-round-trip="Monte Gushan"><span class="transfer-city-name">Fuzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуйян (Guiyang) · USD 150" data-max-guests="5" data-city-search="Guiyang | Гуйян | Guiyang | Guiyang | 贵阳 | " aria-haspopup="dialog" data-transfer-id="guiyang" data-transfer-round-trip="Casco antiguo de Qingyan"><span class="transfer-city-name">Guiyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хайкоу (Haikou) · USD 150" data-max-guests="5" data-city-search="Haikou | Хайкоу | Haikou | Haikou | 海口 | " aria-haspopup="dialog" data-transfer-id="haikou" data-transfer-round-trip="Geoparque volcánico de Shishan"><span class="transfer-city-name">Haikou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хэфэй (Hefei) · USD 150" data-max-guests="5" data-city-search="Hefei | Хэфэй | Hefei | Hefei | 合肥 | " aria-haspopup="dialog" data-transfer-id="hefei" data-transfer-round-trip="Casco antiguo de Sanhe"><span class="transfer-city-name">Hefei</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хух-Хото (Hohhot) · USD 150" data-max-guests="5" data-city-search="Hohhot | Хух-Хото | Hohhot | Hohhot | 呼和浩特 | " aria-haspopup="dialog" data-transfer-id="hohhot" data-transfer-round-trip="Templo Dazhao"><span class="transfer-city-name">Hohhot</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Ланьчжоу (Lanzhou) · USD 150" data-max-guests="5" data-city-search="Lanzhou | Ланьчжоу | Lanzhou | Lanzhou | 兰州 | " aria-haspopup="dialog" data-transfer-id="lanzhou" data-transfer-round-trip="Parque de la Montaña de la Pagoda Blanca"><span class="transfer-city-name">Lanzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лхаса (Lhasa) · USD 150" data-max-guests="5" data-city-search="Lhasa | Лхаса | Lhasa | Lhasa | 拉萨 | " aria-haspopup="dialog" data-transfer-id="lhasa" data-transfer-round-trip="Palacio de Norbulingka"><span class="transfer-city-name">Lhasa</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньчан (Nanchang) · USD 150" data-max-guests="5" data-city-search="Nanchang | Наньчан | Nanchang | Nanchang | 南昌 | " aria-haspopup="dialog" data-transfer-id="nanchang" data-transfer-round-trip="Pabellón del Príncipe de Teng"><span class="transfer-city-name">Nanchang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньнин (Nanning) · USD 150" data-max-guests="5" data-city-search="Nanning | Наньнин | Nanning | Nanning | 南宁 | " aria-haspopup="dialog" data-transfer-id="nanning" data-transfer-round-trip="Monte Qingxiu"><span class="transfer-city-name">Nanning</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шицзячжуан (Shijiazhuang) · USD 150" data-max-guests="5" data-city-search="Shijiazhuang | Шицзячжуан | Shijiazhuang | Shijiazhuang | 石家庄 | " aria-haspopup="dialog" data-transfer-id="shijiazhuang" data-transfer-round-trip="Casco antiguo de Zhengding"><span class="transfer-city-name">Shijiazhuang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Тайюань (Taiyuan) · USD 150" data-max-guests="5" data-city-search="Taiyuan | Тайюань | Taiyuan | Taiyuan | 太原 | " aria-haspopup="dialog" data-transfer-id="taiyuan" data-transfer-round-trip="Complejo de templos de Jinci"><span class="transfer-city-name">Taiyuan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Урумчи (Ürümqi) · USD 150" data-max-guests="5" data-city-search="Ürümqi | Урумчи | Ürümqi | Ürümqi | 乌鲁木齐 | " aria-haspopup="dialog" data-transfer-id="urumqi" data-transfer-round-trip="Parque Hongshan"><span class="transfer-city-name">Ürümqi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Синин (Xining) · USD 150" data-max-guests="5" data-city-search="Xining | Синин | Xining | Xining | 西宁 | " aria-haspopup="dialog" data-transfer-id="xining" data-transfer-round-trip="Monasterio de Kumbum"><span class="transfer-city-name">Xining</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Иньчуань (Yinchuan) · USD 150" data-max-guests="5" data-city-search="Yinchuan | Иньчуань | Yinchuan | Yinchuan | 银川 | " aria-haspopup="dialog" data-transfer-id="yinchuan" data-transfer-round-trip="Tumbas imperiales de Xia Occidental"><span class="transfer-city-name">Yinchuan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Баотоу (Baotou) · USD 150" data-max-guests="5" data-city-search="Baotou | Баотоу | Baotou | Baotou | 包头 | " aria-haspopup="dialog" data-transfer-id="baotou" data-transfer-round-trip="Monasterio de Wudangzhao"><span class="transfer-city-name">Baotou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Бэйхай (Beihai) · USD 150" data-max-guests="5" data-city-search="Beihai | Бэйхай | Beihai | Beihai | 北海 | " aria-haspopup="dialog" data-transfer-id="beihai" data-transfer-round-trip="Playa de Plata de Beihai"><span class="transfer-city-name">Beihai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чанчжоу (Changzhou) · USD 150" data-max-guests="5" data-city-search="Changzhou | Чанчжоу | Changzhou | Changzhou | 常州 | " aria-haspopup="dialog" data-transfer-id="changzhou" data-transfer-round-trip="Parque arqueológico de Yancheng"><span class="transfer-city-name">Changzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дали (Dali) · USD 150" data-max-guests="5" data-city-search="Dali | Дали | Dali | Dali | 大理 | " aria-haspopup="dialog" data-transfer-id="dali" data-transfer-round-trip="Casco antiguo de Xizhou"><span class="transfer-city-name">Dali</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Датун (Datong) · USD 150" data-max-guests="5" data-city-search="Datong | Датун | Datong | Datong | 大同 | " aria-haspopup="dialog" data-transfer-id="datong" data-transfer-round-trip="Grutas de Yungang"><span class="transfer-city-name">Datong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Дуньхуан (Dunhuang) · USD 150" data-max-guests="5" data-city-search="Dunhuang | Дуньхуан | Dunhuang | Dunhuang | 敦煌 | " aria-haspopup="dialog" data-transfer-id="dunhuang" data-transfer-round-trip="Dunas Mingsha y manantial de la Media Luna"><span class="transfer-city-name">Dunhuang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гуйлинь (Guilin) · USD 150" data-max-guests="5" data-city-search="Guilin | Гуйлинь | Guilin | Guilin | 桂林 | " aria-haspopup="dialog" data-transfer-id="guilin" data-transfer-round-trip="Yangshuo"><span class="transfer-city-name">Guilin</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Хуаншань (Huangshan) · USD 150" data-max-guests="5" data-city-search="Huangshan | Хуаншань | Huangshan | Huangshan | 黄山 | " aria-haspopup="dialog" data-transfer-id="huangshan" data-transfer-round-trip="Aldea de Hongcun"><span class="transfer-city-name">Huangshan</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзеян (Jieyang) · USD 150" data-max-guests="5" data-city-search="Jieyang | Цзеян | Jieyang | Jieyang | 揭阳 | " aria-haspopup="dialog" data-transfer-id="jieyang" data-transfer-round-trip="Cascadas de Huangmanzhai"><span class="transfer-city-name">Jieyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цзинхун (Jinghong) · USD 150" data-max-guests="5" data-city-search="Jinghong | Цзинхун | Jinghong | Jinghong | 景洪 | " aria-haspopup="dialog" data-transfer-id="jinghong" data-transfer-round-trip="Jardín Imperial de Manting"><span class="transfer-city-name">Jinghong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Кашгар (Kashgar) · USD 150" data-max-guests="5" data-city-search="Kashgar | Кашгар | Kashgar | Kashgar | 喀什 | " aria-haspopup="dialog" data-transfer-id="kashgar" data-transfer-round-trip="Jardín Xiangfei"><span class="transfer-city-name">Kashgar</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лицзян (Lijiang) · USD 150" data-max-guests="5" data-city-search="Lijiang | Лицзян | Lijiang | Lijiang | 丽江 | " aria-haspopup="dialog" data-transfer-id="lijiang" data-transfer-round-trip="Casco antiguo de Shuhe"><span class="transfer-city-name">Lijiang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Линьи (Linyi) · USD 150" data-max-guests="5" data-city-search="Linyi | Линьи | Linyi | Linyi | 临沂 | " aria-haspopup="dialog" data-transfer-id="linyi" data-transfer-round-trip="Paraje de Guimeng, monte Mengshan"><span class="transfer-city-name">Linyi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Лоян (Luoyang) · USD 150" data-max-guests="5" data-city-search="Luoyang | Лоян | Luoyang | Luoyang | 洛阳 | " aria-haspopup="dialog" data-transfer-id="luoyang" data-transfer-round-trip="Grutas de Longmen"><span class="transfer-city-name">Luoyang</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Наньтун (Nantong) · USD 150" data-max-guests="5" data-city-search="Nantong | Наньтун | Nantong | Nantong | 南通 | " aria-haspopup="dialog" data-transfer-id="nantong" data-transfer-round-trip="Parque forestal nacional de Langshan"><span class="transfer-city-name">Nantong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Нинбо (Ningbo) · USD 150" data-max-guests="5" data-city-search="Ningbo | Нинбо | Ningbo | Ningbo | 宁波 | " aria-haspopup="dialog" data-transfer-id="ningbo" data-transfer-round-trip="Lago Dongqian"><span class="transfer-city-name">Ningbo</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Цюаньчжоу (Quanzhou) · USD 150" data-max-guests="5" data-city-search="Quanzhou | Цюаньчжоу | Quanzhou | Quanzhou | 泉州 | " aria-haspopup="dialog" data-transfer-id="quanzhou" data-transfer-round-trip="Monte Qingyuan"><span class="transfer-city-name">Quanzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Санья (Sanya) · USD 150" data-max-guests="5" data-city-search="Sanya | Санья | Sanya | Sanya | 三亚 | " aria-haspopup="dialog" data-transfer-id="sanya" data-transfer-round-trip="Parque Cultural de Nanshan"><span class="transfer-city-name">Sanya</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шангри-Ла (Shangri-La) · USD 150" data-max-guests="5" data-city-search="Shangri-La | Шангри-Ла | Shangri-La | Shangri-La | 香格里拉 | " aria-haspopup="dialog" data-transfer-id="shangri-la" data-transfer-round-trip="Casco antiguo de Dukezong"><span class="transfer-city-name">Shangri-La</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Вэйхай (Weihai) · USD 150" data-max-guests="5" data-city-search="Weihai | Вэйхай | Weihai | Weihai | 威海 | " aria-haspopup="dialog" data-transfer-id="weihai" data-transfer-round-trip="Parque costero de Yuehai"><span class="transfer-city-name">Weihai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Вэньчжоу (Wenzhou) · USD 150" data-max-guests="5" data-city-search="Wenzhou | Вэньчжоу | Wenzhou | Wenzhou | 温州 | " aria-haspopup="dialog" data-transfer-id="wenzhou" data-transfer-round-trip="Paraje de Lingfeng, monte Yandang"><span class="transfer-city-name">Wenzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Уси (Wuxi) · USD 150" data-max-guests="5" data-city-search="Wuxi | Уси | Wuxi | Wuxi | 无锡 | " aria-haspopup="dialog" data-transfer-id="wuxi" data-transfer-round-trip="Parque de Yuantouzhu, lago Taihu"><span class="transfer-city-name">Wuxi</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сямынь (Xiamen) · USD 150" data-max-guests="5" data-city-search="Xiamen | Сямынь | Xiamen | Xiamen | 厦门 | " aria-haspopup="dialog" data-transfer-id="xiamen" data-transfer-round-trip="Aldea Escolar de Jimei"><span class="transfer-city-name">Xiamen</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Сюйчжоу (Xuzhou) · USD 150" data-max-guests="5" data-city-search="Xuzhou | Сюйчжоу | Xuzhou | Xuzhou | 徐州 | " aria-haspopup="dialog" data-transfer-id="xuzhou" data-transfer-round-trip="Lago Yunlong"><span class="transfer-city-name">Xuzhou</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Яньтай (Yantai) · USD 150" data-max-guests="5" data-city-search="Yantai | Яньтай | Yantai | Yantai | 烟台 | " aria-haspopup="dialog" data-transfer-id="yantai" data-transfer-round-trip="Pabellón de Penglai"><span class="transfer-city-name">Yantai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Иу (Yiwu) · USD 150" data-max-guests="5" data-city-search="Yiwu | Иу | Yiwu | Yiwu | 义乌 | " aria-haspopup="dialog" data-transfer-id="yiwu" data-transfer-round-trip="Casco antiguo de Fotang"><span class="transfer-city-name">Yiwu</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжанцзяцзе (Zhangjiajie) · USD 150" data-max-guests="5" data-city-search="Zhangjiajie | Чжанцзяцзе | Zhangjiajie | Zhangjiajie | 张家界 | " aria-haspopup="dialog" data-transfer-id="zhangjiajie" data-transfer-round-trip="Gran Cañón de Zhangjiajie"><span class="transfer-city-name">Zhangjiajie</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Чжухай (Zhuhai) · USD 150" data-max-guests="5" data-city-search="Zhuhai | Чжухай | Zhuhai | Zhuhai | 珠海 | " aria-haspopup="dialog" data-transfer-id="zhuhai" data-transfer-round-trip="Paseo de los Enamorados junto a la Estatua de la Pescadora"><span class="transfer-city-name">Zhuhai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гонконг (Hong Kong) · USD 150" data-max-guests="5" data-city-search="Hong Kong | Гонконг | Hong Kong | Hong Kong | 香港 | " aria-haspopup="dialog" data-transfer-id="hong-kong" data-transfer-round-trip="Playa de Repulse Bay"><span class="transfer-city-name">Hong Kong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Макао (Macau) · USD 150" data-max-guests="5" data-city-search="Macau | Макао | Macao | Macau | 澳门 | " aria-haspopup="dialog" data-transfer-id="macau" data-transfer-round-trip="Playa de Hac Sá"><span class="transfer-city-name">Macao</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
-        </div>
-      <p id="transferCityEmpty" class="transfer-confirmation" role="status" hidden>No hay ciudades que coincidan con tu búsqueda.</p>
-      <p class="transfer-confirmation">Antes del traslado te confirmaremos el aeropuerto, la hora de recogida y el vehículo.</p>
-    </div>
-    </details>
-  </section>
-
   <section class="editorial-section editorial-wrap" id="experiences">
     <div class="editorial-section-head"><h2>Experiencias para añadir a tu viaje</h2></div>
     <div class="editorial-experience-grid">
@@ -294,25 +293,33 @@
     </div>
   </section>
 
-  <section class="editorial-section editorial-steps">
-    <div class="editorial-wrap">
-      <div class="editorial-section-head"><h2>Cómo organizamos tu viaje</h2></div>
-      <ol>
-        <li><h3>Cuéntanos qué te interesa</h3><p>Indica tus fechas aproximadas, cuántas personas viajan y qué os gustaría ver.</p></li>
-        <li><h3>Revisamos juntos el itinerario</h3><p>Propondremos paradas, tiempos de viaje y zonas para alojarte. Después ajustaremos el plan a tu ritmo.</p></li>
-        <li><h3>Confirmamos los detalles</h3><p>Confirmaremos los servicios que quieras contratar, sus precios y los pasos siguientes.</p></li>
-      </ol>
+  <section class="editorial-section editorial-steps" aria-labelledby="trip-steps-heading">
+    <div class="editorial-wrap editorial-steps-inner">
+      <div class="editorial-steps-copy">
+        <div class="editorial-section-head"><h2 id="trip-steps-heading">Cómo organizamos tu viaje</h2></div>
+        <ol>
+          <li><h3>Cuéntanos qué te interesa</h3><p>Indica tus fechas aproximadas, cuántas personas viajan y qué os gustaría ver.</p></li>
+          <li><h3>Revisamos juntos el itinerario</h3><p>Propondremos paradas, tiempos de viaje y zonas para alojarte. Después ajustaremos el plan a tu ritmo.</p></li>
+          <li><h3>Confirmamos los detalles</h3><p>Confirmaremos los servicios que quieras contratar, sus precios y los pasos siguientes.</p></li>
+        </ol>
+      </div>
+      <figure class="editorial-steps-photo">
+        <img src="/assets/transfers/vehicle-24.jpg" width="1200" height="730" alt="Monovolumen plateado a la entrada de un edificio" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </section>
 
-  <section class="editorial-section editorial-wrap editorial-video" id="video" aria-labelledby="video-heading">
-    <div class="editorial-video-media" id="editorialVideo">
-      <img src="/assets/editorial/shenzhen-bay-680.jpg" width="680" height="454" alt="Bahía de Shenzhen" loading="lazy" decoding="async" />
-      <button class="btn primary" type="button" data-play-video hidden>Reproducir vídeo</button>
-    </div>
-    <div class="editorial-video-copy">
-      <h2 id="video-heading">Un vídeo de Chieasy Travel sobre China</h2>
-      <a class="editorial-text-link" href="https://youtu.be/4837e_teFuw" target="_blank" rel="noopener" data-video-link>Ver video en YouTube</a>
+  <section class="editorial-section editorial-video" id="video" aria-labelledby="video-heading">
+    <div class="editorial-wrap">
+      <div class="editorial-video-media" id="editorialVideo">
+        <img src="/assets/excursions/133382.jpg" width="900" height="563" alt="Vista aérea de un pueblo junto al río" loading="lazy" decoding="async" />
+        <button class="btn primary" type="button" data-play-video hidden>Reproducir vídeo</button>
+      </div>
+      <div class="editorial-video-copy">
+        <h2 id="video-heading">Otra cara de Zhangjiajie</h2>
+        <p>Ilya comparte un itinerario de cuatro días por Zhangjiajie, Fenghuang y Furong, con consejos para desplazarse. El vídeo está en ruso.</p>
+        <a class="editorial-text-link" href="https://youtu.be/4837e_teFuw" target="_blank" rel="noopener" data-video-link>Ver video en YouTube</a>
+      </div>
     </div>
   </section>
 
@@ -408,7 +415,7 @@
           </article>
     <article class="excursion-card" id="excursion-127432" aria-labelledby="excursion-title-127432">
             <div class="excursion-photo">
-              <img src="/assets/excursions/127432.jpg" width="900" height="563" alt="" loading="lazy" decoding="async" />
+              <img src="/assets/images/inside-shenzhen-founder.jpg" width="1320" height="770" alt="" loading="lazy" decoding="async" />
               <span class="excursion-city">Shenzhen</span>
             </div>
             <div class="excursion-card-body">
@@ -565,7 +572,7 @@
           <p class="hidden"><label>Do not fill this field <input name="bot-field" /></label></p>
           <div class="route-booking-grid">
             <label><span>Nombre</span><input type="text" name="name" autocomplete="name" required /></label>
-            <label><span>Teléfono</span><input type="tel" name="phone" autocomplete="tel" required /></label>
+            <label><span>Teléfono (opcional)</span><input type="tel" name="phone" autocomplete="tel" /></label>
             <label><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
             <label><span>Fecha preferida</span><input type="date" name="date" required /></label>
           </div>
@@ -682,7 +689,7 @@
   <div class="cookie-actions"><a href="/assets/legal/cookie-eu.html" data-legal-key="cookies">Política de cookies</a><button id="acceptCookies" class="btn small primary" type="button">Aceptar</button></div>
 </div>
 
-<script src="/script.js?v=transfer-round-trips"></script>
-<script src="/assets/editorial-video.js?v=1" defer></script>
+<script src="/script.js?v=platinum"></script>
+<script src="/assets/editorial-video.js?v=platinum" defer></script>
 </body>
 </html>

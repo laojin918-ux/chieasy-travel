@@ -28,6 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   if (toggle && nav) {
+    const header = toggle.closest('.site-header');
+    const updateHeader = () => header?.classList.toggle('is-compact', window.scrollY > 130);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
     const setMenuOpen = (isOpen) => {
       nav.classList.toggle('open', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
