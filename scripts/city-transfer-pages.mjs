@@ -13,7 +13,7 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto }) {
+export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -23,7 +23,8 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
     throw new Error(`City transfer inventory differs from the homepage. Missing details: ${missing.join(', ')}. Extra details: ${unexpected.join(', ')}.`);
   }
 
-  const [fare, ...fareDetails] = translate(transferRate, lang).split(' ');
+  const [rate, capacity] = translate(transferRate, lang).split(' · ');
+  const [fare, ...fareDetails] = rate.split(' ');
   const covers = [19, 24, 21, 20, 13, 25, 23, 12, 22, 7, 10];
   const details = [14, 4, 17, 18, 8, 6, 3, 5, 15, 2, 1, 16, 11, 9, 23, 25, 24, 20, 12];
   const featured = { shenzhen: [13, 14], wuxi: [19, 18], beijing: [10, 16], shanghai: [24, 23] };
@@ -57,19 +58,21 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
     <header class="search-offer-header">
       <h1>${escape(title)}</h1>
       <p class="search-lead">${escape(intro)}</p>
+      <dl class="search-offer-facts"><div><dt>Пассажиры</dt><dd>${escape(capacity)}</dd></div><div><dt>Формат</dt><dd>Индивидуальный трансфер</dd></div></dl>
     </header>
     <div class="search-offer-layout">
       <aside class="search-reservation" aria-label="Заявка на трансфер">
         <p class="search-price"><strong class="search-fare">${escape(fare)}</strong> <small>${escape(fareDetails.join(' '))}</small></p>
         <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
         <p class="search-book-note">Уточним наличие машины и место встречи после заявки.</p>
+        <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
       <div class="search-offer-main">
         <section class="search-transfer-airport"><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
         <figure class="search-transfer-photos">
           <div class="search-transfer-image-grid">
-            <img class="search-hero-photo" src="${photo}" alt="" />
-            <img class="search-hero-detail" src="${vehiclePhoto(detail)}" alt="" />
+            <img class="search-hero-photo" src="${photo}" alt="" decoding="async" />
+            <img class="search-hero-detail" src="${vehiclePhoto(detail)}" alt="" loading="lazy" decoding="async" />
           </div>
           <figcaption>Примеры автомобилей</figcaption>
         </figure>

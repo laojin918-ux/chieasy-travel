@@ -10,6 +10,7 @@ html { text-size-adjust: 100%; }
 }
 .search-page a { color: var(--signature-link); text-underline-offset: .19em; }
 .search-page :is(a, summary):focus-visible { outline: 2px solid var(--signature-link); outline-offset: 3px; }
+.search-page :is(h1, h2, p, a, dt, dd, figcaption) { overflow-wrap: anywhere; }
 .search-wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 
 .search-header { border-bottom: 1px solid var(--signature-rule); }
@@ -69,7 +70,7 @@ html { text-size-adjust: 100%; }
 }
 .search-breadcrumb a { color: inherit; }
 .search-breadcrumb li + li::before { content: '/'; margin-inline-end: 8px; }
-.search-main h1, .search-main h2 { margin: 0; line-height: 1.12; font-weight: 720; overflow-wrap: break-word; }
+.search-main h1, .search-main h2 { margin: 0; font-family: var(--signature-display); line-height: 1.12; font-weight: 560; overflow-wrap: break-word; }
 .search-main h1 { font-size: clamp(2.1rem, 3.8vw, 3rem); letter-spacing: -.038em; }
 .search-main h2 { font-size: clamp(1.16rem, 1.85vw, 1.48rem); letter-spacing: -.015em; }
 .search-eyebrow { margin: 0 0 8px; color: var(--signature-muted); font-size: .86rem; font-weight: 640; }
@@ -91,8 +92,21 @@ html { text-size-adjust: 100%; }
 .search-catalog-intro { max-width: 64ch; }
 
 .search-offer-header { margin-bottom: 22px; }
+.search-offer-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px 20px;
+  padding-block: 13px;
+  margin: 20px 0 0;
+  border-block: 1px solid var(--signature-rule);
+}
+.search-offer-facts > div { min-width: 0; }
+.search-offer-facts dt { color: var(--signature-muted); font-size: .79rem; }
+.search-offer-facts dd { margin: 2px 0 0; font-size: .96rem; font-weight: 650; }
 .search-offer-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 30%); align-items: start; gap: 33px; }
 .search-reservation {
+  position: sticky;
+  top: 16px;
   grid-column: 2;
   grid-row: 1;
   padding: 20px;
@@ -108,6 +122,9 @@ html { text-size-adjust: 100%; }
 .search-book-note { margin: 10px 0 0; color: var(--signature-muted); font-size: .87rem; line-height: 1.45; }
 .search-reservation .search-facts { margin: 0 0 9px; }
 .search-reservation .search-book-note:has(+ a) { margin: 0 0 10px; }
+.search-conditions { display: flex; flex-wrap: wrap; column-gap: 13px; margin-top: 12px; }
+.search-conditions a { display: inline-flex; min-height: 30px; align-items: center; font-size: .8rem; }
+.search-reservation .search-button { width: 100%; }
 .search-page .search-button {
   display: inline-flex;
   align-items: center;
@@ -131,11 +148,36 @@ html { text-size-adjust: 100%; }
 .search-transfer-image-grid img { aspect-ratio: 5 / 4; }
 .search-transfer-requirements { padding-top: 16px; border-top: 1px solid var(--signature-rule); }
 .search-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; margin-block: 24px; }
-.search-tour .search-details { grid-template-columns: minmax(0, 1fr); }
+.search-tour .search-details, .search-standalone-offer .search-details { grid-template-columns: minmax(0, 1fr); }
+.search-offer-main > .search-details:first-child { margin-top: 0; }
 .search-details > section { min-width: 0; padding-top: 15px; border-top: 1px solid var(--signature-rule); }
 .search-details p, .search-itinerary { margin: 9px 0 0; }
 .search-itinerary { padding-inline-start: 1.15em; }
 .search-itinerary li + li { margin-top: .42em; }
+.search-costs dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 17px;
+  margin: 0;
+}
+.search-costs dt { font-weight: 680; }
+.search-costs dd { margin: 3px 0 0; color: var(--signature-muted); }
+.search-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.search-gallery-grid figure { min-width: 0; margin: 0; }
+.search-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--signature-paper);
+}
+.search-gallery-grid figcaption { margin-top: 5px; color: var(--signature-muted); font-size: .81rem; }
 
 .search-related { margin-top: 26px; scroll-margin-top: 18px; }
 .search-related ul { margin: 10px 0 0; padding: 0; list-style: none; }
@@ -152,6 +194,8 @@ html { text-size-adjust: 100%; }
 .search-card-content { flex: 1; display: flex; flex-direction: column; padding: 12px 0 14px; }
 .search-card-content > p:not([class]) { margin: 8px 0; color: var(--signature-muted); font-size: .91rem; }
 .search-card-content .search-price { margin: auto 0 0; padding-top: 8px; }
+.search-card-action { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--signature-link); font-size: .9rem; font-weight: 650; }
+.search-card a:hover .search-card-action { text-decoration: underline; }
 
 .search-footer { padding-block: 17px; border-top: 1px solid var(--signature-rule); background: var(--signature-paper); }
 .search-footer-inner { display: flex; flex-wrap: wrap; gap: 9px 22px; }
@@ -177,10 +221,15 @@ html { text-size-adjust: 100%; }
   .search-main h1, .search-tour-heading h1 { font-size: clamp(1.9rem, 7.8vw, 2.4rem); }
   .search-offer-layout, .search-tour-hero, .search-details { grid-template-columns: minmax(0, 1fr); gap: 17px; }
   .search-reservation, .search-offer-main { grid-column: auto; grid-row: auto; }
-  .search-reservation { padding: 14px; }
+  .search-reservation { position: static; padding: 14px; }
+  .search-offer-facts { gap: 9px 10px; margin-top: 15px; }
+  .search-offer-facts dt { font-size: .75rem; }
+  .search-offer-facts dd { font-size: .88rem; }
   .search-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 470px) {
   .search-cards { grid-template-columns: minmax(0, 1fr); }
+  .search-offer-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-gallery-grid { gap: 6px; }
   .search-related .search-city-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

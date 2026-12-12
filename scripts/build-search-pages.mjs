@@ -2,6 +2,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { cityTransferPath, renderCityTransferPages } from './city-transfer-pages.mjs';
+import { localizeHomePages } from './localize-home.mjs';
 
 // The homepage owns the inventory, prices and translated program text.
 // This build renders the same offers as standalone HTML for visitors and crawlers.
@@ -25,18 +26,20 @@ const tourSlugs = {
   133382: 'zhangjiajie-four-day-tour',
 };
 
-const [home, client, copyFile, guideFile, routeFile, serviceFile] = await Promise.all([
+const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile] = await Promise.all([
   readFile(join(site, 'index.html'), 'utf8'),
   readFile(join(site, 'script.js'), 'utf8'),
   readFile(join(scriptsDir, 'search-copy.json'), 'utf8'),
   readFile(join(scriptsDir, 'shenzhen-guide-copy.json'), 'utf8'),
   readFile(join(scriptsDir, 'routes-ru.json'), 'utf8'),
   readFile(join(scriptsDir, 'services-ru.json'), 'utf8'),
+  readFile(join(scriptsDir, 'offer-details.json'), 'utf8'),
 ]);
 const copy = JSON.parse(copyFile);
 const shenzhenGuide = JSON.parse(guideFile);
 const routeOffers = JSON.parse(routeFile);
 const serviceOffers = JSON.parse(serviceFile);
+const offerDetails = JSON.parse(offerFile);
 
 function dictionary(name) {
   const match = client.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\n  \\});`));
@@ -87,7 +90,7 @@ const tours = [...home.matchAll(/<article class="excursion-card" id="excursion-(
     price: text(readPart(price, /<strong>([^<]+)<\/strong>/, 'price amount')),
     unit: text(readPart(price, /<span>([^<]+)<\/span>/, 'price unit')),
     priceNote: classText(card, 'p', 'excursion-price-note', true),
-    photo: `/${readPart(card, /<img src="(assets\/excursions\/[^"/]+)"/, 'tour photo')}`,
+    photo: `/${readPart(card, /<img src="\/?(assets\/excursions\/[^"/]+)"/, 'tour photo')}`,
     itinerary: programDays.length ? programDays : programParagraphs,
     multiDay: programDays.length > 0,
     logistics,
@@ -102,7 +105,7 @@ const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 
 const pathFor = (lang, path) => `${language[lang].folder}/${path}/`;
-const homepageFor = lang => lang === 'en' ? '/' : `/#language/${lang}`;
+const homepageFor = lang => `${language[lang].folder}/`;
 const bookingFor = (lang, service, id) => `/#book/${lang}/${service}/${id}`;
 const tourPath = (lang, tour) => pathFor(lang, `tours/${tour.slug}`);
 const brand = 'Chieasy Travel';
@@ -123,19 +126,12 @@ const russianOfferSections = {
   },
 };
 
-function localeFallback(lang, path) {
-  if (path.startsWith('airport-transfers/')) return `${pathFor(lang, 'airport-transfers')}#${path.split('/').at(-1)}`;
-  return homepageFor(lang);
-}
-
 function navigation(lang, path, availableLanguages) {
   const pack = copy[lang];
-  const switcher = codes.map(code => {
+  const switcher = availableLanguages.map(code => {
     const { name, tag } = language[code];
     const current = code === lang ? ' aria-current="page"' : '';
-    const alternatePage = availableLanguages.includes(code);
-    const href = alternatePage ? pathFor(code, path) : localeFallback(code, path);
-    return `<a href="${href}" lang="${tag}"${alternatePage ? ` hreflang="${tag}"` : ''}${current}>${name}</a>`;
+    return `<a href="${pathFor(code, path)}" lang="${tag}" hreflang="${tag}"${current}>${name}</a>`;
   }).join('\n      ');
   const navLink = (section, label) => {
     const active = path === section ? ' aria-current="page"' : path.startsWith(`${section}/`) ? ' aria-current="true"' : '';
@@ -146,27 +142,27 @@ function navigation(lang, path, availableLanguages) {
   }).join('') : '';
   return `<header class="search-header"><div class="search-wrap search-header-inner">
     <a class="search-brand" href="${homepageFor(lang)}"><img src="/assets/chieasy-logo.jpg" alt="" width="42" height="42" />${brand}</a>
-    <nav class="search-nav">
+    <nav class="search-nav" aria-label="${escape(offerDetails.labels[lang].nav)}">
       ${navLink('tours', lang === 'ru' ? 'Экскурсии' : pack.catalog)}
       ${navLink('airport-transfers', lang === 'ru' ? 'Трансферы' : pack.transfers)}${additionalLinks}
     </nav>
-    <details class="search-languages">
+    ${availableLanguages.length > 1 ? `<details class="search-languages">
       <summary aria-label="${escape(pack.language)}: ${language[lang].name}">${language[lang].name}</summary>
       <div class="search-language-options">
       ${switcher}
       </div>
-    </details>
+    </details>` : ''}
   </div></header>`;
 }
 
 function breadcrumb(lang, path, title, parent) {
   const pack = copy[lang];
-  const items = [{ name: pack.home, url: '/' }];
+  const items = [{ name: pack.home, url: homepageFor(lang) }];
   if (parent) items.push(parent);
   items.push({ name: title, url: pathFor(lang, path) });
   const markup = items.map(({ name, url }, index) => {
     if (index === items.length - 1) return `<li aria-current="page">${escape(name)}</li>`;
-    return `<li><a href="${url === '/' ? homepageFor(lang) : url}">${escape(name)}</a></li>`;
+    return `<li><a href="${url}">${escape(name)}</a></li>`;
   }).join('');
   return {
     markup: `<nav class="search-breadcrumb" aria-label="${escape(pack.breadcrumb)}"><ol>${markup}</ol></nav>`,
@@ -174,6 +170,15 @@ function breadcrumb(lang, path, title, parent) {
       '@type': 'ListItem', position: index + 1, name: item.name, item: origin + item.url,
     })) },
   };
+}
+
+function legalLinks(lang) {
+  const labels = offerDetails.labels[lang];
+  const documentLanguage = lang === 'ru' ? 'ru' : 'en';
+  const terms = lang === 'ru' ? 'offer-ru' : 'terms-eu';
+  const policy = lang === 'ru' ? 'refund-ru' : 'refund-eu';
+  return `<a href="/assets/legal/${terms}.html" hreflang="${documentLanguage}">${escape(labels.terms)}</a>
+  <a href="/assets/legal/${policy}.html" hreflang="${documentLanguage}">${escape(labels.refund)}</a>`;
 }
 
 function page({ lang, path, title, metaTitle = title, description, photo, body, parent, availableLanguages = codes }) {
@@ -198,8 +203,8 @@ ${alternates.join('\n')}
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
-  <link rel="stylesheet" href="/assets/signature.css?v=2" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=4" />
+  <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=5" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
@@ -212,6 +217,7 @@ ${navigation(lang, path, availableLanguages)}
   <a href="${homepageFor(lang)}">${brand}</a>
   <a href="${pathFor(lang, 'tours')}">${escape(pack.catalog)}</a>
   <a href="${pathFor(lang, 'airport-transfers')}">${escape(pack.transfers)}</a>
+  ${legalLinks(lang)}
 </div></footer>
 </body>
 </html>
@@ -229,8 +235,41 @@ function heroPhoto({ src, alt = '', caption }) {
     </figure>`;
 }
 
+function tourFacts(tour, lang) {
+  const labels = offerDetails.labels[lang];
+  const [duration, group] = translate(tour.duration, lang).split(' · ');
+  const entries = [
+    [labels.duration, duration],
+    [labels.group, group],
+    [labels.language, labels.russian],
+    [labels.format, translate(tour.type, lang)],
+  ];
+  return `<dl class="search-offer-facts">${entries.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
+}
+
+function tourCosts(tour, lang) {
+  const details = offerDetails.costs[tour.id];
+  if (!details) return '';
+  const labels = offerDetails.labels[lang];
+  return `<section class="search-costs"><dl>${Object.entries(details).map(([field, value]) =>
+    `<div><dt>${escape(labels[field])}</dt><dd>${escape(value[lang])}</dd></div>`).join('')}</dl></section>`;
+}
+
+function tourGallery(tour, lang) {
+  const gallery = offerDetails.galleries[tour.id];
+  if (!gallery) return '';
+  return `<section class="search-gallery">
+    <h2>${escape(offerDetails.labels[lang].gallery)}</h2>
+    <div class="search-gallery-grid">${gallery.map(({ file, caption }) => `<figure>
+      <img src="/assets/images/${escape(file)}" alt="" loading="lazy" decoding="async" />
+      <figcaption>${escape(caption[lang])}</figcaption>
+    </figure>`).join('')}</div>
+  </section>`;
+}
+
 function tourPage(tour, lang) {
   const pack = copy[lang];
+  const labels = offerDetails.labels[lang];
   const local = key => escape(translate(tour[key], lang));
   const originalTitle = translate(tour.title, lang);
   const guide = lang === 'ru' && tour.id === '127432' ? shenzhenGuide : null;
@@ -248,18 +287,22 @@ function tourPage(tour, lang) {
       <p class="search-eyebrow">${local('city')}</p>
       <h1>${escape(title)}</h1>${tourName}
       <p class="search-lead">${guide ? escape(guide.intro) : local('teaser')}</p>
+      ${tourFacts(tour, lang)}
     </header>
     <div class="search-offer-layout">
       <aside class="search-reservation" aria-label="${escape(guide?.cta || pack.book)}">
-        <p class="search-facts">${local('type')} · ${local('duration')}</p>
         <p class="search-price">${tourPrice(tour, lang)}</p>${priceNote}
         <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}">${escape(guide?.cta || pack.book)}</a>
+        <p class="search-book-note">${escape(labels.requested)}</p>
+        <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
       <div class="search-offer-main">
         ${heroPhoto({ src: tour.photo, alt: translate(tour.city, lang) })}
         <div class="search-details">
           <section><h2>${escape(guide?.programHeading || pack.program)}</h2>${itinerary}</section>
           <section><h2>${escape(guide?.practicalHeading || pack.practicalDetails)}</h2><p>${guide ? escape(guide.practical) : local('logistics')}</p>${guideDetails}</section>
+          ${tourCosts(tour, lang)}
+          ${tourGallery(tour, lang)}
         </div>
       </div>
     </div>
@@ -271,14 +314,16 @@ function tourPage(tour, lang) {
 
 function catalogPage(lang) {
   const pack = copy[lang];
+  const labels = offerDetails.labels[lang];
   const cards = tours.map(tour => {
     const local = key => escape(translate(tour[key], lang));
     return `<article class="search-card">
       <a href="${tourPath(lang, tour)}">
         <img src="${tour.photo}" alt="" width="900" height="563" loading="lazy" />
         <div class="search-card-content"><p class="search-eyebrow">${local('city')}</p><h2>${local('title')}</h2>
-          <p class="search-facts">${local('duration')}</p><p>${local('teaser')}</p>
-          <p class="search-price">${tourPrice(tour, lang)}</p></div>
+          <p class="search-facts">${local('duration')} · ${escape(labels.russian)}</p><p>${local('teaser')}</p>
+          <p class="search-price">${tourPrice(tour, lang)}</p>
+          <span class="search-card-action">${escape(labels.view)} <span aria-hidden="true">→</span></span></div>
       </a>
     </article>`;
   }).join('\n    ');
@@ -304,7 +349,8 @@ function transferPage(lang) {
       <p class="search-lead">${escape(pack.transferIntro)}</p>
       <div class="search-book"><p class="search-price">${escape(translate(transferRate, lang))}</p>
       <a class="search-button" href="#transfer-cities">${escape(pack.transferCities)}</a>
-      <p class="search-book-note">${escape(pack.transferNote)}</p></div>
+      <p class="search-book-note">${escape(pack.transferNote)}</p>
+      <div class="search-conditions">${legalLinks(lang)}</div></div>
     </div>${heroPhoto({ src: transferPhoto, caption: photoCaption })}
   </div>
   <section class="search-related" id="transfer-cities"><h2>${escape(pack.transferCities)}</h2>
@@ -318,12 +364,19 @@ function russianOfferPage(section, offer) {
   const ctaHref = offer.routeId ? `/#route/ru/${offer.routeId}` : offer.cta.href;
   const sections = offer.details.map(({ heading, text }) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('\n    ');
   const cover = offer.photo ? heroPhoto({ src: photo }) : '';
+  const requestNote = offer.slug === 'china-travel-consultation' ? '' : `<p class="search-book-note">${escape(offerDetails.labels[lang].requested)}</p>`;
   const relatedShenzhen = offer.routeId === 'shenzhen-guide' ? `<section class="search-related"><h2>Ещё в Шэньчжэне</h2><ul><li><a href="${shenzhenGuidePath}">Экскурсия с русскоязычным гидом</a></li><li><a href="${shenzhenTransferPath}">Трансфер из аэропорта Баоань</a></li></ul></section>` : '';
-  const body = `<article><div class="search-tour-hero${cover ? '' : ' search-tour-hero--text'}">
-    <div class="search-tour-heading"><h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p>
-      <a class="search-button" href="${escape(ctaHref)}">${escape(offer.cta.label)}</a>
-    </div>${cover}
-  </div><div class="search-details">${sections}</div></article>${relatedShenzhen}`;
+  const body = `<article class="search-standalone-offer">
+    <header class="search-offer-header"><h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p></header>
+    <div class="search-offer-layout">
+      <aside class="search-reservation" aria-label="${escape(offer.cta.label)}">
+        <a class="search-button" href="${escape(ctaHref)}">${escape(offer.cta.label)}</a>
+        ${requestNote}
+        <div class="search-conditions">${legalLinks(lang)}</div>
+      </aside>
+      <div class="search-offer-main">${cover}<div class="search-details">${sections}</div></div>
+    </div>
+  </article>${relatedShenzhen}`;
   return page({ lang, path: `${section}/${offer.slug}`, title: offer.title, description: offer.description, photo, body,
     parent: { name: sectionCopy.nav, url: pathFor(lang, section) }, availableLanguages: russianOnly });
 }
@@ -341,7 +394,7 @@ function offerCatalog(section, offers) {
     photo: offers.find(offer => offer.photo)?.photo || '/assets/chieasy-logo.jpg', body, availableLanguages: russianOnly });
 }
 
-const pages = [];
+const pages = localizeHomePages({ html: home, client });
 for (const lang of codes) {
   pages.push([pathFor(lang, 'tours'), catalogPage(lang)], [pathFor(lang, 'airport-transfers'), transferPage(lang)]);
   for (const tour of tours) pages.push([tourPath(lang, tour), tourPage(tour, lang)]);
@@ -351,18 +404,18 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {
   const target = join(site, relative);
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, content, 'utf8');
+  await writeFile(target, content.replace(/[ \t]+$/gm, ''), 'utf8');
 }
-const sitemap = ['/', ...pages.map(([path]) => path)].map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n');
+const sitemap = pages.map(([path]) => `  <url><loc>${origin}${path}</loc></url>`).join('\n');
 await Promise.all([
   ...pages.map(([path, html]) => save(`${path.slice(1)}index.html`, html)),
   save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`),
   save('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`),
 ]);
-console.log(`Built ${pages.length} search pages and a sitemap with ${pages.length + 1} URLs.`);
+console.log(`Built ${pages.length} pages and a sitemap with ${pages.length} URLs.`);

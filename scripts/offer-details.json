@@ -1,0 +1,46 @@
+{
+  "labels": {
+    "en": { "nav": "Travel services", "format": "Format", "duration": "Duration", "group": "Group size", "language": "Tour language", "russian": "Russian", "gallery": "Photos from the destination", "included": "Included", "extra": "Paid separately", "terms": "Booking terms", "refund": "Refund policy", "view": "View tour", "requested": "We confirm availability and details after your request." },
+    "ru": { "nav": "Услуги для путешествия", "format": "Формат", "duration": "Продолжительность", "group": "Участники", "language": "Язык экскурсии", "russian": "Русский", "gallery": "Фотографии направления", "included": "Входит в стоимость", "extra": "Оплачивается отдельно", "terms": "Публичная оферта", "refund": "Условия возврата", "view": "Смотреть экскурсию", "requested": "Подтвердим доступность и детали после заявки." },
+    "es": { "nav": "Servicios de viaje", "format": "Formato", "duration": "Duración", "group": "Tamaño del grupo", "language": "Idioma del tour", "russian": "Ruso", "gallery": "Fotos del destino", "included": "Incluido", "extra": "Se paga por separado", "terms": "Condiciones de reserva (en inglés)", "refund": "Política de reembolso (en inglés)", "view": "Ver excursión", "requested": "Confirmaremos la disponibilidad y los detalles tras recibir tu solicitud." },
+    "pt": { "nav": "Serviços de viagem", "format": "Formato", "duration": "Duração", "group": "Tamanho do grupo", "language": "Idioma da visita", "russian": "Russo", "gallery": "Fotografias do destino", "included": "Incluído", "extra": "Pago à parte", "terms": "Condições de reserva (em inglês)", "refund": "Política de reembolso (em inglês)", "view": "Ver excursão", "requested": "Confirmaremos a disponibilidade e os pormenores após recebermos o seu pedido." },
+    "cn": { "nav": "旅行服务", "format": "行程形式", "duration": "行程时间", "group": "人数", "language": "导览语言", "russian": "俄语", "gallery": "目的地照片", "included": "费用包含", "extra": "另行支付", "terms": "预订条款（英语）", "refund": "退款政策（英语）", "view": "查看行程", "requested": "收到申请后，我们会确认名额及行程细节。" }
+  },
+  "costs": {
+    "127432": {
+      "extra": { "en": "Optional observation deck admission and lunch.", "ru": "Посещение смотровой площадки и обед, по желанию.", "es": "Entrada al mirador y almuerzo opcionales.", "pt": "Entrada no miradouro e almoço, opcionais.", "cn": "观景台门票和午餐为自选项目。" }
+    },
+    "134396": {
+      "extra": { "en": "Lunch, the optional cable car and any paid exhibitions.", "ru": "Обед, канатная дорога по желанию и платные выставки.", "es": "Almuerzo, teleférico opcional y exposiciones de pago.", "pt": "Almoço, teleférico opcional e exposições pagas.", "cn": "午餐、可选缆车及收费展览。" }
+    },
+    "133345": {
+      "included": { "en": "Drinking water.", "ru": "Питьевая вода.", "es": "Agua potable.", "pt": "Água potável.", "cn": "饮用水。" },
+      "extra": { "en": "Museum tickets, the optional Canton Tower observation deck and meals.", "ru": "Билеты в музеи, подъём на Кантонскую башню по желанию и питание.", "es": "Entradas a museos, mirador opcional de la Torre de Cantón y comidas.", "pt": "Bilhetes de museu, miradouro opcional da Torre de Cantão e refeições.", "cn": "博物馆门票、可选的广州塔观景台门票和餐饮。" }
+    },
+    "133640": {
+      "extra": { "en": "Bamboo rafting, attraction tickets and optional evening show.", "ru": "Бамбуковые плоты, билеты на достопримечательности и вечернее шоу по желанию.", "es": "Paseo en balsa de bambú, entradas y espectáculo nocturno opcional.", "pt": "Passeio de jangada de bambu, bilhetes e espetáculo noturno opcional.", "cn": "竹筏、景点门票及可选的夜间演出。" }
+    },
+    "133644": {
+      "included": { "en": "Drinking water during the trip.", "ru": "Питьевая вода во время поездки.", "es": "Agua potable durante la excursión.", "pt": "Água potável durante a excursão.", "cn": "行程中的饮用水。" },
+      "extra": { "en": "Optional boat rides, paid attractions, tea tasting and meals.", "ru": "Прогулка на лодке по желанию, платные достопримечательности, дегустация чая и питание.", "es": "Paseo opcional en barco, atracciones de pago, cata de té y comidas.", "pt": "Passeio opcional de barco, atrações pagas, prova de chá e refeições.", "cn": "可选游船、收费景点、茶品鉴和餐饮。" }
+    },
+    "133382": {
+      "included": { "en": "Guide and vehicle with driver.", "ru": "Гид и автомобиль с водителем.", "es": "Guía y vehículo con conductor.", "pt": "Guia e veículo com motorista.", "cn": "导游和带司机的车辆。" },
+      "extra": { "en": "Accommodation, meals, attraction tickets and shows.", "ru": "Проживание, питание, входные билеты и билеты на шоу.", "es": "Alojamiento, comidas y entradas a atracciones y espectáculos.", "pt": "Alojamento, refeições e bilhetes para atrações e espetáculos.", "cn": "住宿、餐饮、景点门票及演出票。" }
+    }
+  },
+  "galleries": {
+    "127432": [
+      { "file": "inside-shenzhen-founder.jpg", "caption": { "en": "Ilya by the water in Shenzhen", "ru": "Илья на набережной Шэньчжэня", "es": "Ilya junto al agua en Shenzhen", "pt": "Ilya junto à água em Shenzhen", "cn": "伊利亚在深圳滨水区" } }
+    ],
+    "133640": [
+      { "file": "yangshuo-river.jpg", "caption": { "en": "Karst peaks by the water in Yangshuo", "ru": "Карстовые горы у реки в Яншо", "es": "Montañas kársticas junto al río en Yangshuo", "pt": "Montanhas cársicas junto ao rio em Yangshuo", "cn": "阳朔河畔的喀斯特山峰" } },
+      { "file": "yangshuo3.jpg", "caption": { "en": "Sunset in the Yangshuo area", "ru": "Закат в окрестностях Яншо", "es": "Atardecer en los alrededores de Yangshuo", "pt": "Pôr do sol na região de Yangshuo", "cn": "阳朔一带的日落" } }
+    ],
+    "133382": [
+      { "file": "zhangjiajie1.webp", "caption": { "en": "Sandstone pillars in Zhangjiajie", "ru": "Каменные столбы Чжанцзяцзе", "es": "Pilares de arenisca en Zhangjiajie", "pt": "Pilares de arenito em Zhangjiajie", "cn": "张家界的砂岩峰柱" } },
+      { "file": "tianmen-mountain-.jpeg", "caption": { "en": "Tianmen Mountain", "ru": "Гора Тяньмэнь", "es": "Montaña de Tianmen", "pt": "Montanha de Tianmen", "cn": "天门山" } },
+      { "file": "fenghuang.jpg", "caption": { "en": "Old town of Fenghuang", "ru": "Старый город Фэнхуан", "es": "Casco antiguo de Fenghuang", "pt": "Cidade antiga de Fenghuang", "cn": "凤凰古城" } }
+    ]
+  }
+}

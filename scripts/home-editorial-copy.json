@@ -1,0 +1,240 @@
+{
+  "Play video": { "ru": "Смотреть видео", "es": "Reproducir vídeo", "pt": "Ver vídeo", "cn": "播放视频" },
+  "Experience details (in Russian)": { "ru": "Узнать подробнее", "es": "Más información (en ruso)", "pt": "Saiba mais (em russo)", "cn": "体验详情（俄语）" },
+  "Ilya in Shenzhen": { "ru": "Илья в Шэньчжэне", "es": "Ilya en Shenzhen", "pt": "Ilya em Shenzhen", "cn": "伊利亚在深圳" },
+  "Itineraries (in Russian)": { "ru": "Маршруты", "es": "Itinerarios (en ruso)", "pt": "Roteiros (em russo)", "cn": "行程（俄语）" },
+  "Tailor-made journeys through China": {
+    "ru": "Индивидуальные путешествия по Китаю",
+    "es": "Viajes a medida por China",
+    "pt": "Viagens à medida pela China",
+    "cn": "中国定制旅行"
+  },
+  "We’ll plan an itinerary around your interests and pace. We can help with hotels, transport and private tours, from the first plan to the details of your trip.": {
+    "ru": "Составим маршрут под ваши интересы и темп. Поможем с отелями, транспортом и частными экскурсиями — от первого плана до деталей поездки.",
+    "es": "Diseñamos un itinerario que se adapte a tus intereses y a tu ritmo. Te ayudamos con los hoteles, el transporte y las excursiones privadas, desde la planificación hasta los detalles del viaje.",
+    "pt": "Preparamos um itinerário de acordo com os seus interesses e o seu ritmo. Ajudamos com hotéis, transportes e excursões privadas, do primeiro plano aos detalhes da viagem.",
+    "cn": "根据您的兴趣和节奏设计行程，从规划路线到落实细节，协助安排酒店、交通和私人游览。"
+  },
+  "Discuss your trip": {
+    "ru": "Обсудить поездку",
+    "es": "Hablemos de tu viaje",
+    "pt": "Fale connosco sobre a sua viagem",
+    "cn": "聊聊您的旅行计划"
+  },
+  "Explore itineraries": {
+    "ru": "Смотреть маршруты",
+    "es": "Ver itinerarios",
+    "pt": "Ver itinerários",
+    "cn": "查看旅行线路"
+  },
+  "In China since 2015": {
+    "ru": "Китай с 2015 года",
+    "es": "En China desde 2015",
+    "pt": "Na China desde 2015",
+    "cn": "从2015年开始认识中国"
+  },
+  "Meet Ilya, the founder of Chieasy": {
+    "ru": "Илья, основатель Chieasy",
+    "es": "Ilya, fundador de Chieasy",
+    "pt": "Ilya, fundador da Chieasy",
+    "cn": "认识 Chieasy 创始人伊利亚"
+  },
+  "I’m Ilya, the founder of Chieasy. Since 2015, I’ve studied, lived and travelled in China. My team and I help you connect the places you want to see into a practical itinerary, with straightforward logistics and time to enjoy the trip.": {
+    "ru": "Я Илья, основатель Chieasy. С 2015 года я учился, жил и путешествовал по Китаю. Вместе с командой помогаю соединить интересные вам места в удобный маршрут — с понятной логистикой и временем на саму поездку.",
+    "es": "Soy Ilya, fundador de Chieasy. Desde 2015 he estudiado, vivido y viajado por China. Con mi equipo te ayudo a reunir los lugares que quieres conocer en un itinerario cómodo, con desplazamientos claros y tiempo para disfrutar del viaje.",
+    "pt": "Sou Ilya, fundador da Chieasy. Desde 2015, estudei, vivi e viajei pela China. Com a minha equipa, ajudo a ligar os lugares que lhe interessam num itinerário prático, com deslocações simples e tempo para aproveitar a viagem.",
+    "cn": "我是 Chieasy 的创始人伊利亚。自2015年以来，我在中国学习、生活，也游历了很多地方。我和团队会把您想去的地方串成一条好走的路线，提前理顺交通，为旅行本身留出时间。"
+  },
+  "Selected itineraries": {
+    "ru": "Избранные маршруты",
+    "es": "Itinerarios seleccionados",
+    "pt": "Itinerários em destaque",
+    "cn": "精选旅行线路"
+  },
+  "A day in Shenzhen with Ilya": {
+    "ru": "Шэньчжэнь — лично с Ильёй",
+    "es": "Un día en Shenzhen con Ilya",
+    "pt": "Um dia em Shenzhen com Ilya",
+    "cn": "与伊利亚一起游深圳"
+  },
+  "Explore the city through its neighbourhoods, architecture and everyday life. We’ll agree the itinerary and confirm whether Ilya is available to guide you on your chosen date.": {
+    "ru": "Город через историю районов, современную архитектуру и повседневную жизнь. Программу и возможность личного сопровождения согласуем на выбранную дату.",
+    "es": "Descubre la ciudad a través de la historia de sus barrios, su arquitectura moderna y su vida cotidiana. Acordaremos el itinerario y confirmaremos si Ilya puede acompañarte en la fecha elegida.",
+    "pt": "Conheça a cidade através da história dos seus bairros, da arquitetura moderna e da vida quotidiana. Combinamos o itinerário e confirmamos se o Ilya pode acompanhá-lo na data escolhida.",
+    "cn": "从街区历史、现代建筑和日常生活认识这座城市。我们会与您商定路线，并确认伊利亚能否在您选择的日期亲自陪同。"
+  },
+  "See the Shenzhen itinerary": {
+    "ru": "Посмотреть программу в Шэньчжэне",
+    "es": "Ver el itinerario de Shenzhen",
+    "pt": "Ver o itinerário de Shenzhen",
+    "cn": "查看深圳行程"
+  },
+  "See the Shenzhen itinerary (in Russian)": {
+    "ru": "Посмотреть программу в Шэньчжэне",
+    "es": "Ver el itinerario de Shenzhen (en ruso)",
+    "pt": "Ver o itinerário de Shenzhen (em russo)",
+    "cn": "查看深圳行程（俄语）"
+  },
+  "Travel services": {
+    "ru": "Услуги для поездки",
+    "es": "Servicios de viaje",
+    "pt": "Serviços de viagem",
+    "cn": "旅行服务"
+  },
+  "Guided excursions": {
+    "ru": "Экскурсии с гидом",
+    "es": "Excursiones guiadas",
+    "pt": "Excursões guiadas",
+    "cn": "导游陪同游览"
+  },
+  "Explore city tours and multi-day trips. Each listing shows the programme, group size and guide language.": {
+    "ru": "Городские экскурсии и многодневные туры. На странице каждого предложения есть программа, размер группы и язык сопровождения.",
+    "es": "Encuentra visitas urbanas y viajes de varios días. Cada ficha indica el programa, el tamaño del grupo y el idioma del guía.",
+    "pt": "Descubra visitas a cidades e viagens de vários dias. Cada página indica o programa, o tamanho do grupo e o idioma do guia.",
+    "cn": "浏览城市游览和多日行程。每个页面都列出行程、人数及导游服务语言。"
+  },
+  "Browse excursions": {
+    "ru": "Смотреть экскурсии",
+    "es": "Ver excursiones",
+    "pt": "Ver excursões",
+    "cn": "查看游览线路"
+  },
+  "Airport pickup and a ride to your hotel": {
+    "ru": "Встреча в аэропорту и трансфер до отеля",
+    "es": "Recogida en el aeropuerto y traslado al hotel",
+    "pt": "Recolha no aeroporto e transfer para o hotel",
+    "cn": "机场接机送至酒店"
+  },
+  "Tell us your airport, arrival time, passenger count and luggage. We’ll confirm the vehicle, meeting point and price.": {
+    "ru": "Сообщите аэропорт, время прилёта, количество пассажиров и багаж. Мы подтвердим автомобиль, место встречи и стоимость поездки.",
+    "es": "Indícanos el aeropuerto, la hora de llegada, el número de pasajeros y el equipaje. Te confirmaremos el vehículo, el punto de encuentro y el precio.",
+    "pt": "Indique o aeroporto, a hora de chegada, o número de passageiros e a bagagem. Confirmaremos o veículo, o ponto de encontro e o preço.",
+    "cn": "请提供抵达机场、到达时间、乘客人数和行李信息。我们会与您确认车辆、会合地点和价格。"
+  },
+  "Browse airport transfers": {
+    "ru": "Выбрать трансфер",
+    "es": "Ver traslados desde aeropuertos",
+    "pt": "Ver transfers do aeroporto",
+    "cn": "查看机场接送"
+  },
+  "Custom itinerary planning": {
+    "ru": "Планирование маршрута",
+    "es": "Diseño de itinerarios a medida",
+    "pt": "Planeamento de itinerários à medida",
+    "cn": "定制行程规划"
+  },
+  "We’ll work out which cities to visit, how to get between them and where it makes sense to stay.": {
+    "ru": "Подберём города, спланируем переезды и предложим удобные районы для проживания.",
+    "es": "Veremos qué ciudades visitar, cómo desplazarte entre ellas y en qué zonas conviene alojarte.",
+    "pt": "Ajudamos a escolher as cidades, a organizar as deslocações e a encontrar as zonas mais convenientes para ficar.",
+    "cn": "帮您挑选目的地城市、规划城际交通，并推荐便于出行的住宿区域。"
+  },
+  "See how itinerary planning works": {
+    "ru": "Как мы планируем маршрут",
+    "es": "Cómo diseñamos tu itinerario",
+    "pt": "Como planeamos o seu itinerário",
+    "cn": "了解行程规划服务"
+  },
+  "Review your trip in 45 minutes": {
+    "ru": "Разберём вашу поездку за 45 минут",
+    "es": "Revisamos tu viaje en 45 minutos",
+    "pt": "Analisamos a sua viagem em 45 minutos",
+    "cn": "45分钟出行咨询"
+  },
+  "We’ll discuss your itinerary, transport, where to stay and how to prepare. We’ll help you decide what to sort out before booking.": {
+    "ru": "Обсудим маршрут, переезды, районы для проживания и подготовку к поездке. Поможем понять, что стоит решить до бронирования.",
+    "es": "Hablaremos del itinerario, los desplazamientos, las zonas donde alojarte y los preparativos del viaje. Te ayudaremos a decidir qué conviene resolver antes de reservar.",
+    "pt": "Falamos sobre o itinerário, as deslocações, as zonas onde ficar e a preparação da viagem. Ajudamos a perceber o que convém resolver antes de reservar.",
+    "cn": "一起梳理路线、交通、住宿区域和出行准备，弄清哪些事项适合在预订前确定。"
+  },
+  "Consultation details": {
+    "ru": "Условия консультации",
+    "es": "Detalles de la consulta",
+    "pt": "Detalhes da consulta",
+    "cn": "查看咨询详情"
+  },
+  "Experiences to add to your trip": {
+    "ru": "Что добавить к поездке",
+    "es": "Experiencias para añadir a tu viaje",
+    "pt": "Experiências para acrescentar à sua viagem",
+    "cn": "为旅程增添体验"
+  },
+  "How we plan your trip": {
+    "ru": "Как мы организуем поездку",
+    "es": "Cómo organizamos tu viaje",
+    "pt": "Como organizamos a sua viagem",
+    "cn": "我们如何安排您的旅行"
+  },
+  "Tell us what matters to you": {
+    "ru": "Расскажите о своих планах",
+    "es": "Cuéntanos qué te interesa",
+    "pt": "Conte-nos o que gostaria de fazer",
+    "cn": "告诉我们您的计划"
+  },
+  "Share your approximate dates, the number of people travelling and what you’d like to see.": {
+    "ru": "Укажите примерные даты, число путешественников и места, которые хотите увидеть.",
+    "es": "Indica tus fechas aproximadas, cuántas personas viajan y qué os gustaría ver.",
+    "pt": "Indique as datas aproximadas, o número de viajantes e o que gostariam de ver.",
+    "cn": "请告诉我们大致日期、出行人数和想去的地方。"
+  },
+  "Review the route together": {
+    "ru": "Обсудим маршрут",
+    "es": "Revisamos juntos el itinerario",
+    "pt": "Revemos o itinerário consigo",
+    "cn": "一起确认路线"
+  },
+  "We’ll suggest stops, travel times and areas to stay, then adjust the plan to your pace.": {
+    "ru": "Предложим остановки, время на дорогу и районы для проживания. Затем уточним маршрут с учётом вашего темпа.",
+    "es": "Propondremos paradas, tiempos de viaje y zonas para alojarte. Después ajustaremos el plan a tu ritmo.",
+    "pt": "Sugerimos paragens, tempos de viagem e zonas para ficar. Depois, ajustamos o plano ao seu ritmo.",
+    "cn": "提出停留地点、路程时间和住宿区域的建议，再按您的节奏调整。"
+  },
+  "Confirm the arrangements": {
+    "ru": "Согласуем детали поездки",
+    "es": "Confirmamos los detalles",
+    "pt": "Confirmamos os detalhes",
+    "cn": "落实出行细节"
+  },
+  "We’ll confirm the services you want to arrange, their prices and what to do next.": {
+    "ru": "Подтвердим выбранные услуги и их стоимость, договоримся о следующих шагах.",
+    "es": "Confirmaremos los servicios que quieras contratar, sus precios y los pasos siguientes.",
+    "pt": "Confirmamos os serviços que pretende, os respetivos preços e os passos seguintes.",
+    "cn": "确认您想安排的服务、价格以及接下来的步骤。"
+  },
+  "A video from Chieasy Travel": {
+    "ru": "Видео Chieasy Travel о Китае",
+    "es": "Un vídeo de Chieasy Travel sobre China",
+    "pt": "Um vídeo da Chieasy Travel sobre a China",
+    "cn": "Chieasy Travel 的中国旅行视频"
+  },
+  "Frequently asked questions": {
+    "ru": "Частые вопросы",
+    "es": "Preguntas frecuentes",
+    "pt": "Perguntas frequentes",
+    "cn": "常见问题"
+  },
+  "Tell us what you’d like to see in China": {
+    "ru": "Расскажите, какой Китай вы хотите увидеть",
+    "es": "Cuéntanos qué te gustaría ver en China",
+    "pt": "Conte-nos o que gostaria de ver na China",
+    "cn": "告诉我们您想在中国看些什么"
+  },
+  "Start with approximate dates, the number of travellers and a few interests. We’ll get in touch to discuss the right format for your trip.": {
+    "ru": "Начните с примерных дат, количества путешественников и нескольких интересов. Мы свяжемся с вами и обсудим подходящий формат.",
+    "es": "Empieza con unas fechas aproximadas, el número de viajeros y algunos de tus intereses. Nos pondremos en contacto contigo para hablar del formato de viaje que mejor encaje.",
+    "pt": "Comece pelas datas aproximadas, pelo número de viajantes e por alguns dos vossos interesses. Entraremos em contacto para conversar sobre o formato de viagem mais adequado.",
+    "cn": "先告诉我们大致日期、出行人数和感兴趣的内容。我们会与您联系，商量适合您的旅行方式。"
+  },
+  "About us": {
+    "ru": "О нас",
+    "es": "Quiénes somos",
+    "pt": "Sobre nós",
+    "cn": "关于我们"
+  },
+  "Useful information": {
+    "ru": "Полезное",
+    "es": "Información útil",
+    "pt": "Informação útil",
+    "cn": "实用信息"
+  }
+}
