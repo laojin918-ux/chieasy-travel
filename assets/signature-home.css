@@ -3,22 +3,23 @@
   --paper: var(--signature-paper);
   --ink: var(--signature-ink);
   --muted: var(--signature-muted);
-  --dark: var(--signature-deep);
+  --dark: var(--signature-link-hover);
   --line: var(--signature-rule);
-  --orange: var(--signature-ochre);
-  --orange-dark: var(--signature-ochre);
-  --shadow: 0 16px 50px #12281b16;
-  --header-height: 73px;
+  --orange: var(--signature-link);
+  --orange-dark: var(--signature-link);
+  --shadow: 0 4px 16px #20283012;
+  --header-height: 69px;
+  --gutter: max(4.5vw, calc((100% - 1220px) / 2));
   font-family: var(--signature-text);
 }
-.signature-home :is(h1, h2, .section-head h3, .route-card h3, .excursion-card h3) {
-  font-family: var(--signature-display);
-  font-weight: 400;
-  font-synthesis: none;
-  line-height: 1.07;
+.signature-home h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.16; letter-spacing: -.025em; font-weight: 720; }
+.signature-home .section {
+  padding: clamp(37px, 5vw, 67px) var(--gutter);
+  scroll-margin-top: calc(var(--header-height) + 10px);
 }
-.signature-home .section h2 { font-size: clamp(2.15rem, 4vw, 3.8rem); max-width: 24ch; letter-spacing: -.03em; }
-.signature-home .section .eyebrow { letter-spacing: .12em; }
+.signature-home .section > .section-head { margin-bottom: 24px; }
+.signature-home .section .eyebrow { color: var(--signature-link); letter-spacing: .045em; }
+.signature-home .section-head > p:last-child { margin-block: 11px 0; max-width: 62ch; }
 .signature-home a:focus-visible,
 .signature-home button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
@@ -26,192 +27,143 @@
   position: sticky;
   top: 0;
   min-height: var(--header-height);
-  padding: 11px max(4.5vw, calc((100% - 1340px) / 2));
-  color: var(--signature-ink);
-  background: #fffcf7f5;
-  border-bottom-color: var(--signature-rule);
+  padding: 11px var(--gutter);
+  background: #fff;
+  border-bottom-color: var(--line);
+  backdrop-filter: none;
 }
-.signature-home .brand { font-family: var(--signature-display); font-size: 1.25rem; font-weight: 400; gap: 11px; }
-.signature-home .brand img { width: 40px; height: 40px; }
-.signature-home .nav a { font-weight: 650; }
-.signature-home .nav a:not(.nav-cta):hover { color: var(--signature-ochre); }
-.signature-home .lang-switch { background: #ece5d7; }
-.signature-home :is(.nav-cta, .menu-toggle) { background: var(--signature-forest); }
-.signature-home .nav-whatsapp-cta { border-radius: 6px; }
+.signature-home .brand { font-size: 1rem; font-weight: 730; gap: 9px; }
+.signature-home .brand img { width: 36px; height: 36px; }
+.signature-home .nav a { font-weight: 610; }
+.signature-home .nav a:not(.nav-cta):hover { color: var(--signature-link); }
+.signature-home .nav-whatsapp-cta, .signature-home .btn, .signature-home .menu-toggle { border-radius: 6px; }
+.signature-home .menu-toggle { min-width: 39px; min-height: 39px; padding: 4px 7px; background: var(--paper); color: var(--ink); }
+.signature-home .lang-switch { background: var(--paper); }
 .signature-home .floating-actions { display: none; }
-.signature-home .btn { border-radius: 6px; font-weight: 700; }
-.signature-home .btn.primary {
-  background: var(--signature-gold);
-  color: var(--signature-deep);
+.signature-home .btn { font-weight: 670; box-shadow: none; }
+.signature-home .btn.primary { color: #fff; background: var(--signature-link); }
+.signature-home .btn.primary:hover { background: var(--signature-link-hover); }
+
+.signature-home .hero-v5 {
+  min-height: 0;
+  display: block;
+  padding: clamp(24px, 4vw, 52px) var(--gutter) 18px;
+  background: #fff;
+  color: var(--ink);
+  overflow: visible;
+}
+.signature-home .hero-v5::after { display: none; }
+.signature-home .hero-v5-inner {
+  width: 100%;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, .84fr);
+  grid-template-areas: "image intro";
+  gap: clamp(22px, 4vw, 56px);
+  align-items: center;
+}
+.signature-home .signature-intro { grid-area: intro; min-width: 0; padding-block: 12px; }
+.signature-home .hero-v5 .signature-intro h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -.042em;
+  font-weight: 730;
+  text-wrap: initial;
+}
+.signature-home .hero-v5 .lead {
+  margin: 15px 0 22px;
+  max-width: 43ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.56;
+}
+.signature-home .hero-actions { display: flex; flex-direction: row; gap: 9px 16px; }
+.signature-home .hero-actions .btn { display: inline-flex; width: auto; min-height: 43px; padding: 9px 13px; }
+.signature-home .hero-actions .secondary {
+  color: var(--signature-link);
+  background: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.signature-hero-image { grid-area: image; min-width: 0; margin: 0; }
+.signature-hero-image img { display: block; width: 100%; height: auto; }
+.signature-location { margin-top: 6px; font-size: .79rem; color: var(--muted); }
+.signature-shenzhen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 16px 0;
+  margin: 0 var(--gutter);
+  column-gap: 22px;
+  row-gap: 9px;
+  border-block: 1px solid var(--line);
+}
+.signature-home .signature-shenzhen h2 { flex: 0 0 auto; margin: 0; font-size: 1.15rem; font-weight: 720; letter-spacing: 0; }
+.signature-shenzhen a { color: var(--signature-link); font-size: .92rem; font-weight: 550; text-underline-offset: .2em; }
+
+.signature-home :is(.route-card, .experience-grid article, .excursion-card, .transfer-visual, .transfer-cities, .consultation-card, .consultation-price, .quiz-form, .addon-card, .review-card) {
+  border-radius: 8px;
   box-shadow: none;
 }
-.signature-home .btn.primary:hover { background: var(--signature-gold-hover); }
-.signature-home .btn.secondary { box-shadow: none; }
+.signature-home :is(.route-card, .experience-grid article) {
+  background-image: linear-gradient(0deg,#121b21e8 0%, #121b2130 74%), var(--bg);
+}
+.signature-home :is(.route-card, .experience-grid article)::after { display: none; }
+.signature-home .route-card span { padding: 0; background: none; letter-spacing: .03em; text-transform: none; }
+.signature-home .route-card strong { text-decoration: underline; text-underline-offset: .22em; }
+.signature-home .transfer-cities, .signature-home .transfer-city:hover { background: var(--paper); }
+.signature-home .transfer-visual { background: var(--paper); color: var(--ink); }
+.signature-home .consultation-card, .signature-home .quiz-form { background: var(--paper); }
+.signature-home .consultation-price {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.signature-home .consultation-price :is(span, small, p) { color: var(--muted); }
+.signature-home .consultation-price strong { color: var(--ink); }
+.signature-home :is(.route-modal-panel, .legal-modal-panel, .route-booking-form) { background: #fff; border-radius: 9px; }
+.signature-home :is(.route-booking-grid input, .route-place, .choice-grid label, .addon-content) { background: var(--paper); }
+.signature-home .route-place::before { display: none; }
+.signature-home .final-cta {
+  display: grid;
+  justify-items: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+.signature-home .final-cta p { color: var(--muted); }
+.signature-home footer { background: #25343e; color: #e4edf2; }
 .signature-home .cookie-banner:not(.hidden) {
   display: grid;
-  gap: 10px;
+  gap: 9px;
   left: auto;
   right: 16px;
   bottom: 16px;
   width: min(390px, calc(100% - 32px));
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--signature-paper);
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: #fff;
   box-shadow: var(--shadow);
 }
 .signature-home .cookie-actions { display: flex; justify-content: space-between; width: 100%; }
 .signature-home .cookie-actions .btn { width: auto; min-height: 36px; padding: 8px 12px; }
 
-.signature-home .hero-v5 {
-  display: block;
-  min-height: 0;
-  padding: clamp(28px, 4.1vw, 58px) 0;
-  background: var(--signature-forest);
-  color: var(--signature-ivory);
-  overflow: visible;
-}
-.signature-home .hero-v5::after { display: none; }
-.signature-home .hero-v5-inner {
-  width: min(1320px, calc(100% - 112px));
-  margin-inline: auto;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  gap: clamp(28px, 4.1vw, 64px);
-  align-items: center;
-}
-.signature-home .signature-intro { min-width: 0; padding-block: 12px; }
-.signature-home .hero-v5 h1 {
-  margin: 0;
-  max-width: 12ch;
-  font-size: clamp(3.2rem, 5.85vw, 5.4rem);
-  line-height: .99;
-  letter-spacing: -.054em;
-  text-wrap: balance;
-  color: var(--signature-ivory);
-}
-.signature-home .hero-v5 .lead {
-  margin: 22px 0 24px;
-  max-width: 39ch;
-  color: var(--signature-soft);
-  font-size: clamp(.99rem, 1.45vw, 1.19rem);
-  line-height: 1.55;
-}
-.signature-home .hero-actions { gap: 10px; align-items: stretch; }
-.signature-home .hero-actions .btn { min-height: 48px; padding: 11px 16px; }
-.signature-home .hero-actions .secondary {
-  color: var(--signature-ivory);
-  border: 1px solid #e9ca9270;
-  background: transparent;
-}
-.signature-home .hero-actions .secondary:hover { background: #e9ca9218; }
-.signature-consult {
-  display: inline-block;
-  margin-top: 21px;
-  color: var(--signature-gold);
-  font-size: .89rem;
-  font-weight: 630;
-  text-decoration-color: #e9ca9280;
-  text-underline-offset: .24em;
-}
-.signature-hero-image {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  aspect-ratio: 1.46;
-  border: 1px solid #e9ca926b;
-  background: var(--signature-deep);
-}
-.signature-hero-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; }
-.signature-location {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  padding: 6px 10px;
-  color: var(--signature-ivory);
-  background: #101f19eb;
-  font-size: .77rem;
-  letter-spacing: .02em;
-}
-.signature-quick-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(1320px, calc(100% - 112px));
-  margin-inline: auto;
-  border-bottom: 1px solid var(--signature-rule);
-}
-.signature-quick-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 19px clamp(12px, 2vw, 28px);
-  gap: 9px;
-  border-inline-end: 1px solid var(--signature-rule);
-  text-decoration: none;
-  color: var(--signature-ink);
-  font-family: var(--signature-display);
-  font-size: clamp(1.05rem, 2vw, 1.42rem);
-  line-height: 1.15;
-}
-.signature-quick-links a:first-child { border-inline-start: 1px solid var(--signature-rule); }
-.signature-quick-links a::after {
-  content: '';
-  border: solid var(--signature-ochre);
-  border-width: 1px 1px 0 0;
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  flex: 0 0 auto;
-}
-.signature-quick-links a:hover { background: var(--signature-paper); }
-.signature-home .section { scroll-margin-top: calc(var(--header-height) + 10px); }
-
-.signature-home :is(.route-card, .experience-grid article, .excursion-card, .transfer-visual, .transfer-cities, .consultation-card, .consultation-price, .quiz-form, .addon-card, .review-card) {
-  border-radius: 14px;
-}
-.signature-home :is(.transfer-visual, .consultation-price, footer) { background: var(--signature-forest); }
-.signature-home .consultation-card, .signature-home .quiz-form { background: var(--signature-paper); }
-.signature-home .consultation-price :is(span, small, p) { color: var(--signature-ivory); }
-.signature-home .consultation-price strong { color: var(--signature-gold); font-family: var(--signature-display); font-weight: 400; }
-.signature-home .transfer-visual figcaption { color: var(--signature-gold); }
-.signature-home .excursion-card .excursion-price strong { color: var(--signature-ochre); }
-.signature-home :is(.route-card, .experience-grid article)::after { border-color: #e9ca9270; }
-.signature-home .final-cta {
-  display: grid;
-  justify-items: center;
-  background: var(--signature-deep);
-  color: var(--signature-ivory);
-}
-.signature-home .final-cta h2 { max-width: 21ch; }
-
-@media (max-width: 1280px) {
+@media (max-width: 1100px) {
   .signature-home .site-header .nav.open {
-    top: calc(var(--header-height) + 7px);
-    background: var(--signature-paper);
-    border: 1px solid var(--signature-rule);
-    border-radius: 12px;
+    top: calc(var(--header-height) + 6px);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
   }
 }
-@media (max-width: 980px) {
-  .signature-home .hero-v5-inner, .signature-quick-links { width: calc(100% - 52px); }
-  .signature-home .hero-v5-inner { gap: 24px; }
-  .signature-home .hero-v5 h1 { font-size: clamp(2.85rem, 6vw, 4.3rem); }
-}
 @media (max-width: 700px) {
-  .signature-home { --header-height: 61px; padding-bottom: 0; }
-  .signature-home .brand img { width: 34px; height: 34px; }
-  .signature-home .brand { font-size: 1.14rem; }
-  .signature-home .hero-v5 { padding-block: 23px 20px; }
-  .signature-home .hero-v5-inner, .signature-quick-links { width: calc(100% - 34px); }
-  .signature-home .hero-v5-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .signature-home { --header-height: 61px; --gutter: 17px; padding-bottom: 0; }
+  .signature-home .brand img { width: 32px; height: 32px; }
+  .signature-home .hero-v5 { padding-block: 15px 17px; }
+  .signature-home .hero-v5-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "image"; gap: 16px; }
   .signature-home .signature-intro { padding-block: 0; }
-  .signature-home .hero-v5 h1 { max-width: 14ch; font-size: clamp(2.62rem, 9.5vw, 4.1rem); }
-  .signature-home .hero-v5 .lead { margin-block: 13px 15px; }
-  .signature-home .hero-actions { flex-direction: row; gap: 7px; }
-  .signature-home .hero-actions .btn { display: inline-flex; width: auto; min-height: 42px; font-size: .82rem; padding: 8px 11px; }
-  .signature-consult { margin-top: 12px; font-size: .8rem; }
-  .signature-hero-image { aspect-ratio: 1.64; }
-  .signature-location { right: 8px; bottom: 8px; font-size: .69rem; }
-  .signature-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .signature-quick-links a { min-height: 46px; padding: 10px; }
-  .signature-quick-links a:nth-child(3) { border-inline-start: 1px solid var(--signature-rule); }
-  .signature-quick-links a:nth-child(-n+2) { border-block-end: 1px solid var(--signature-rule); }
+  .signature-home .hero-v5 .signature-intro h1 { font-size: clamp(2rem, 8.6vw, 3rem); max-width: 100%; }
+  .signature-home .hero-v5 .lead { margin-block: 11px 13px; font-size: .96rem; }
+  .signature-home .hero-actions .btn { min-height: 40px; font-size: .84rem; }
+  .signature-shenzhen { align-items: start; flex-direction: column; }
 }

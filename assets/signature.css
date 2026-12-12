@@ -1,16 +1,10 @@
 :root {
-  --signature-canvas: #f5f0e7;
-  --signature-paper: #fffcf6;
-  --signature-ink: #1a2a23;
-  --signature-muted: #526157;
-  --signature-forest: #172a22;
-  --signature-deep: #101f19;
-  --signature-ivory: #faf4e9;
-  --signature-soft: #d3ddd4;
-  --signature-gold: #e9ca92;
-  --signature-gold-hover: #f5dba8;
-  --signature-ochre: #765627;
-  --signature-rule: #dcd5c7;
-  --signature-display: Georgia, "Noto Serif", "Songti SC", SimSun, serif;
+  --signature-canvas: #fff;
+  --signature-paper: #f5f7f8;
+  --signature-ink: #202830;
+  --signature-muted: #52616c;
+  --signature-link: #24566f;
+  --signature-link-hover: #194459;
+  --signature-rule: #dce3e7;
   --signature-text: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
