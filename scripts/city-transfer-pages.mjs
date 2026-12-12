@@ -27,9 +27,15 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
   const covers = [19, 24, 21, 20, 13, 25, 23, 12, 22, 7, 10];
   const details = [14, 4, 17, 18, 8, 6, 3, 5, 15, 2, 1, 16, 11, 9, 23, 25, 24, 20, 12];
   const featured = { shenzhen: [13, 14], wuxi: [19, 18], beijing: [10, 16], shanghai: [24, 23] };
-  const usedPairs = new Set(Object.values(featured).map(pair => pair.join('/')));
+  const pairKey = ([cover, detail]) => `${Math.min(cover, detail)}/${Math.max(cover, detail)}`;
+  const usedPairs = new Set(Object.values(featured).map(pairKey));
   const coverPairs = details.flatMap((_, cycle) => covers.map((cover, i) => [cover, details[(i + 3 * cycle) % details.length]]))
-    .filter(([cover, detail]) => cover !== detail && !usedPairs.has(`${cover}/${detail}`));
+    .filter(pair => {
+      const key = pairKey(pair);
+      if (pair[0] === pair[1] || usedPairs.has(key)) return false;
+      usedPairs.add(key);
+      return true;
+    });
   if (coverPairs.length < transfers.length) throw new Error('Insufficient vehicle photo combinations');
   let photoIndex = 0;
   return transfers.map(({ id }) => {
