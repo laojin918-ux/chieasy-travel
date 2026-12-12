@@ -98,7 +98,8 @@ const transfers = [...home.matchAll(/<button[^>]*class="transfer-city"[^>]*data-
   .map(([, id, label]) => ({ id, label: text(label) }));
 if (!transfers.length || new Set(transfers.map(city => city.id)).size !== transfers.length) throw new Error('Transfer IDs should be present and unique');
 const transferRate = text(readPart(home, /<figcaption>([^<]+)<\/figcaption>/, 'transfer rate'));
-const transferPhoto = '/assets/excursions/133884.jpg';
+const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
+const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 
 const pathFor = (lang, path) => `${language[lang].folder}/${path}/`;
 const homepageFor = lang => lang === 'en' ? '/' : `/#language/${lang}`;
@@ -136,18 +137,25 @@ function navigation(lang, path, availableLanguages) {
     const href = alternatePage ? pathFor(code, path) : localeFallback(code, path);
     return `<a href="${href}" lang="${tag}"${alternatePage ? ` hreflang="${tag}"` : ''}${current}>${name}</a>`;
   }).join('\n      ');
+  const navLink = (section, label) => {
+    const active = path === section ? ' aria-current="page"' : path.startsWith(`${section}/`) ? ' aria-current="true"' : '';
+    return `<a href="${pathFor(lang, section)}"${active}>${escape(label)}</a>`;
+  };
   const additionalLinks = lang === 'ru' ? Object.entries(russianOfferSections).map(([section, labels]) => {
-    return `\n      <a href="${pathFor(lang, section)}">${escape(labels.nav)}</a>`;
+    return `\n      ${navLink(section, labels.nav)}`;
   }).join('') : '';
   return `<header class="search-header"><div class="search-wrap search-header-inner">
     <a class="search-brand" href="${homepageFor(lang)}"><img src="/assets/chieasy-logo.jpg" alt="" width="42" height="42" />${brand}</a>
-    <nav class="search-nav" aria-label="${escape(pack.catalog)}">
-      <a href="${pathFor(lang, 'tours')}">${escape(pack.catalog)}</a>
-      <a href="${pathFor(lang, 'airport-transfers')}">${escape(pack.transfers)}</a>${additionalLinks}
+    <nav class="search-nav">
+      ${navLink('tours', lang === 'ru' ? 'Экскурсии' : pack.catalog)}
+      ${navLink('airport-transfers', lang === 'ru' ? 'Трансферы' : pack.transfers)}${additionalLinks}
     </nav>
-    <nav class="search-languages" aria-label="${escape(pack.language)}">
+    <details class="search-languages">
+      <summary aria-label="${escape(pack.language)}: ${language[lang].name}">${language[lang].name}</summary>
+      <div class="search-language-options">
       ${switcher}
-    </nav>
+      </div>
+    </details>
   </div></header>`;
 }
 
@@ -190,8 +198,7 @@ ${alternates.join('\n')}
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/assets/search-pages.css" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=2" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
@@ -212,6 +219,14 @@ ${navigation(lang, path, availableLanguages)}
 
 function tourPrice(tour, lang) {
   return `${escape(translate(tour.price, lang))} <small>${escape(translate(tour.unit, lang))}</small>`;
+}
+
+function heroPhoto({ src, alt = '', caption, detail }) {
+  return `<figure class="search-hero-media">
+      <img class="search-hero-photo" src="${escape(src)}" alt="${escape(alt)}" fetchpriority="high" />${detail ? `
+      <img class="search-hero-detail" src="${escape(detail)}" alt="" />` : ''}${caption ? `
+      <figcaption class="search-hero-caption">${escape(caption)}</figcaption>` : ''}
+    </figure>`;
 }
 
 function tourPage(tour, lang) {
@@ -240,7 +255,7 @@ function tourPage(tour, lang) {
           <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}">${escape(guide?.cta || pack.book)}</a>
         </div>
       </div>
-      <img class="search-hero-photo" src="${tour.photo}" alt="${local('city')}" width="900" height="563" fetchpriority="high" />
+      ${heroPhoto({ src: tour.photo, alt: translate(tour.city, lang) })}
     </div>
     <div class="search-details">
       <section><h2>${escape(guide?.programHeading || pack.program)}</h2>${itinerary}</section>
@@ -266,12 +281,14 @@ function catalogPage(lang) {
     </article>`;
   }).join('\n    ');
   return page({ lang, path: 'tours', title: pack.catalog, description: pack.catalogMeta, photo: tours[0].photo,
-    body: `<h1>${escape(pack.catalog)}</h1><p class="search-lead search-catalog-intro">${escape(pack.catalogIntro)}</p>
+    body: `<div class="search-catalog-hero"><h1>${escape(pack.catalog)}</h1><p class="search-lead search-catalog-intro">${escape(pack.catalogIntro)}</p></div>
     <div class="search-cards">${cards}</div>` });
 }
 
 function transferPage(lang) {
   const pack = copy[lang];
+  const transferPhoto = vehiclePhoto(transferCatalogPhotos[lang]);
+  const photoCaption = { en: 'Example vehicle', ru: 'Пример автомобиля', es: 'Ejemplo de vehículo', pt: 'Exemplo de veículo', cn: '车辆示例' }[lang];
   const cities = transfers.map(city => ({ ...city, name: translate(city.label, lang) }));
   cities.sort((first, second) => first.name.localeCompare(second.name, language[lang].tag));
   const cityLinks = cities.map(city => {
@@ -280,11 +297,13 @@ function transferPage(lang) {
     return `<li id="${city.id}"><a href="${href}" aria-label="${escape(label)}">${escape(city.name)}<span aria-hidden="true">→</span></a></li>`;
   }).join('\n      ');
   return page({ lang, path: 'airport-transfers', title: pack.transferTitle, description: pack.transferMeta, photo: transferPhoto,
-    body: `<div class="search-tour-hero">
+    body: `<div class="search-tour-hero search-transfer-hero">
     <div class="search-tour-heading"><h1>${escape(pack.transferTitle)}</h1>
-      <p class="search-lead">${escape(pack.transferIntro)}</p><p class="search-price">${escape(translate(transferRate, lang))}</p>
-      <p class="search-book-note">${escape(pack.transferNote)}</p><a class="search-button" href="#transfer-cities">${escape(pack.transferCities)}</a>
-    </div><img class="search-hero-photo" src="${transferPhoto}" width="900" height="563" alt="" fetchpriority="high" />
+      <p class="search-lead">${escape(pack.transferIntro)}</p>
+      <div class="search-book"><p class="search-price">${escape(translate(transferRate, lang))}</p>
+      <a class="search-button" href="#transfer-cities">${escape(pack.transferCities)}</a>
+      <p class="search-book-note">${escape(pack.transferNote)}</p></div>
+    </div>${heroPhoto({ src: transferPhoto, caption: photoCaption })}
   </div>
   <section class="search-related" id="transfer-cities"><h2>${escape(pack.transferCities)}</h2>
     <ul class="search-city-list">${cityLinks}</ul></section>` });
@@ -296,9 +315,9 @@ function russianOfferPage(section, offer) {
   const photo = offer.photo || '/assets/chieasy-logo.jpg';
   const ctaHref = offer.routeId ? `/#route/ru/${offer.routeId}` : offer.cta.href;
   const sections = offer.details.map(({ heading, text }) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('\n    ');
-  const cover = offer.photo ? `<img class="search-hero-photo" src="${escape(photo)}" alt="" width="900" height="563" fetchpriority="high" />` : '';
+  const cover = offer.photo ? heroPhoto({ src: photo }) : '';
   const relatedShenzhen = offer.routeId === 'shenzhen-guide' ? `<section class="search-related"><h2>Ещё в Шэньчжэне</h2><ul><li><a href="${shenzhenGuidePath}">Экскурсия с русскоязычным гидом</a></li><li><a href="${shenzhenTransferPath}">Трансфер из аэропорта Баоань</a></li></ul></section>` : '';
-  const body = `<article><div${cover ? ' class="search-tour-hero"' : ''}>
+  const body = `<article><div class="search-tour-hero${cover ? '' : ' search-tour-hero--text'}">
     <div class="search-tour-heading"><h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p>
       <a class="search-button" href="${escape(ctaHref)}">${escape(offer.cta.label)}</a>
     </div>${cover}
@@ -315,7 +334,7 @@ function offerCatalog(section, offers) {
     return `<article class="search-card"><a href="${pathFor(lang, `${section}/${offer.slug}`)}">${photo}
     <div class="search-card-content"><h2>${escape(offer.title)}</h2><p>${escape(offer.description)}</p></div></a></article>`;
   }).join('\n');
-  const body = `<h1>${escape(labels.title)}</h1><p class="search-lead search-catalog-intro">${escape(labels.intro)}</p><div class="search-cards">${tiles}</div>`;
+  const body = `<div class="search-catalog-hero"><h1>${escape(labels.title)}</h1><p class="search-lead search-catalog-intro">${escape(labels.intro)}</p></div><div class="search-cards">${tiles}</div>`;
   return page({ lang, path: section, title: labels.title, description: labels.intro,
     photo: offers.find(offer => offer.photo)?.photo || '/assets/chieasy-logo.jpg', body, availableLanguages: russianOnly });
 }
@@ -330,7 +349,7 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, transferPhoto, page, pathFor, bookingFor, escape, translate }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, heroPhoto, vehiclePhoto }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {
