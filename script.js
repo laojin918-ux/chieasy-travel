@@ -2,16 +2,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const HOME_PATHS = { en: '/', ru: '/ru/', es: '/es/', pt: '/pt/', cn: '/zh-cn/' };
   const pageLocale = document.documentElement.dataset.homeLocale;
   const activeHomeLanguage = () => pageLocale || localStorage.getItem('chieasyLanguage') || 'en';
+  const localizedRoutePreviews = JSON.parse(document.getElementById('localized-route-previews')?.textContent || '{}');
 
   function bookingFromHash() {
     const request = location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)(?:\/(driver-day|sightseeing-round-trip))?$/);
     return request && (request[2] === 'transfer' || !request[4]) ? request : null;
   }
   function routeFromHash() {
-    return location.hash.match(/^#route\/(ru)\/([a-z0-9-]+)$/);
+    return location.hash.match(/^#route\/(en|ru|es|pt|cn)\/([a-z0-9-]+)$/);
   }
   function serviceFromHash() {
-    return location.hash.match(/^#service\/(ru)\/(quiz|consultation)(?:\/([a-z0-9-]+))?$/);
+    return location.hash.match(/^#service\/(en|ru|es|pt|cn)\/(quiz|consultation)(?:\/([a-z0-9-]+))?$/);
   }
   function requestedLocale() {
     return location.hash.match(/^#language\/(en|ru|es|pt|cn)$/)?.[1] ||
@@ -2260,7 +2261,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Footer navigation': 'Навигация в подвале сайта',
       'Ilya in Shenzhen': 'Илья в Шэньчжэне',
       'Inner Mongolia': 'Внутренняя Монголия',
-      'Itineraries (in Russian)': 'Маршруты',
+      'Itineraries': 'Маршруты',
+      'Services': 'Услуги',
       'Legal documents': 'Юридические документы',
       'Social links': 'Социальные сети',
       'Yangshuo': 'Яншо',
@@ -2272,8 +2274,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Экскурсия по Шэньчжэню с русскоязычным гидом',
       'Transfer from Bao’an Airport': 'Трансфер из аэропорта Баоань',
       'Airport Transfers': 'Трансферы',
-      'Itinerary (in Russian)': 'Смотреть программу',
-      'All itineraries (in Russian)': 'Все маршруты',
+      'View itinerary': 'Смотреть программу',
+      'All itineraries': 'Все маршруты',
       'Quick view': 'Краткий обзор',
     },
     es: {
@@ -2281,7 +2283,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Footer navigation': 'Navegación al pie de página',
       'Ilya in Shenzhen': 'Ilya en Shenzhen',
       'Inner Mongolia': 'Mongolia Interior',
-      'Itineraries (in Russian)': 'Itinerarios (en ruso)',
+      'Itineraries': 'Itinerarios',
+      'Services': 'Servicios',
       'Legal documents': 'Documentos legales',
       'Social links': 'Redes sociales',
       'Private trips in China': 'Viajes privados por China',
@@ -2291,8 +2294,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Visita privada por Shenzhen',
       'Transfer from Bao’an Airport': 'Traslado desde el aeropuerto de Bao’an',
       'Airport Transfers': 'Traslados',
-      'Itinerary (in Russian)': 'Itinerario (en ruso)',
-      'All itineraries (in Russian)': 'Todos los itinerarios (en ruso)',
+      'View itinerary': 'Ver itinerario',
+      'All itineraries': 'Todos los itinerarios',
       'Quick view': 'Vista rápida',
     },
     pt: {
@@ -2300,7 +2303,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Footer navigation': 'Navegação no rodapé',
       'Ilya in Shenzhen': 'Ilya em Shenzhen',
       'Inner Mongolia': 'Mongólia Interior',
-      'Itineraries (in Russian)': 'Itinerários (em russo)',
+      'Itineraries': 'Itinerários',
+      'Services': 'Serviços',
       'Legal documents': 'Documentos legais',
       'Social links': 'Redes sociais',
       'Private trips in China': 'Viagens privadas pela China',
@@ -2310,8 +2314,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': 'Passeio privado por Shenzhen',
       'Transfer from Bao’an Airport': 'Transfer do aeroporto de Bao’an',
       'Airport Transfers': 'Transfers',
-      'Itinerary (in Russian)': 'Itinerário (em russo)',
-      'All itineraries (in Russian)': 'Todos os itinerários (em russo)',
+      'View itinerary': 'Ver itinerário',
+      'All itineraries': 'Todos os itinerários',
       'Quick view': 'Vista rápida',
     },
     cn: {
@@ -2319,7 +2323,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Footer navigation': '页脚导航',
       'Ilya in Shenzhen': '伊利亚在深圳',
       'Inner Mongolia': '内蒙古',
-      'Itineraries (in Russian)': '旅行线路（俄语）',
+      'Itineraries': '旅行线路',
+      'Services': '旅行服务',
       'Legal documents': '法律文件',
       'Social links': '社交媒体',
       'Yangshuo': '阳朔',
@@ -2331,8 +2336,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'A private tour of Shenzhen': '深圳私人导览',
       'Transfer from Bao’an Airport': '宝安机场接送',
       'Airport Transfers': '机场接送',
-      'Itinerary (in Russian)': '查看行程（俄语）',
-      'All itineraries (in Russian)': '全部行程（俄语）',
+      'View itinerary': '查看行程',
+      'All itineraries': '全部行程',
       'Quick view': '快速预览',
     }
   };
@@ -3170,6 +3175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = routeDetails[routeKey];
     if (!routeModal || !data) return;
     const activeLang = activeHomeLanguage();
+    const localized = localizedRoutePreviews[routeKey];
     const copyLang = routeModalCopy[routeKey]?.[activeLang] ? activeLang : (activeLang === 'ru' ? 'ru' : 'en');
     const copy = routeModalCopy[routeKey]?.[copyLang] || {
       why: data.text,
@@ -3178,10 +3184,10 @@ document.addEventListener('DOMContentLoaded', () => {
       add: 'Private driver, special stays, scenic timing and local support where it fits the route.'
     };
     const labels = routeModalLabels[activeLang] || routeModalLabels.en;
-    const routeTitle = translateString(data.title, activeLang);
+    const routeTitle = localized?.title ?? translateString(data.title, activeLang);
     closeLegalModal();
     routeModalTitle.textContent = routeTitle;
-    routeModalText.textContent = copy.why;
+    routeModalText.textContent = localized?.intro ?? copy.why;
     const card = document.querySelector(`.route-card[data-route="${routeKey}"]`);
     routeModalTrigger = trigger || (card?.getClientRects().length ? card.querySelector('[data-route-preview]') : document.querySelector('#routes a'));
     if (routeModalVisual) {
@@ -3196,26 +3202,27 @@ document.addEventListener('DOMContentLoaded', () => {
       routeBookingForm.elements.namedItem('product-type').value = 'route';
       routeBookingForm.elements.namedItem('product-id').value = routeKey;
     }
+    const escapeHtml = value => String(value || '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    }[char]));
     const renderRouteCardText = (description) => {
-      const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-      }[char]));
       const items = String(description || '').split('|').map(item => item.trim()).filter(Boolean);
       if (items.length <= 1) return `<p>${escapeHtml(description)}</p>`;
       return `<ul class="route-place-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
     };
-    routePlaceGrid.innerHTML = [
+    const cards = localized ? localized.details.slice(0, 3).map(({ heading, text }) => ['', heading, text]) : [
       [labels[0], labels[1], copy.logic],
       [labels[2], labels[3], copy.see],
       [labels[4], labels[5], copy.add]
-    ].map(([tag, title, description]) => `
+    ];
+    routePlaceGrid.innerHTML = cards.map(([tag, title, description]) => `
       <article class="route-place">
-        <span>${tag}</span>
-        <h4>${title}</h4>
+        ${tag ? `<span>${escapeHtml(tag)}</span>` : ''}
+        <h4>${escapeHtml(title)}</h4>
         ${renderRouteCardText(description)}
       </article>
     `).join('');
@@ -3436,9 +3443,10 @@ document.addEventListener('DOMContentLoaded', () => {
       openLinkedBooking();
       return;
     }
-    if (activeHomeLanguage() !== 'ru') {
-      applyLanguage('ru');
-      syncLegalLinks('ru');
+    const lang = (route || service)[1];
+    if (activeHomeLanguage() !== lang) {
+      applyLanguage(lang);
+      syncLegalLinks(lang);
     }
     if (route) {
       const routeId = route[2];

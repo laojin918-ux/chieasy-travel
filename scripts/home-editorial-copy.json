@@ -14,10 +14,9 @@
   "A different side of Zhangjiajie": { "ru": "Чжанцзяцзе, о котором вам не рассказывали", "es": "Otra cara de Zhangjiajie", "pt": "Outro lado de Zhangjiajie", "cn": "不一样的张家界" },
   "Ilya shares a four-day itinerary through Zhangjiajie, Fenghuang and Furong, with tips on getting around. The video is in Russian.": { "ru": "Илья делится маршрутом на четыре дня по Чжанцзяцзе, Фэнхуану и Фужуну и рассказывает, как удобнее перемещаться между городами.", "es": "Ilya comparte un itinerario de cuatro días por Zhangjiajie, Fenghuang y Furong, con consejos para desplazarse. El vídeo está en ruso.", "pt": "Ilya partilha um itinerário de quatro dias por Zhangjiajie, Fenghuang e Furong, com sugestões para as deslocações. O vídeo está em russo.", "cn": "伊利亚分享张家界、凤凰古城和芙蓉镇的四日行程，并介绍如何安排交通。视频为俄语。" },
   "Play video": { "ru": "Смотреть видео", "es": "Reproducir vídeo", "pt": "Ver vídeo", "cn": "播放视频" },
-  "Experience details (in Russian)": { "ru": "Узнать подробнее", "es": "Más información (en ruso)", "pt": "Saiba mais (em russo)", "cn": "体验详情（俄语）" },
+  "Experience details": { "ru": "Узнать подробнее", "es": "Más información", "pt": "Saiba mais", "cn": "查看体验详情" },
   "Ilya in Shenzhen": { "ru": "Илья в Шэньчжэне", "es": "Ilya en Shenzhen", "pt": "Ilya em Shenzhen", "cn": "伊利亚在深圳" },
   "Ilya at a travel conference in China": { "ru": "Илья на туристической конференции в Китае", "es": "Ilya en una conferencia de turismo en China", "pt": "Ilya numa conferência de turismo na China", "cn": "伊利亚在中国的旅游业会议上" },
-  "Itineraries (in Russian)": { "ru": "Маршруты", "es": "Itinerarios (en ruso)", "pt": "Roteiros (em russo)", "cn": "行程（俄语）" },
   "Tailor-made journeys through China": {
     "ru": "Индивидуальные путешествия по Китаю",
     "es": "Viajes a medida por China",
@@ -83,12 +82,6 @@
     "es": "Ver el itinerario de Shenzhen",
     "pt": "Ver o itinerário de Shenzhen",
     "cn": "查看深圳行程"
-  },
-  "See the Shenzhen itinerary (in Russian)": {
-    "ru": "Посмотреть программу в Шэньчжэне",
-    "es": "Ver el itinerario de Shenzhen (en ruso)",
-    "pt": "Ver o itinerário de Shenzhen (em russo)",
-    "cn": "查看深圳行程（俄语）"
   },
   "Travel services": {
     "ru": "Услуги для поездки",

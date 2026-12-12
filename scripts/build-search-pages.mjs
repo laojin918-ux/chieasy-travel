@@ -26,7 +26,8 @@ const tourSlugs = {
   133382: 'zhangjiajie-four-day-tour',
 };
 
-const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile, transferRoundTripFile] = await Promise.all([
+const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile, transferRoundTripFile,
+  routeLocaleFile, serviceLocaleFile, offerUIFile, offerAltFile] = await Promise.all([
   readFile(join(site, 'index.html'), 'utf8'),
   readFile(join(site, 'script.js'), 'utf8'),
   readFile(join(scriptsDir, 'search-copy.json'), 'utf8'),
@@ -35,6 +36,10 @@ const [home, client, copyFile, guideFile, routeFile, serviceFile, offerFile, tra
   readFile(join(scriptsDir, 'services-ru.json'), 'utf8'),
   readFile(join(scriptsDir, 'offer-details.json'), 'utf8'),
   readFile(join(scriptsDir, 'transfer-round-trips.json'), 'utf8'),
+  readFile(join(scriptsDir, 'routes-locales.json'), 'utf8'),
+  readFile(join(scriptsDir, 'services-locales.json'), 'utf8'),
+  readFile(join(scriptsDir, 'offer-ui-copy.json'), 'utf8'),
+  readFile(join(scriptsDir, 'offer-photo-alts.json'), 'utf8'),
 ]);
 const copy = JSON.parse(copyFile);
 const homeCopy = readHomeCopy(client);
@@ -42,6 +47,30 @@ const shenzhenGuide = JSON.parse(guideFile);
 const routeOffers = JSON.parse(routeFile);
 const serviceOffers = JSON.parse(serviceFile);
 const offerDetails = JSON.parse(offerFile);
+const offerUI = JSON.parse(offerUIFile);
+const offerPhotoDescriptions = JSON.parse(offerAltFile);
+const offerCatalogs = {
+  routes: localizedOffers(routeOffers, JSON.parse(routeLocaleFile)),
+  services: localizedOffers(serviceOffers, JSON.parse(serviceLocaleFile)),
+};
+
+function localizedOffers(offers, translations) {
+  const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+  return Object.fromEntries(codes.map(lang => [lang, offers.map(offer => {
+    if (lang === 'ru') return offer;
+    const translated = translations[lang]?.[offer.slug];
+    if (!translated) throw new Error(`Missing ${lang} translation for ${offer.slug}`);
+    const { title, description, intro, details, ctaLabel, priceLabel } = translated;
+    if (![title, description, intro, ctaLabel].every(nonempty)
+      || (offer.priceLabel && !nonempty(priceLabel))
+      || !Array.isArray(details) || details.length !== offer.details.length
+      || details.some(detail => !nonempty(detail?.heading) || !nonempty(detail?.text))) {
+      throw new Error(`Incomplete ${lang} translation for ${offer.slug}`);
+    }
+    return { ...offer, title, description, intro, details, priceLabel, cta: { ...offer.cta, label: ctaLabel } };
+  })]));
+}
+
 const destinationPhoto = name => `/assets/editorial/destinations/${name}.jpg`;
 
 const tourPhotos = {
@@ -135,36 +164,9 @@ const tourHeroDescriptions = {
   133382: { en: 'Waterfall beneath the houses of Furong Ancient Town', ru: 'Водопад под домами старого города Фужун', es: 'Cascada bajo las casas del casco antiguo de Furong', pt: 'Cascata sob as casas da vila antiga de Furong', cn: '芙蓉古镇吊脚楼下的瀑布' },
 };
 const offerPhoto = offer => offer.slug === 'private-driver-china' ? vehiclePhoto(24) : offer.photo;
-const offerPhotoDescriptions = {
-  'inside-shenzhen': 'Илья на набережной Шэньчжэня на закате',
-  'first-time-in-china': 'Небоскрёбы Пудуна с набережной Бунд в Шанхае',
-  'avatar-mountains': 'Каменные столбы Чжанцзяцзе',
-  'china-nature': 'Река Юйлун и карстовые горы Яншо в тумане',
-  'south-china-golden-triangle': 'Огни Гонконга с гавани Виктория на закате',
-  'historical-china': 'Зал Высшей гармонии в Запретном городе в Пекине',
-  'sacred-mountains': 'Северная вершина горы Хуашань',
-  'cyber-china': 'Огни вечернего Чунцина',
-  'china-content-creator': 'Съёмка на фоне вечерних огней Чунцина',
-  'china-gastro-tour': 'Китайские блюда на столе',
-  'inner-mongolia': 'Юрты и пасущиеся лошади в степях Внутренней Монголии',
-  'yunnan-explorer': 'Монастырь у воды на фоне гор в Юньнани',
-  'china-travel-consultation': 'Илья даёт интервью на туристическом мероприятии',
-  'custom-china-itinerary': 'Корабль Минхуа в квартале Sea World в Шэкоу, Шэньчжэнь',
-  'private-driver-china': 'Пример автомобиля с водителем',
-  'xinjiang-road-trip': 'Автомобиль на дороге среди гор и равнин Синьцзяна',
-  'helicopter-flights-china': 'Вертолёт над скалами Чжанцзяцзе',
-  'private-boats-china': 'Лодки у карстовых гор на реке Ли между Гуйлинем и Яншо',
-  'hotels-china': 'Номер с панорамным окном и видом на горы',
-  'event-logistics-china': 'Участники мероприятия на открытой площадке',
-  'china-travel-experiences': 'Рассвет над горами Хуаншань в провинции Аньхой',
-  'waterfall-hotels-china': 'Водопад Хуангошу в провинции Гуйчжоу',
-  'inner-mongolia-horse-riding': 'Табун лошадей в степи Хулун-Буира, Внутренняя Монголия',
-  'yangshuo-river-boat': 'Бамбуковый плот у карстовых гор в Яншо',
-  'chongqing-night-views': 'Зрители смотрят вечернее световое шоу над Чунцином',
-};
 const catalogPhotos = {
-  routes: { src: destinationPhoto('public-tianmen-mountain'), alt: 'Вид сверху на скалы и лес горы Тяньмэнь в Чжанцзяцзе' },
-  services: { src: destinationPhoto('public-jinshanling-great-wall'), alt: 'Великая Китайская стена на участке Цзиньшаньлин' },
+  routes: { src: destinationPhoto('public-tianmen-mountain') },
+  services: { src: destinationPhoto('public-jinshanling-great-wall') },
   tours: {
     src: destinationPhoto('yangshuo-li-river'),
     alt: { en: 'Boats on the Li River in Yangshuo County', ru: 'Лодки на реке Ли в уезде Яншо', es: 'Barcas en el río Li, en el condado de Yangshuo', pt: 'Barcos no rio Li, no condado de Yangshuo', cn: '阳朔县漓江上的船只' },
@@ -177,24 +179,13 @@ const bookingFor = (lang, service, id, addon) => `/#book/${lang}/${service}/${id
 const tourPath = (lang, tour) => pathFor(lang, `tours/${tour.slug}`);
 const brand = 'Chieasy Travel';
 const shenzhenTransferPath = pathFor('ru', cityTransferPath('shenzhen'));
-const shenzhenGuidePath = pathFor('ru', 'tours/shenzhen-city-tour');
 const shenzhenCustomTourPath = pathFor('ru', `routes/${routeOffers.find(offer => offer.routeId === 'shenzhen-guide').slug}`);
-const russianOnly = ['ru'];
-const russianOfferSections = {
-  routes: {
-    title: 'Маршруты путешествий по Китаю',
-    nav: 'Маршруты',
-    intro: 'Выберите маршрут по своим интересам. Мы адаптируем порядок городов, переезды и остановки под ваши даты и темп.',
-  },
-  services: {
-    title: 'Услуги для путешествия по Китаю',
-    nav: 'Услуги',
-    intro: 'Подготовимся к поездке вместе: разберём маршрут на консультации, подберём транспорт и жильё или организуем отдельное впечатление.',
-  },
-};
+const whatsapp = readPart(home, /<a class="social-link" href="(https:\/\/wa\.me\/[^"]+)"/, 'WhatsApp contact');
+const telegram = readPart(home, /<a class="social-link" href="(https:\/\/t\.me\/[^"]+)"/, 'Telegram contact');
 
 function navigation(lang, path, availableLanguages) {
   const pack = copy[lang];
+  const ui = offerUI[lang];
   const switcher = availableLanguages.map(code => {
     const { name, tag } = language[code];
     const current = code === lang ? ' aria-current="page"' : '';
@@ -204,14 +195,13 @@ function navigation(lang, path, availableLanguages) {
     const active = path === section ? ' aria-current="page"' : path.startsWith(`${section}/`) ? ' aria-current="true"' : '';
     return `<a href="${pathFor(lang, section)}"${active}>${escape(label)}</a>`;
   };
-  const additionalLinks = lang === 'ru' ? Object.entries(russianOfferSections).map(([section, labels]) => {
-    return `\n      ${navLink(section, labels.nav)}`;
-  }).join('') : '';
   return `<header class="search-header"><div class="search-wrap search-header-inner">
     <a class="search-brand" href="${homepageFor(lang)}">${brand}</a>
     <nav class="search-nav" aria-label="${escape(offerDetails.labels[lang].nav)}">
-      ${navLink('tours', lang === 'ru' ? 'Экскурсии' : pack.catalog)}
-      ${navLink('airport-transfers', lang === 'ru' ? 'Трансферы' : pack.transfers)}${additionalLinks}
+      ${navLink('tours', ui.toursNav)}
+      ${navLink('airport-transfers', ui.transfersNav)}
+      ${navLink('routes', ui.routes.nav)}
+      ${navLink('services', ui.services.nav)}
     </nav>
     ${availableLanguages.length > 1 ? `<details class="search-languages">
       <summary aria-label="${escape(pack.language)}: ${language[lang].name}">${language[lang].name}</summary>
@@ -248,9 +238,7 @@ function legalLinks(lang) {
   <a href="/assets/legal/${policy}.html" hreflang="${documentLanguage}">${escape(labels.refund)}</a>`;
 }
 
-function russianContactLinks() {
-  const whatsapp = readPart(home, /<a class="social-link" href="(https:\/\/wa\.me\/[^"]+)"/, 'WhatsApp contact');
-  const telegram = readPart(home, /<a class="social-link" href="(https:\/\/t\.me\/[^"]+)"/, 'Telegram contact');
+function contactLinks() {
   return `<div class="search-contact-links">
     <a href="${escape(whatsapp)}">WhatsApp</a>
     <a href="${escape(telegram)}">Telegram</a>
@@ -294,6 +282,8 @@ ${navigation(lang, path, availableLanguages)}
   <div class="search-footer-links">
     <a href="${pathFor(lang, 'tours')}">${escape(pack.catalog)}</a>
     <a href="${pathFor(lang, 'airport-transfers')}">${escape(pack.transfers)}</a>
+    <a href="${pathFor(lang, 'routes')}">${escape(offerUI[lang].routes.nav)}</a>
+    <a href="${pathFor(lang, 'services')}">${escape(offerUI[lang].services.nav)}</a>
     ${legalLinks(lang)}
   </div>
 </div></footer>
@@ -398,7 +388,7 @@ function tourPage(tour, lang) {
         <p class="search-price">${tourPrice(tour, lang)}</p>${priceNote}
         <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}"><span class="search-button-price">${local('price')}</span><span>${escape(guide?.cta || pack.book)}</span></a>
         <p class="search-book-note">${escape(labels.requested)}</p>
-        ${guide ? russianContactLinks() : ''}
+        ${guide ? contactLinks() : ''}
         ${guideReviews}
         <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
@@ -461,31 +451,35 @@ function transferPage(lang) {
       <ul class="search-city-list">${cityLinks}</ul></div></section>` });
 }
 
-function russianOfferPage(section, offer) {
-  const lang = 'ru';
-  const sectionCopy = russianOfferSections[section];
+function offerPage(lang, section, offer) {
+  const ui = offerUI[lang];
   const photo = offerPhoto(offer);
   const isConsultation = offer.slug === 'china-travel-consultation';
-  const ctaHref = isConsultation ? homeCopy.links.ru.payment : offer.routeId ? `/#route/ru/${offer.routeId}` : offer.cta.href;
+  const ctaHref = isConsultation
+    ? (homeCopy.links[lang] ?? homeCopy.links.en).payment
+    : offer.routeId
+      ? `/#route/${lang}/${offer.routeId}`
+      : offer.cta.href.replace('/#service/ru/', `/#service/${lang}/`);
   const ctaTarget = isConsultation ? ' target="_blank" rel="noopener"' : '';
   const sections = offer.details.map(({ heading, text }) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('\n    ');
   const variant = offer.slug === 'private-driver-china' ? 'vehicle' : offer.slug === 'hotels-china' ? 'portrait' : 'landscape';
   const caption = {
-    'private-driver-china': 'Пример автомобиля',
-    'waterfall-hotels-china': 'Хуангошу — пример природной локации для поездки',
+    'private-driver-china': ui.carCaption,
+    'waterfall-hotels-china': ui.waterfallCaption,
   }[offer.slug];
-  const cover = photo ? destinationHero({ src: photo, alt: offerPhotoDescriptions[offer.slug], caption, variant }) : '';
-  const requestNote = isConsultation
-    ? '<p class="search-book-note">После оплаты <a href="https://wa.me/79173679853" target="_blank" rel="noopener">напишите в WhatsApp</a>, чтобы выбрать время консультации.</p>'
-    : `<p class="search-book-note">${escape(offerDetails.labels[lang].requested)}</p>`;
+  const cover = photo ? destinationHero({ src: photo, alt: offerPhotoDescriptions[offer.slug][lang], caption, variant }) : '';
+  const note = isConsultation ? escape(ui.consultationNote).replace('{contact}',
+    `<a href="${escape(whatsapp)}" target="_blank" rel="noopener">${escape(ui.consultationContact)}</a>`)
+    : escape(offerDetails.labels[lang].requested);
   const insideShenzhen = offer.routeId === 'shenzhen-guide';
   const teamTour = insideShenzhen ? tours.find(tour => tour.id === '127432') : null;
   const teamAlternative = teamTour ? `<section>
-    <h2>Обзорная экскурсия с гидом команды</h2>
-    <p>Индивидуальная поездка на автомобиле с русскоязычным гидом. ${escape(translate(teamTour.duration, lang))} · ${tourPrice(teamTour, lang)}.</p>
-    <p><a href="${shenzhenGuidePath}">Смотреть программу экскурсии команды</a></p>
+    <h2>${escape(ui.teamHeading)}</h2>
+    <p>${escape(ui.teamIntro)} ${escape(translate(teamTour.duration, lang))} · ${tourPrice(teamTour, lang)}.</p>
+    <p><a href="${tourPath(lang, teamTour)}">${escape(ui.teamLink)}</a></p>
   </section>` : '';
-  const relatedShenzhen = insideShenzhen ? relatedBand('Транспорт в Шэньчжэне', `<li><a href="${shenzhenTransferPath}">Трансфер из аэропорта Баоань</a></li>`) : '';
+  const transferLink = lang === 'ru' ? shenzhenTransferPath : `${pathFor(lang, 'airport-transfers')}#shenzhen`;
+  const relatedShenzhen = insideShenzhen ? relatedBand(ui.shenzhenTransport, `<li><a href="${transferLink}">${escape(ui.shenzhenPickup)}</a></li>`) : '';
   const body = `<article class="search-standalone-offer">
     ${cover}
     ${introBand(`<h1>${escape(offer.title)}</h1><p class="search-lead">${escape(offer.intro)}</p>`)}
@@ -493,24 +487,23 @@ function russianOfferPage(section, offer) {
       <aside class="search-reservation" aria-label="${escape(offer.cta.label)}">
         ${offer.priceLabel ? `<p class="search-book-note"><strong>${escape(offer.priceLabel)}</strong></p>` : ''}
         <a class="search-button" href="${escape(ctaHref)}"${ctaTarget}>${escape(offer.cta.label)}</a>
-        ${requestNote}
-        ${insideShenzhen ? russianContactLinks() : ''}
+        <p class="search-book-note">${note}</p>
+        ${insideShenzhen ? contactLinks() : ''}
         <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
       <div class="search-offer-main"><div class="search-details">${sections}${teamAlternative}</div></div>
     </div>
   </article>${relatedShenzhen}`;
   return page({ lang, path: `${section}/${offer.slug}`, title: offer.title, description: offer.description, photo: photo || '/assets/chieasy-logo.jpg', body,
-    parent: { name: sectionCopy.nav, url: pathFor(lang, section) }, availableLanguages: russianOnly });
+    parent: { name: ui[section].nav, url: pathFor(lang, section) } });
 }
 
-function offerCatalog(section, offers) {
-  const lang = 'ru';
-  const labels = russianOfferSections[section];
-  const hero = catalogPhotos[section];
+function offerCatalog(lang, section, offers) {
+  const labels = offerUI[lang][section];
+  const hero = { ...catalogPhotos[section], alt: labels.alt };
   const tiles = offers.map(offer => {
     const src = offerPhoto(offer);
-    const alt = offerPhotoDescriptions[offer.slug];
+    const alt = offerPhotoDescriptions[offer.slug][lang];
     const photo = src ? `\n    <img src="${escape(src)}" alt="${escape(alt)}" ${photoDimensions(src)} loading="lazy" />` : '';
     return `<article class="search-card"><a href="${pathFor(lang, `${section}/${offer.slug}`)}">${photo}
     <div class="search-card-content"><h2>${escape(offer.title)}</h2><p>${escape(offer.description)}</p></div></a></article>`;
@@ -518,19 +511,23 @@ function offerCatalog(section, offers) {
   const body = `${destinationHero(hero)}${introBand(`<h1>${escape(labels.title)}</h1><p class="search-lead">${escape(labels.intro)}</p>`, 'catalog')}
     <div class="search-catalog-band"><div class="search-wrap search-cards">${tiles}</div></div>`;
   return page({ lang, path: section, title: labels.title, description: labels.intro,
-    photo: hero.src, body, availableLanguages: russianOnly });
+    photo: hero.src, body });
 }
 
-const pages = localizeHomePages({ html: home, copy: homeCopy, transferRoundTrips });
+const routePreviews = Object.fromEntries(codes.map(lang => [lang, Object.fromEntries(
+  offerCatalogs.routes[lang].map(({ routeId, title, intro, details }) => [routeId, { title, intro, details }])
+)]));
+const pages = localizeHomePages({ html: home, copy: homeCopy, transferRoundTrips, routePreviews });
 for (const lang of codes) {
   pages.push([pathFor(lang, 'tours'), catalogPage(lang)], [pathFor(lang, 'airport-transfers'), transferPage(lang)]);
   for (const tour of tours) pages.push([tourPath(lang, tour), tourPage(tour, lang)]);
+  for (const [section, locales] of Object.entries(offerCatalogs)) {
+    const offers = locales[lang];
+    pages.push([pathFor(lang, section), offerCatalog(lang, section, offers)]);
+    for (const offer of offers) pages.push([pathFor(lang, `${section}/${offer.slug}`), offerPage(lang, section, offer)]);
+  }
 }
 
-for (const [section, offers] of [['routes', routeOffers], ['services', serviceOffers]]) {
-  pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
-  for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
-}
 pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, relatedBand }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
