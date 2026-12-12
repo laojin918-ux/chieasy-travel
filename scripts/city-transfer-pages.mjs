@@ -13,7 +13,7 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, transferPhoto, page, pathFor, bookingFor, escape, translate }) {
+export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, heroPhoto, vehiclePhoto }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -23,42 +23,55 @@ export function renderCityTransferPages({ transfers, transferRate, transferPhoto
     throw new Error(`City transfer inventory differs from the homepage. Missing details: ${missing.join(', ')}. Extra details: ${unexpected.join(', ')}.`);
   }
 
-  const rate = escape(translate(transferRate, lang));
+  const [fare, ...fareDetails] = translate(transferRate, lang).split(' ');
+  const covers = [19, 24, 21, 20, 13, 25, 23, 12, 22, 7, 10];
+  const details = [14, 4, 17, 18, 8, 6, 3, 5, 15, 2, 1, 16, 11, 9, 23, 25, 24, 20, 12];
+  const featured = { shenzhen: [13, 14], wuxi: [19, 18], beijing: [10, 16], shanghai: [24, 23] };
+  const usedPairs = new Set(Object.values(featured).map(pair => pair.join('/')));
+  const coverPairs = details.flatMap((_, cycle) => covers.map((cover, i) => [cover, details[(i + 3 * cycle) % details.length]]))
+    .filter(([cover, detail]) => cover !== detail && !usedPairs.has(`${cover}/${detail}`));
+  if (coverPairs.length < transfers.length) throw new Error('Insufficient vehicle photo combinations');
+  let photoIndex = 0;
   return transfers.map(({ id }) => {
     const info = cities[id];
     const path = cityTransferPath(id);
-    const photo = info.photo || transferPhoto;
-    const title = info.title ?? `${info.name} — трансфер из аэропорта до отеля`;
-    const description = info.description ?? `${title}. Индивидуальная поездка на 1–5 пассажиров. Укажите рейс и адрес, чтобы запросить трансфер на сайте Chieasy Travel.`;
+    const [cover, detail] = featured[id] ?? coverPairs[photoIndex++];
+    const photo = vehiclePhoto(cover);
+    const title = info.title ?? `Трансфер из аэропорта — ${info.name}`;
+    const metaTitle = info.metaTitle ?? `${info.name} — трансфер из аэропорта до отеля`;
+    const description = info.description ?? `${metaTitle}. Индивидуальная поездка на 1–5 пассажиров. Укажите рейс и адрес, чтобы запросить трансфер на сайте Chieasy Travel.`;
     const intro = info.intro ?? 'Частная поездка из аэропорта до отеля или другого согласованного адреса.';
     const airports = ['beijing', 'shanghai', 'chengdu', 'dongguan'].includes(id) ? 'Аэропорты прилёта' : 'Аэропорт прилёта';
     const tour = relatedTourSlugs[id];
-    const relatedTour = tour ? `<li><a href="${pathFor(lang, `tours/${tour[0]}`)}">${escape(tour[1])}</a></li>` : '';
+    const nextLinks = [[parent.url, 'Все трансферы из аэропортов Китая']];
+    if (tour) nextLinks.unshift([pathFor(lang, `tours/${tour[0]}`), tour[1]]);
+    if (id === 'wuxi') nextLinks.unshift([pathFor(lang, cityTransferPath('suzhou')), 'Трансфер из Шофана в Сучжоу']);
+    const related = nextLinks.map(([href, label]) => `<li><a href="${href}">${escape(label)}<span aria-hidden="true">→</span></a></li>`).join('');
     const body = `<article>
-    <div class="search-tour-hero">
+    <div class="search-tour-hero search-transfer-hero">
       <div class="search-tour-heading">
         <h1>${escape(title)}</h1>
         <p class="search-lead">${escape(intro)}</p>
         <div class="search-book">
-          <p class="search-price">${rate}</p>
-          <p class="search-book-note">Команда подтвердит маршрут, наличие машины и место встречи по вашей заявке.</p>
+          <p class="search-price"><strong class="search-fare">${escape(fare)}</strong><small>${escape(fareDetails.join(' '))}</small></p>
           <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
         </div>
       </div>
-      <img class="search-hero-photo" src="${escape(photo)}" alt="" width="900" height="563" fetchpriority="high" />
+      ${heroPhoto({ src: photo, detail: vehiclePhoto(detail), caption: 'Примеры автомобилей' })}
     </div>
     <div class="search-details">
-      <section><h2>${airports}</h2><p>${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
+      <section><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
       <section><h2>Что указать в заявке</h2>
         <ul class="search-itinerary">
           <li>Номер рейса, дату и время прилёта по билету.</li>
           <li>Название отеля и адрес. Если есть, добавьте его на китайском.</li>
           <li>Число пассажиров и чемоданов. Укажите, если нужно детское кресло, есть коляска или крупный багаж.</li>
         </ul>
+        <p class="search-practical-note">После заявки уточним наличие машины и место встречи.</p>
       </section>
     </div>
   </article>
-  <section class="search-related"><h2>Другие поездки</h2><ul><li><a href="${parent.url}">Все трансферы из аэропортов Китая</a></li>${relatedTour}</ul></section>`;
-    return [pathFor(lang, path), page({ lang, path, title, metaTitle: info.metaTitle, description, photo: transferPhoto, body, availableLanguages: [lang], parent })];
+  <section class="search-related search-related-links"><h2>Другие предложения</h2><ul>${related}</ul></section>`;
+    return [pathFor(lang, path), page({ lang, path, title, metaTitle, description, photo, body, availableLanguages: [lang], parent })];
   });
 }
