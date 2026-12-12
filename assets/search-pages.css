@@ -146,6 +146,16 @@ html { text-size-adjust: 100%; }
 .search-transfer-photos { margin: 22px 0; }
 .search-transfer-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .search-transfer-image-grid img { aspect-ratio: 5 / 4; }
+.search-addon-jump { display: inline-flex; align-items: center; min-height: 36px; margin-top: 4px; font-size: .87rem; }
+.search-transfer-addons { margin: 22px 0; padding-block-start: 16px; border-top: 1px solid var(--signature-rule); scroll-margin-top: 16px; }
+.search-transfer-addons > p { margin: 8px 0 0; color: var(--signature-muted); }
+.search-transfer-addons ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.search-transfer-addons li { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid var(--signature-rule); border-radius: 6px; }
+.search-transfer-addons h3 { margin: 0; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.35; }
+.search-transfer-addons li p { margin: 8px 0 0; color: var(--signature-muted); font-size: .9rem; }
+.search-transfer-addons .search-addon-rate { color: var(--signature-ink); }
+.search-addon-rate strong { font-size: 1.1rem; }
+.search-transfer-addons li a { display: flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: auto; font-size: .9rem; font-weight: 650; }
 .search-transfer-requirements { padding-top: 16px; border-top: 1px solid var(--signature-rule); }
 .search-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; margin-block: 24px; }
 .search-tour .search-details, .search-standalone-offer .search-details { grid-template-columns: minmax(0, 1fr); }

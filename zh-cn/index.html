@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/style.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature-home.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/home-editorial.css?v=1" />
+  <link rel="stylesheet" href="/assets/home-editorial.css?v=transfer-addons" />
   <!-- home language alternates -->
   <link rel="alternate" hreflang="en" href="https://chieasytravel.com/" />
   <link rel="alternate" hreflang="ru" href="https://chieasytravel.com/ru/" />
@@ -574,6 +574,27 @@
               <label><span>人数</span><input id="routeBookingGuests" type="number" name="guests" min="1" step="1" inputmode="numeric" required /></label>
               <label id="routeBookingTransferNotes" hidden><span>航班、机场、目的地地址及行李信息（选填）</span><textarea name="transfer-details" rows="2" maxlength="750" disabled></textarea></label>
             </div>
+            <fieldset id="routeBookingTransferAddons" class="transfer-addons" aria-describedby="routeBookingTransferAddonsNote" hidden disabled>
+              <legend>接机可选服务</legend>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-driver-day" value="driver-day" data-price-usd="300" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>市内包车一天</strong>
+                  <span>在市内提供 8 小时包车服务，车型为轿车或商务车。</span>
+                </span>
+                <span class="transfer-addon-price">每车加 300 美元</span>
+              </label>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-sightseeing-round-trip" value="sightseeing-round-trip" data-price-usd="525" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>景点专车往返</strong>
+                  <span data-transfer-round-trip="other">提供 8 小时包车，往返附近的景点。</span>
+                  <span data-transfer-round-trip="beijing" hidden>提供 8 小时包车，从北京往返慕田峪长城或八达岭长城。</span>
+                </span>
+                <span class="transfer-addon-price">每车加 525 美元</span>
+              </label>
+              <p id="routeBookingTransferAddonsNote" class="transfer-addon-note">请在上方接机详情中填写这些服务的期望日期和地址。预订前，我们会与您确认是否有车及行程路线。</p>
+            </fieldset>
             <label class="consent-check"><input type="checkbox" name="personal-data-consent" value="yes" required /><span>我同意处理我的个人信息。</span></label>
             <a class="legal-inline-link" href="/assets/legal/personal-data-consent-eu.html" data-booking-consent-link target="_blank" rel="noopener">查看个人信息同意书</a>
           </fieldset>
@@ -662,7 +683,7 @@
   <div class="cookie-actions"><a href="/assets/legal/cookie-eu.html" data-legal-key="cookies">Cookie 政策</a><button id="acceptCookies" class="btn small primary" type="button">接受</button></div>
 </div>
 
-<script src="/script.js?v=editorial"></script>
+<script src="/script.js?v=transfer-addons"></script>
 <script src="/assets/editorial-video.js?v=1" defer></script>
 </body>
 </html>

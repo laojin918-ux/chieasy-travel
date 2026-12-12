@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/style.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature-home.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/home-editorial.css?v=1" />
+  <link rel="stylesheet" href="/assets/home-editorial.css?v=transfer-addons" />
   <!-- home language alternates -->
   <link rel="alternate" hreflang="en" href="https://chieasytravel.com/" />
   <link rel="alternate" hreflang="ru" href="https://chieasytravel.com/ru/" />
@@ -574,6 +574,27 @@
               <label><span>Number of guests</span><input id="routeBookingGuests" type="number" name="guests" min="1" step="1" inputmode="numeric" required /></label>
               <label id="routeBookingTransferNotes" hidden><span>Flight, airport, destination address and luggage (optional)</span><textarea name="transfer-details" rows="2" maxlength="750" disabled></textarea></label>
             </div>
+            <fieldset id="routeBookingTransferAddons" class="transfer-addons" aria-describedby="routeBookingTransferAddonsNote" hidden disabled>
+              <legend>Optional transfer services</legend>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-driver-day" value="driver-day" data-price-usd="300" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>Driver for a day</strong>
+                  <span>8 hours in the city in a sedan or minivan.</span>
+                </span>
+                <span class="transfer-addon-price">+US$300 per vehicle</span>
+              </label>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-sightseeing-round-trip" value="sightseeing-round-trip" data-price-usd="525" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>Private sightseeing round trip</strong>
+                  <span data-transfer-round-trip="other">8 hours for a private round trip to a nearby destination.</span>
+                  <span data-transfer-round-trip="beijing" hidden>8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.</span>
+                </span>
+                <span class="transfer-addon-price">+US$525 per vehicle</span>
+              </label>
+              <p id="routeBookingTransferAddonsNote" class="transfer-addon-note">Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.</p>
+            </fieldset>
             <label class="consent-check"><input type="checkbox" name="personal-data-consent" value="yes" required /><span>I consent to the processing of my personal data.</span></label>
             <a class="legal-inline-link" href="/assets/legal/personal-data-consent-eu.html" data-booking-consent-link target="_blank" rel="noopener">Read personal data consent</a>
           </fieldset>
@@ -662,7 +683,7 @@
   <div class="cookie-actions"><a href="/assets/legal/cookie-eu.html" data-legal-key="cookies">Cookie Policy</a><button id="acceptCookies" class="btn small primary" type="button">Accept</button></div>
 </div>
 
-<script src="/script.js?v=editorial"></script>
+<script src="/script.js?v=transfer-addons"></script>
 <script src="/assets/editorial-video.js?v=1" defer></script>
 </body>
 </html>

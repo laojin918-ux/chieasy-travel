@@ -101,12 +101,15 @@ const transfers = [...home.matchAll(/<button[^>]*class="transfer-city"[^>]*data-
   .map(([, id, label]) => ({ id, label: text(label) }));
 if (!transfers.length || new Set(transfers.map(city => city.id)).size !== transfers.length) throw new Error('Transfer IDs should be present and unique');
 const transferRate = classText(home, 'p', 'transfer-rate');
+const transferAddons = Object.fromEntries([...home.matchAll(/value="(driver-day|sightseeing-round-trip)" data-price-usd="(\d+)" data-duration-hours="(\d+)"/g)]
+  .map(([, id, price, hours]) => [id, { price, hours }]));
+if (Object.keys(transferAddons).length !== 2) throw new Error('Missing airport transfer add-ons');
 const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 
 const pathFor = (lang, path) => `${language[lang].folder}/${path}/`;
 const homepageFor = lang => `${language[lang].folder}/`;
-const bookingFor = (lang, service, id) => `/#book/${lang}/${service}/${id}`;
+const bookingFor = (lang, service, id, addon) => `/#book/${lang}/${service}/${id}${addon ? `/${addon}` : ''}`;
 const tourPath = (lang, tour) => pathFor(lang, `tours/${tour.slug}`);
 const brand = 'Chieasy Travel';
 const shenzhenTransferPath = pathFor('ru', cityTransferPath('shenzhen'));
@@ -204,7 +207,7 @@ ${alternates.join('\n')}
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
   <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=5" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=6" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
@@ -404,7 +407,7 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {

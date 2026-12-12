@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const activeHomeLanguage = () => pageLocale || localStorage.getItem('chieasyLanguage') || 'en';
 
   function bookingFromHash() {
-    return location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)$/);
+    const request = location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)(?:\/(driver-day|sightseeing-round-trip))?$/);
+    return request && (request[2] === 'transfer' || !request[4]) ? request : null;
   }
   function routeFromHash() {
     return location.hash.match(/^#route\/(ru)\/([a-z0-9-]+)$/);
@@ -1920,6 +1921,15 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Мы свяжемся с вами, чтобы подтвердить доступность и согласовать детали встречи.",
       "Number of guests": "Количество человек",
       "Flight, airport, destination address and luggage (optional)": "Рейс, аэропорт, адрес назначения и багаж (необязательно)",
+      "Optional transfer services": "Дополнительные услуги к трансферу",
+      "Driver for a day": "Автомобиль с водителем на день",
+      "8 hours in the city in a sedan or minivan.": "8 часов поездок по городу на седане или минивэне.",
+      "Private sightseeing round trip": "Поездка к достопримечательности и обратно",
+      "8 hours for a private round trip to a nearby destination.": "8 часов на индивидуальную поездку к достопримечательности поблизости и обратно.",
+      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 часов на индивидуальную поездку из Пекина к Великой Китайской стене на участке Мутяньюй или Бадалин и обратно.",
+      "+US$300 per vehicle": "+$300 за машину",
+      "+US$525 per vehicle": "+$525 за машину",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Укажите желаемые даты и адреса для этих услуг в поле с деталями трансфера выше. Подтвердим доступность и согласуем маршрут до бронирования.",
       "Your booking request has been sent.": "Ваша заявка на бронирование отправлена.",
       "We could not send your request. Try again or contact us on WhatsApp.": "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
       "Contact us on WhatsApp": "Написать нам в WhatsApp",
@@ -2010,6 +2020,15 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Nos pondremos en contacto contigo para confirmar la disponibilidad y los detalles de la recogida.",
       "Number of guests": "Número de personas",
       "Flight, airport, destination address and luggage (optional)": "Vuelo, aeropuerto, dirección de destino y equipaje (opcional)",
+      "Optional transfer services": "Servicios opcionales del traslado",
+      "Driver for a day": "Vehículo con conductor por un día",
+      "8 hours in the city in a sedan or minivan.": "8 horas por la ciudad en un sedán o un monovolumen.",
+      "Private sightseeing round trip": "Viaje privado de ida y vuelta",
+      "8 hours for a private round trip to a nearby destination.": "8 horas para una visita privada de ida y vuelta a un lugar cercano.",
+      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 horas para ir desde Pekín a la Gran Muralla en Mutianyu o Badaling y volver en un vehículo privado.",
+      "+US$300 per vehicle": "+300 USD por vehículo",
+      "+US$525 per vehicle": "+525 USD por vehículo",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indica las fechas y direcciones que prefieras para estos servicios en los detalles del traslado, más arriba. Confirmaremos la disponibilidad y el itinerario antes de la reserva.",
       "Your booking request has been sent.": "Tu solicitud de reserva se ha enviado.",
       "We could not send your request. Try again or contact us on WhatsApp.": "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.",
       "Contact us on WhatsApp": "Escríbenos por WhatsApp",
@@ -2036,6 +2055,15 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "Entraremos em contacto consigo para confirmar a disponibilidade e combinar os pormenores da recolha.",
       "Number of guests": "Número de pessoas",
       "Flight, airport, destination address and luggage (optional)": "Voo, aeroporto, morada de destino e bagagem (opcional)",
+      "Optional transfer services": "Serviços opcionais do transfer",
+      "Driver for a day": "Veículo com motorista por um dia",
+      "8 hours in the city in a sedan or minivan.": "8 horas na cidade num sedan ou monovolume.",
+      "Private sightseeing round trip": "Viagem privada de ida e volta",
+      "8 hours for a private round trip to a nearby destination.": "8 horas para uma viagem privada de ida e volta a um destino próximo.",
+      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "8 horas para ir de Pequim à Grande Muralha em Mutianyu ou Badaling e regressar num veículo privado.",
+      "+US$300 per vehicle": "+300 USD por veículo",
+      "+US$525 per vehicle": "+525 USD por veículo",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "Indique as datas e moradas que prefere para estes serviços nos detalhes do transfer acima. Confirmaremos a disponibilidade e o percurso antes da reserva.",
       "Your booking request has been sent.": "O seu pedido de reserva foi enviado.",
       "We could not send your request. Try again or contact us on WhatsApp.": "Não conseguimos enviar o seu pedido. Tente novamente ou fale connosco pelo WhatsApp.",
       "Contact us on WhatsApp": "Fale connosco pelo WhatsApp",
@@ -2061,6 +2089,15 @@ document.addEventListener('DOMContentLoaded', () => {
       "We will contact you to confirm availability and pickup details.": "我们会与您联系，确认是否可以安排用车，并商定接送细节。",
       "Number of guests": "人数",
       "Flight, airport, destination address and luggage (optional)": "航班、机场、目的地地址及行李信息（选填）",
+      "Optional transfer services": "接机可选服务",
+      "Driver for a day": "市内包车一天",
+      "8 hours in the city in a sedan or minivan.": "在市内提供 8 小时包车服务，车型为轿车或商务车。",
+      "Private sightseeing round trip": "景点专车往返",
+      "8 hours for a private round trip to a nearby destination.": "提供 8 小时包车，往返附近的景点。",
+      "8 hours for a private round trip from Beijing to the Great Wall at Mutianyu or Badaling.": "提供 8 小时包车，从北京往返慕田峪长城或八达岭长城。",
+      "+US$300 per vehicle": "每车加 300 美元",
+      "+US$525 per vehicle": "每车加 525 美元",
+      "Enter your preferred dates and addresses for these services in the transfer details above. We’ll confirm availability and the route before booking.": "请在上方接机详情中填写这些服务的期望日期和地址。预订前，我们会与您确认是否有车及行程路线。",
       "Your booking request has been sent.": "您的预订申请已提交。",
       "We could not send your request. Try again or contact us on WhatsApp.": "无法提交申请。请重试，或通过 WhatsApp 联系我们。",
       "Contact us on WhatsApp": "通过 WhatsApp 联系我们",
@@ -2727,6 +2764,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeBookingError = document.getElementById('routeBookingError');
   const routeBookingTransferNotes = document.getElementById('routeBookingTransferNotes');
   const routeBookingTransferPrice = document.getElementById('routeBookingTransferPrice');
+  const routeBookingTransferAddons = document.getElementById('routeBookingTransferAddons');
+  const transferAddons = [...(routeBookingTransferAddons?.querySelectorAll('input[type="checkbox"]') || [])];
+  const transferRoundTripDescriptions = routeBookingTransferAddons?.querySelectorAll('[data-transfer-round-trip]');
   const routeBookingWhatsApp = document.getElementById('routeBookingWhatsApp');
   const routeBookingSubmit = routeBookingForm?.querySelector('button[type="submit"]');
   let routeModalTrigger = null;
@@ -2743,6 +2783,10 @@ document.addEventListener('DOMContentLoaded', () => {
     routeBookingGuests.removeAttribute('max');
     routeBookingTransferNotes.hidden = true;
     routeBookingTransferPrice.hidden = true;
+    if (routeBookingTransferAddons) {
+      routeBookingTransferAddons.hidden = true;
+      routeBookingTransferAddons.disabled = true;
+    }
     routeBookingTransferNotes.querySelector('textarea').disabled = true;
     routeBookingDate?.removeAttribute('min');
     routeBookingError.hidden = true;
@@ -2751,7 +2795,7 @@ document.addEventListener('DOMContentLoaded', () => {
     routeBookingSubmit.textContent = translateString(routeBookingPending ? 'Sending...' : 'Send booking request', activeHomeLanguage());
   }
 
-  function openDirectBooking(trigger, focusOnClose = trigger) {
+  function openDirectBooking(trigger, focusOnClose = trigger, preselectedAddon) {
     if (!routeModal || !routeBookingForm) return;
     closeLegalModal();
     resetRouteBooking();
@@ -2771,6 +2815,14 @@ document.addEventListener('DOMContentLoaded', () => {
     routeBookingTransferNotes.hidden = !isTransfer;
     routeBookingTransferPrice.hidden = !isTransfer;
     routeBookingTransferNotes.querySelector('textarea').disabled = !isTransfer;
+    if (isTransfer && routeBookingTransferAddons) {
+      routeBookingTransferAddons.hidden = false;
+      routeBookingTransferAddons.disabled = false;
+      const description = trigger.dataset.transferId === 'beijing' ? 'beijing' : 'other';
+      transferRoundTripDescriptions.forEach(item => { item.hidden = item.dataset.transferRoundTrip !== description; });
+      const addon = transferAddons.find(input => input.value === preselectedAddon);
+      if (addon) addon.checked = true;
+    }
     const today = new Date();
     const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     if (routeBookingDate) routeBookingDate.min = localDate;
@@ -3122,6 +3174,12 @@ document.addEventListener('DOMContentLoaded', () => {
       routeBookingError.hidden = true;
       const formData = new FormData(routeBookingForm);
       formData.set('form-name', 'route-booking-request');
+      const selectedAddons = transferAddons.filter(input => formData.get(input.name) === input.value);
+      if (selectedAddons.length) {
+        const services = selectedAddons.map(input => `${input.value} (US$${input.dataset.priceUsd})`).join(', ');
+        const summary = `${translateString('Optional transfer services', lang)}: ${services}`;
+        formData.set('transfer-details', [formData.get('transfer-details')?.trim(), summary].filter(Boolean).join('\n'));
+      }
       try {
         const response = await fetch('/', {
           method: 'POST',
@@ -3267,7 +3325,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openLinkedBooking() {
     const request = bookingFromHash();
     if (!request) return;
-    const [, lang, type, id] = request;
+    const [, lang, type, id, preselectedAddon] = request;
     const tour = type === 'tour' ? document.getElementById(`excursion-${id}`) : null;
     const trigger = type === 'tour' ? tour?.querySelector('[data-booking-label]')
       : [...document.querySelectorAll('[data-transfer-id]')].find(button => button.dataset.transferId === id);
@@ -3282,7 +3340,7 @@ document.addEventListener('DOMContentLoaded', () => {
       history.replaceState(history.state, '', `#${destination.id}`);
       destination.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
-    openDirectBooking(trigger, trigger.getClientRects().length ? trigger : destination?.querySelector('summary, a[href]'));
+    openDirectBooking(trigger, trigger.getClientRects().length ? trigger : destination?.querySelector('summary, a[href]'), preselectedAddon);
   }
 
   function openRequestedPage() {

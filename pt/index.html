@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/style.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature.css?v=editorial" />
   <link rel="stylesheet" href="/assets/signature-home.css?v=editorial" />
-  <link rel="stylesheet" href="/assets/home-editorial.css?v=1" />
+  <link rel="stylesheet" href="/assets/home-editorial.css?v=transfer-addons" />
   <!-- home language alternates -->
   <link rel="alternate" hreflang="en" href="https://chieasytravel.com/" />
   <link rel="alternate" hreflang="ru" href="https://chieasytravel.com/ru/" />
@@ -574,6 +574,27 @@
               <label><span>Número de pessoas</span><input id="routeBookingGuests" type="number" name="guests" min="1" step="1" inputmode="numeric" required /></label>
               <label id="routeBookingTransferNotes" hidden><span>Voo, aeroporto, morada de destino e bagagem (opcional)</span><textarea name="transfer-details" rows="2" maxlength="750" disabled></textarea></label>
             </div>
+            <fieldset id="routeBookingTransferAddons" class="transfer-addons" aria-describedby="routeBookingTransferAddonsNote" hidden disabled>
+              <legend>Serviços opcionais do transfer</legend>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-driver-day" value="driver-day" data-price-usd="300" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>Veículo com motorista por um dia</strong>
+                  <span>8 horas na cidade num sedan ou monovolume.</span>
+                </span>
+                <span class="transfer-addon-price">+300 USD por veículo</span>
+              </label>
+              <label class="transfer-addon-option">
+                <input type="checkbox" name="transfer-addon-sightseeing-round-trip" value="sightseeing-round-trip" data-price-usd="525" data-duration-hours="8" />
+                <span class="transfer-addon-copy">
+                  <strong>Viagem privada de ida e volta</strong>
+                  <span data-transfer-round-trip="other">8 horas para uma viagem privada de ida e volta a um destino próximo.</span>
+                  <span data-transfer-round-trip="beijing" hidden>8 horas para ir de Pequim à Grande Muralha em Mutianyu ou Badaling e regressar num veículo privado.</span>
+                </span>
+                <span class="transfer-addon-price">+525 USD por veículo</span>
+              </label>
+              <p id="routeBookingTransferAddonsNote" class="transfer-addon-note">Indique as datas e moradas que prefere para estes serviços nos detalhes do transfer acima. Confirmaremos a disponibilidade e o percurso antes da reserva.</p>
+            </fieldset>
             <label class="consent-check"><input type="checkbox" name="personal-data-consent" value="yes" required /><span>Aceito o tratamento dos meus dados pessoais.</span></label>
             <a class="legal-inline-link" href="/assets/legal/personal-data-consent-eu.html" data-booking-consent-link target="_blank" rel="noopener">Ler consentimento de dados</a>
           </fieldset>
@@ -662,7 +683,7 @@
   <div class="cookie-actions"><a href="/assets/legal/cookie-eu.html" data-legal-key="cookies">Política de cookies</a><button id="acceptCookies" class="btn small primary" type="button">Aceitar</button></div>
 </div>
 
-<script src="/script.js?v=editorial"></script>
+<script src="/script.js?v=transfer-addons"></script>
 <script src="/assets/editorial-video.js?v=1" defer></script>
 </body>
 </html>

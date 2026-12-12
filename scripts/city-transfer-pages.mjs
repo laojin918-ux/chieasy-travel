@@ -13,7 +13,15 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
+const nearbyExamples = {
+  shenzhen: 'Дапэнская крепость или побережье Цзяочанвэй',
+  shanghai: 'старинный город на каналах Чжуцзяцзяо',
+  guangzhou: 'старинный город Шавань в районе Паньюй',
+  chengdu: 'Дуцзянъянь',
+  hangzhou: 'озеро Циншаньху',
+};
+
+export function renderCityTransferPages({ transfers, transferRate, transferAddons, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -54,6 +62,31 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
     if (tour) nextLinks.unshift([pathFor(lang, `tours/${tour[0]}`), tour[1]]);
     if (id === 'wuxi') nextLinks.unshift([pathFor(lang, cityTransferPath('suzhou')), 'Трансфер из Шофана в Сучжоу']);
     const related = nextLinks.map(([href, label]) => `<li><a href="${href}">${escape(label)}<span aria-hidden="true">→</span></a></li>`).join('');
+    const example = nearbyExamples[id];
+    const addonOffers = [
+      {
+        key: 'driver-day',
+        title: 'Автомобиль с водителем на день',
+        text: 'Седан или минивэн для поездок по городу. Водитель заберёт вас из отеля или аэропорта и отвезёт по согласованным адресам.',
+        action: 'Добавить машину на день',
+      },
+      {
+        key: 'sightseeing-round-trip',
+        title: id === 'beijing' ? 'К Великой Китайской стене и обратно' : 'Поездка к достопримечательности и обратно',
+        text: id === 'beijing'
+          ? 'Выберите Мутяньюй или Бадалин. Водитель привезёт вас из отеля, подождёт во время прогулки и отвезёт обратно.'
+          : `Водитель отвезёт вас к выбранному месту, дождётся окончания прогулки и отвезёт обратно.${example ? ` Пример направления — ${example}.` : ''}`,
+        action: 'Добавить поездку',
+      },
+    ].map(({ key, title, text, action }) => {
+      const { hours, price } = transferAddons[key];
+      return `<li>
+            <h3>${escape(title)}</h3>
+            <p class="search-addon-rate"><strong>$${escape(price)}</strong> за машину · ${escape(hours)} часов</p>
+            <p>${escape(text)}</p>
+            <a href="${bookingFor(lang, 'transfer', id, key)}">${escape(action)} <span aria-hidden="true">→</span></a>
+          </li>`;
+    }).join('\n          ');
     const body = `<article class="search-transfer">
     <header class="search-offer-header">
       <h1>${escape(title)}</h1>
@@ -65,6 +98,7 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
         <p class="search-price"><strong class="search-fare">${escape(fare)}</strong> <small>${escape(fareDetails.join(' '))}</small></p>
         <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
         <p class="search-book-note">Уточним наличие машины и место встречи после заявки.</p>
+        <a class="search-addon-jump" href="#transfer-addons">Дополнительные услуги</a>
         <div class="search-conditions">${legalLinks(lang)}</div>
       </aside>
       <div class="search-offer-main">
@@ -76,6 +110,11 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
           </div>
           <figcaption>Примеры автомобилей</figcaption>
         </figure>
+        <section class="search-transfer-addons" id="transfer-addons">
+          <h2>Дополнительные услуги</h2>
+          <p>Оплачиваются отдельно от трансфера. Маршрут и наличие машины подтвердим по заявке.</p>
+          <ul>${addonOffers}</ul>
+        </section>
         <section class="search-transfer-requirements"><h2>Что указать в заявке</h2>
           <ul class="search-itinerary">
             <li>Номер рейса, дату и время прилёта по билету.</li>
