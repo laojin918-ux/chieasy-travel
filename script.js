@@ -2200,8 +2200,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function bookingFromHash() {
     return location.hash.match(/^#book\/(en|ru|es|pt|cn)\/(tour|transfer)\/([a-z0-9-]+)$/);
   }
+  function routeFromHash() {
+    return location.hash.match(/^#route\/(ru)\/([a-z0-9-]+)$/);
+  }
+  function serviceFromHash() {
+    return location.hash.match(/^#service\/(ru)\/(quiz|consultation)(?:\/([a-z0-9-]+))?$/);
+  }
   const localeFromLink = location.hash.match(/^#language\/(en|ru|es|pt|cn)$/)?.[1];
-  const savedLanguage = localeFromLink || bookingFromHash()?.[1] || localStorage.getItem('chieasyLanguage') || 'en';
+  const linkedLocale = bookingFromHash()?.[1] || routeFromHash()?.[1] || serviceFromHash()?.[1];
+  const savedLanguage = localeFromLink || linkedLocale || localStorage.getItem('chieasyLanguage') || 'en';
   applyLanguage(savedLanguage);
 
   const legalDocuments = {
@@ -3109,9 +3116,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (quizForm) {
+    const quizError = document.getElementById('quizSubmissionError');
     quizForm.addEventListener('submit', async event => {
       if (window.location.protocol === 'file:') return;
       event.preventDefault();
+      if (submit?.disabled) return;
+      if (quizError) quizError.hidden = true;
+      const buttonText = submit?.textContent;
 
       if (submit) {
         const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
@@ -3144,20 +3155,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <a class="btn primary" href="https://wa.me/79173679853" target="_blank" rel="noopener">${copy.button}</a>
           </div>
         `;
-      } catch (error) {
-        const activeLang = localStorage.getItem('chieasyLanguage') || 'en';
-        const copy = successCopy[activeLang] || successCopy.en;
-        quizForm.classList.add('submitted');
-        quizForm.innerHTML = `
-          <div class="quiz-success">
-            <div class="quiz-success-mark" aria-hidden="true">!</div>
-            <span class="step-label">${copy.eyebrow}</span>
-            <h3>${copy.title}</h3>
-            <p>${copy.text}</p>
-            <p>${copy.note}</p>
-            <a class="btn primary" href="https://wa.me/79173679853" target="_blank" rel="noopener">${copy.button}</a>
-          </div>
-        `;
+      } catch {
+        if (quizError) quizError.hidden = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = buttonText;
+        }
       }
     });
   }
@@ -3180,6 +3183,35 @@ document.addEventListener('DOMContentLoaded', () => {
     openDirectBooking(trigger);
   }
 
-  window.addEventListener('hashchange', openLinkedBooking);
-  openLinkedBooking();
+  function openRequestedPage() {
+    const service = serviceFromHash();
+    const route = routeFromHash();
+    if (!service && !route) {
+      openLinkedBooking();
+      return;
+    }
+    if (localStorage.getItem('chieasyLanguage') !== 'ru') {
+      applyLanguage('ru');
+      syncLegalLinks('ru');
+    }
+    if (route) {
+      const routeId = route[2];
+      if (!Object.hasOwn(routeDetails, routeId)) return;
+      const destination = document.getElementById('routes');
+      history.replaceState(history.state, '', '#routes');
+      destination?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      openRouteModal(routeId);
+      routeBookingToggle?.click();
+      return;
+    }
+    const [, , section, serviceId] = service;
+    const destination = document.getElementById(section);
+    if (!destination) return;
+    const requestedService = document.getElementById('quizRequestedService');
+    if (section === 'quiz' && requestedService) requestedService.value = serviceId || 'custom-china-itinerary';
+    destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  window.addEventListener('hashchange', openRequestedPage);
+  openRequestedPage();
 });
