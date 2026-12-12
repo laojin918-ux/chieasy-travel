@@ -778,6 +778,7 @@
 
     <form name="china-trip-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" class="quiz-form">
       <input type="hidden" name="form-name" value="china-trip-request" />
+      <input type="hidden" name="requested-service" id="quizRequestedService" value="" />
       <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
 
       <div class="quiz-step active" data-step="1">
@@ -839,6 +840,7 @@
         <button class="btn primary" type="button" id="nextStep">Next</button>
         <button class="btn primary hidden-submit" type="submit" id="submitQuiz">Send Trip Request</button>
       </div>
+      <p class="route-booking-error" id="quizSubmissionError" role="alert" hidden><span>We could not send your request. Try again or contact us on WhatsApp.</span> <a href="https://wa.me/79173679853">Contact us on WhatsApp</a></p>
     </form>
   </section>
 
@@ -873,6 +875,8 @@
   <div><strong>Chieasy Travel</strong><p>Custom China Travel Planning • Private China Experiences • Premium Travel Support • Local Partners Across China</p></div>
   <div class="footer-actions">
     <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/ru/services/" lang="ru">Услуги на русском</a>
+      <a href="/ru/routes/" lang="ru">Маршруты по Китаю</a>
       <a href="#consultation">Consultation</a>
       <a href="#routes">Routes</a>
       <a href="#excursions">Excursions</a>
