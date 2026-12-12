@@ -97,7 +97,7 @@ if (tours.length !== Object.keys(tourSlugs).length) throw new Error('Tour slugs 
 const transfers = [...home.matchAll(/<button[^>]*class="transfer-city"[^>]*data-transfer-id="([a-z0-9-]+)"[^>]*>[\s\S]*?<span class="transfer-city-name">([^<]+)<\/span>[\s\S]*?<\/button>/g)]
   .map(([, id, label]) => ({ id, label: text(label) }));
 if (!transfers.length || new Set(transfers.map(city => city.id)).size !== transfers.length) throw new Error('Transfer IDs should be present and unique');
-const transferRate = text(readPart(home, /<figcaption>([^<]+)<\/figcaption>/, 'transfer rate'));
+const transferRate = text(readPart(home, /<figure class="transfer-visual">[\s\S]*?<figcaption>([^<]+)<\/figcaption>/, 'transfer rate'));
 const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 
@@ -198,7 +198,8 @@ ${alternates.join('\n')}
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=2" />
+  <link rel="stylesheet" href="/assets/signature.css?v=1" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=3" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">

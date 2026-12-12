@@ -2184,6 +2184,38 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   Object.entries(DIRECT_BOOKING_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
 
+  const SIGNATURE_TRANSLATIONS = {
+    ru: {
+      'Private journeys through China': 'Ваше путешествие по Китаю',
+      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Индивидуальные маршруты, экскурсии с гидом и трансферы. Спланируем поездку под ваши даты и интересы.',
+      'Li River, Yangshuo': 'Река Лицзян, Яншо',
+      'Airport Transfers': 'Трансферы',
+      'Explore travel services': 'Услуги для путешествия'
+    },
+    es: {
+      'Private journeys through China': 'Viajes privados por China',
+      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Rutas a medida, guías privados y traslados desde el aeropuerto. Planificamos cada detalle según tus fechas e intereses.',
+      'Li River, Yangshuo': 'Río Li, Yangshuo',
+      'Airport Transfers': 'Traslados',
+      'Explore travel services': 'Servicios de viaje'
+    },
+    pt: {
+      'Private journeys through China': 'Viagens privadas pela China',
+      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Roteiros personalizados, guias privados e transfers do aeroporto. Planejamos os detalhes de acordo com suas datas e interesses.',
+      'Li River, Yangshuo': 'Rio Li, Yangshuo',
+      'Airport Transfers': 'Transfers',
+      'Explore travel services': 'Serviços de viagem'
+    },
+    cn: {
+      'Private journeys through China': '定制您的中国之旅',
+      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': '定制路线、私人导游和机场接送。我们根据您的出行日期和兴趣安排每个细节。',
+      'Li River, Yangshuo': '阳朔，漓江',
+      'Airport Transfers': '机场接送',
+      'Explore travel services': '旅行服务'
+    }
+  };
+  Object.entries(SIGNATURE_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));
+
   const originalTextNodes = new WeakMap();
   function shouldSkipTranslationNode(node) {
     const parent = node.parentElement;
