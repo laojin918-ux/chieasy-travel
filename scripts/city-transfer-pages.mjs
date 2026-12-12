@@ -13,7 +13,7 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, heroPhoto, vehiclePhoto }) {
+export function renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -53,28 +53,34 @@ export function renderCityTransferPages({ transfers, transferRate, page, pathFor
     if (tour) nextLinks.unshift([pathFor(lang, `tours/${tour[0]}`), tour[1]]);
     if (id === 'wuxi') nextLinks.unshift([pathFor(lang, cityTransferPath('suzhou')), 'Трансфер из Шофана в Сучжоу']);
     const related = nextLinks.map(([href, label]) => `<li><a href="${href}">${escape(label)}<span aria-hidden="true">→</span></a></li>`).join('');
-    const body = `<article>
-    <div class="search-tour-hero search-transfer-hero">
-      <div class="search-tour-heading">
-        <h1>${escape(title)}</h1>
-        <p class="search-lead">${escape(intro)}</p>
-        <div class="search-book">
-          <p class="search-price"><strong class="search-fare">${escape(fare)}</strong><small>${escape(fareDetails.join(' '))}</small></p>
-          <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
-        </div>
+    const body = `<article class="search-transfer">
+    <header class="search-offer-header">
+      <h1>${escape(title)}</h1>
+      <p class="search-lead">${escape(intro)}</p>
+    </header>
+    <div class="search-offer-layout">
+      <aside class="search-reservation" aria-label="Заявка на трансфер">
+        <p class="search-price"><strong class="search-fare">${escape(fare)}</strong> <small>${escape(fareDetails.join(' '))}</small></p>
+        <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
+        <p class="search-book-note">Уточним наличие машины и место встречи после заявки.</p>
+      </aside>
+      <div class="search-offer-main">
+        <section class="search-transfer-airport"><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
+        <figure class="search-transfer-photos">
+          <div class="search-transfer-image-grid">
+            <img class="search-hero-photo" src="${photo}" alt="" />
+            <img class="search-hero-detail" src="${vehiclePhoto(detail)}" alt="" />
+          </div>
+          <figcaption>Примеры автомобилей</figcaption>
+        </figure>
+        <section class="search-transfer-requirements"><h2>Что указать в заявке</h2>
+          <ul class="search-itinerary">
+            <li>Номер рейса, дату и время прилёта по билету.</li>
+            <li>Название отеля и адрес. Если есть, добавьте его на китайском.</li>
+            <li>Число пассажиров и чемоданов. Укажите, если нужно детское кресло, есть коляска или крупный багаж.</li>
+          </ul>
+        </section>
       </div>
-      ${heroPhoto({ src: photo, detail: vehiclePhoto(detail), caption: 'Примеры автомобилей' })}
-    </div>
-    <div class="search-details">
-      <section><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></section>
-      <section><h2>Что указать в заявке</h2>
-        <ul class="search-itinerary">
-          <li>Номер рейса, дату и время прилёта по билету.</li>
-          <li>Название отеля и адрес. Если есть, добавьте его на китайском.</li>
-          <li>Число пассажиров и чемоданов. Укажите, если нужно детское кресло, есть коляска или крупный багаж.</li>
-        </ul>
-        <p class="search-practical-note">После заявки уточним наличие машины и место встречи.</p>
-      </section>
     </div>
   </article>
   <section class="search-related search-related-links"><h2>Другие предложения</h2><ul>${related}</ul></section>`;

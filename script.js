@@ -9,6 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     toggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', event => {
+      if (event.matches) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+      setMenuOpen(false);
+      toggle.focus();
+    });
   }
 
   const cookieBanner = document.getElementById('cookieBanner');
@@ -2107,32 +2115,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const SIGNATURE_TRANSLATIONS = {
     ru: {
-      'Private journeys through China': 'Ваше путешествие по Китаю',
-      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Индивидуальные маршруты, экскурсии с гидом и трансферы. Спланируем поездку под ваши даты и интересы.',
-      'Li River, Yangshuo': 'Река Лицзян, Яншо',
+      'Private trips in China': 'Частные поездки по Китаю',
+      'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Поможем составить маршрут, выбрать отели и транспорт. Экскурсию с гидом или трансфер можно заказать отдельно.',
+      'Discuss your trip': 'Обсудить поездку',
+      'Shenzhen Bay': 'Шэньчжэньский залив',
+      'A private tour of Shenzhen': 'Экскурсия по Шэньчжэню с русскоязычным гидом',
+      'Transfer from Bao’an Airport': 'Трансфер из аэропорта Баоань',
       'Airport Transfers': 'Трансферы',
-      'Explore travel services': 'Услуги для путешествия'
     },
     es: {
-      'Private journeys through China': 'Viajes privados por China',
-      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Rutas a medida, guías privados y traslados desde el aeropuerto. Planificamos cada detalle según tus fechas e intereses.',
-      'Li River, Yangshuo': 'Río Li, Yangshuo',
+      'Private trips in China': 'Viajes privados por China',
+      'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Te ayudamos a organizar la ruta, los hoteles y el transporte. También puedes reservar una visita guiada o un traslado por separado.',
+      'Discuss your trip': 'Hablemos de tu viaje',
+      'Shenzhen Bay': 'Bahía de Shenzhen',
+      'A private tour of Shenzhen': 'Visita privada por Shenzhen',
+      'Transfer from Bao’an Airport': 'Traslado desde el aeropuerto de Bao’an',
       'Airport Transfers': 'Traslados',
-      'Explore travel services': 'Servicios de viaje'
     },
     pt: {
-      'Private journeys through China': 'Viagens privadas pela China',
-      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': 'Roteiros personalizados, guias privados e transfers do aeroporto. Planejamos os detalhes de acordo com suas datas e interesses.',
-      'Li River, Yangshuo': 'Rio Li, Yangshuo',
+      'Private trips in China': 'Viagens privadas pela China',
+      'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': 'Ajudamos a organizar o roteiro, os hotéis e o transporte. Você também pode reservar apenas um passeio guiado ou um transfer.',
+      'Discuss your trip': 'Conversar sobre a viagem',
+      'Shenzhen Bay': 'Baía de Shenzhen',
+      'A private tour of Shenzhen': 'Passeio privado por Shenzhen',
+      'Transfer from Bao’an Airport': 'Transfer do aeroporto de Bao’an',
       'Airport Transfers': 'Transfers',
-      'Explore travel services': 'Serviços de viagem'
     },
     cn: {
-      'Private journeys through China': '定制您的中国之旅',
-      'Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.': '定制路线、私人导游和机场接送。我们根据您的出行日期和兴趣安排每个细节。',
-      'Li River, Yangshuo': '阳朔，漓江',
+      'Private trips in China': '中国定制旅行',
+      'We help you plan your route, hotels and transport. Book a guided tour or airport transfer separately if that is all you need.': '我们为您安排路线、酒店和交通。导游服务和机场接送也可单独预订。',
+      'Discuss your trip': '聊聊您的行程',
+      'Shenzhen Bay': '深圳湾',
+      'A private tour of Shenzhen': '深圳私人导览',
+      'Transfer from Bao’an Airport': '宝安机场接送',
       'Airport Transfers': '机场接送',
-      'Explore travel services': '旅行服务'
     }
   };
   Object.entries(SIGNATURE_TRANSLATIONS).forEach(([lang, strings]) => Object.assign(TRANSLATIONS[lang], strings));

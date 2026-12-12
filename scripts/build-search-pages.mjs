@@ -198,8 +198,8 @@ ${alternates.join('\n')}
   <meta property="og:description" content="${escape(description)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${escape(new URL(photo, origin).href)}" />
-  <link rel="stylesheet" href="/assets/signature.css?v=1" />
-  <link rel="stylesheet" href="/assets/search-pages.css?v=3" />
+  <link rel="stylesheet" href="/assets/signature.css?v=2" />
+  <link rel="stylesheet" href="/assets/search-pages.css?v=4" />
   <script type="application/ld+json">${JSON.stringify(crumb.ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="search-page">
@@ -222,10 +222,9 @@ function tourPrice(tour, lang) {
   return `${escape(translate(tour.price, lang))} <small>${escape(translate(tour.unit, lang))}</small>`;
 }
 
-function heroPhoto({ src, alt = '', caption, detail }) {
+function heroPhoto({ src, alt = '', caption }) {
   return `<figure class="search-hero-media">
-      <img class="search-hero-photo" src="${escape(src)}" alt="${escape(alt)}" fetchpriority="high" />${detail ? `
-      <img class="search-hero-detail" src="${escape(detail)}" alt="" />` : ''}${caption ? `
+      <img class="search-hero-photo" src="${escape(src)}" alt="${escape(alt)}" fetchpriority="high" />${caption ? `
       <figcaption class="search-hero-caption">${escape(caption)}</figcaption>` : ''}
     </figure>`;
 }
@@ -244,23 +243,25 @@ function tourPage(tour, lang) {
   const guideDetails = guide ? `<p>${escape(guide.organizer)}</p><p>${escape(guide.booking)}</p>` : `<p>${escape(pack.meetingByArrangement)}</p>`;
   const tourName = guide ? `<p class="search-facts">${escape(originalTitle)}</p>` : '';
   const localLinks = guide ? `<section class="search-related"><h2>Ещё в Шэньчжэне</h2><ul><li><a href="${shenzhenTransferPath}">${escape(guide.transferLink)}</a></li><li><a href="${shenzhenCustomTourPath}">Авторский день «Шэньчжэнь изнутри»</a></li></ul></section>` : '';
-  const body = `<article>
-    <div class="search-tour-hero">
-      <div class="search-tour-heading">
-        <p class="search-eyebrow">${local('city')}</p>
-        <h1>${escape(title)}</h1>${tourName}
+  const body = `<article class="search-tour">
+    <header class="search-offer-header">
+      <p class="search-eyebrow">${local('city')}</p>
+      <h1>${escape(title)}</h1>${tourName}
+      <p class="search-lead">${guide ? escape(guide.intro) : local('teaser')}</p>
+    </header>
+    <div class="search-offer-layout">
+      <aside class="search-reservation" aria-label="${escape(guide?.cta || pack.book)}">
         <p class="search-facts">${local('type')} · ${local('duration')}</p>
-        <p class="search-lead">${guide ? escape(guide.intro) : local('teaser')}</p>
-        <div class="search-book">
-          <p class="search-price">${tourPrice(tour, lang)}</p>${priceNote}
-          <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}">${escape(guide?.cta || pack.book)}</a>
+        <p class="search-price">${tourPrice(tour, lang)}</p>${priceNote}
+        <a class="search-button" href="${bookingFor(lang, 'tour', tour.id)}">${escape(guide?.cta || pack.book)}</a>
+      </aside>
+      <div class="search-offer-main">
+        ${heroPhoto({ src: tour.photo, alt: translate(tour.city, lang) })}
+        <div class="search-details">
+          <section><h2>${escape(guide?.programHeading || pack.program)}</h2>${itinerary}</section>
+          <section><h2>${escape(guide?.practicalHeading || pack.practicalDetails)}</h2><p>${guide ? escape(guide.practical) : local('logistics')}</p>${guideDetails}</section>
         </div>
       </div>
-      ${heroPhoto({ src: tour.photo, alt: translate(tour.city, lang) })}
-    </div>
-    <div class="search-details">
-      <section><h2>${escape(guide?.programHeading || pack.program)}</h2>${itinerary}</section>
-      <section><h2>${escape(guide?.practicalHeading || pack.practicalDetails)}</h2><p>${guide ? escape(guide.practical) : local('logistics')}</p>${guideDetails}</section>
     </div>
   </article>${localLinks}
   <section class="search-related"><h2>${escape(pack.relatedTours)}</h2><ul>${related}</ul></section>`;
@@ -298,7 +299,7 @@ function transferPage(lang) {
     return `<li id="${city.id}"><a href="${href}" aria-label="${escape(label)}">${escape(city.name)}<span aria-hidden="true">→</span></a></li>`;
   }).join('\n      ');
   return page({ lang, path: 'airport-transfers', title: pack.transferTitle, description: pack.transferMeta, photo: transferPhoto,
-    body: `<div class="search-tour-hero search-transfer-hero">
+    body: `<div class="search-tour-hero">
     <div class="search-tour-heading"><h1>${escape(pack.transferTitle)}</h1>
       <p class="search-lead">${escape(pack.transferIntro)}</p>
       <div class="search-book"><p class="search-price">${escape(translate(transferRate, lang))}</p>
@@ -350,7 +351,7 @@ for (const [section, offers] of [['routes', routeOffers], ['services', serviceOf
   pages.push([pathFor('ru', section), offerCatalog(section, offers)]);
   for (const offer of offers) pages.push([pathFor('ru', `${section}/${offer.slug}`), russianOfferPage(section, offer)]);
 }
-pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, heroPhoto, vehiclePhoto }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, page, pathFor, bookingFor, escape, translate, vehiclePhoto }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {
