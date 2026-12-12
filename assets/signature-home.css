@@ -102,7 +102,7 @@
 .signature-home .signature-shenzhen h2 { flex: 0 0 auto; margin: 0; font-size: 1.15rem; font-weight: 720; letter-spacing: 0; }
 .signature-shenzhen a { color: var(--signature-link); font-size: .92rem; font-weight: 550; text-underline-offset: .2em; }
 
-.signature-home :is(.route-card, .experience-grid article, .excursion-card, .transfer-visual, .transfer-cities, .consultation-card, .consultation-price, .quiz-form, .addon-card, .review-card) {
+.signature-home :is(.route-card, .experience-grid article, .excursion-card, .consultation-card, .consultation-price, .quiz-form, .addon-card, .review-card) {
   border-radius: 8px;
   box-shadow: none;
 }
@@ -112,8 +112,6 @@
 .signature-home :is(.route-card, .experience-grid article)::after { display: none; }
 .signature-home .route-card span { padding: 0; background: none; letter-spacing: .03em; text-transform: none; }
 .signature-home .route-card strong { text-decoration: underline; text-underline-offset: .22em; }
-.signature-home .transfer-cities, .signature-home .transfer-city:hover { background: var(--paper); }
-.signature-home .transfer-visual { background: var(--paper); color: var(--ink); }
 .signature-home .consultation-card, .signature-home .quiz-form { background: var(--paper); }
 .signature-home .consultation-price {
   background: #fff;

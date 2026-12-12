@@ -2726,16 +2726,21 @@ document.addEventListener('DOMContentLoaded', () => {
   function citySearchKey(value) {
     return value.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   }
-  transferSearch?.addEventListener('input', () => {
-    const query = citySearchKey(transferSearch.value);
-    let matches = 0;
-    transferList.querySelectorAll('[data-city-search]').forEach(button => {
-      button.hidden = !citySearchKey(button.dataset.citySearch).includes(query);
-      if (!button.hidden) matches += 1;
-    });
-    transferList.scrollTop = 0;
-    transferEmpty.hidden = matches > 0;
-  });
+  if (transferSearch && transferList && transferEmpty) {
+    const cities = [...transferList.querySelectorAll('[data-city-search]')];
+    const visibleWithoutSearch = 8;
+    const updateTransferCities = () => {
+      const query = citySearchKey(transferSearch.value);
+      cities.forEach((button, index) => {
+        button.hidden = query
+          ? !citySearchKey(button.dataset.citySearch).includes(query)
+          : index >= visibleWithoutSearch;
+      });
+      transferEmpty.hidden = cities.some(button => !button.hidden);
+    };
+    transferSearch.addEventListener('input', updateTransferCities);
+    updateTransferCities();
+  }
 
   const routeModalLabels = {
     en: ['Route', 'Trip logic', 'Places', 'What to see', 'Options', 'What to add'],

@@ -97,7 +97,7 @@ if (tours.length !== Object.keys(tourSlugs).length) throw new Error('Tour slugs 
 const transfers = [...home.matchAll(/<button[^>]*class="transfer-city"[^>]*data-transfer-id="([a-z0-9-]+)"[^>]*>[\s\S]*?<span class="transfer-city-name">([^<]+)<\/span>[\s\S]*?<\/button>/g)]
   .map(([, id, label]) => ({ id, label: text(label) }));
 if (!transfers.length || new Set(transfers.map(city => city.id)).size !== transfers.length) throw new Error('Transfer IDs should be present and unique');
-const transferRate = text(readPart(home, /<figure class="transfer-visual">[\s\S]*?<figcaption>([^<]+)<\/figcaption>/, 'transfer rate'));
+const transferRate = classText(home, 'p', 'transfer-rate');
 const transferCatalogPhotos = { en: 23, ru: 12, es: 22, pt: 25, cn: 20 };
 const vehiclePhoto = number => `/assets/transfers/vehicle-${String(number).padStart(2, '0')}.jpg`;
 

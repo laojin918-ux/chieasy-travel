@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://chieasytravel.com/" />
   <meta property="og:image" content="https://chieasytravel.com/assets/chieasy-logo.jpg" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=transfer-picker" />
   <link rel="stylesheet" href="/assets/signature.css?v=2" />
   <link rel="stylesheet" href="/assets/signature-home.css?v=2" />
 </head>
@@ -372,19 +372,15 @@
   </section>
 
   <section class="section airport-transfers" id="airport-transfers" aria-labelledby="airport-transfers-heading">
-    <div class="section-head">
-      <p class="eyebrow">Private airport pickup</p>
+    <div class="transfer-heading">
       <h2 id="airport-transfers-heading">Airport transfers in China</h2>
-      <p>Choose your destination city and request a private ride from the airport to your hotel or another address in that city.</p>
+      <p class="transfer-rate">US$150 per vehicle · 1–5 passengers</p>
     </div>
-    <div class="transfer-grid">
-      <figure class="transfer-visual">
-        <img src="assets/transfers/vehicle-21.jpg" width="1200" height="965" alt="" loading="lazy" decoding="async" />
-        <figcaption>US$150 per vehicle · 1–5 passengers</figcaption>
-      </figure>
-      <div class="transfer-cities">
-        <h3>Choose a city</h3>
-        <label class="transfer-search"><span>Search cities</span><input id="transferCitySearch" type="search" autocomplete="off" /></label>
+    <div class="transfer-cities">
+      <div class="transfer-picker-tools">
+        <label class="transfer-search"><span>Search cities</span><input id="transferCitySearch" type="search" autocomplete="off" aria-controls="transferCityList" /></label>
+        <a class="transfer-all" href="/airport-transfers/" data-search-path="/airport-transfers/">All cities</a>
+      </div>
         <div class="transfer-city-list" id="transferCityList">
           <button type="button" class="transfer-city" id="excursion-133884" data-booking-label="Трансфер из аэропорта · Пекин (Beijing) · USD 150" data-max-guests="5" data-city-search="Beijing | Пекин | Pekín | Pequim | 北京 | " aria-haspopup="dialog" data-transfer-id="beijing"><span class="transfer-city-name">Beijing</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Шанхай (Shanghai) · USD 150" data-max-guests="5" data-city-search="Shanghai | Шанхай | Shanghái | Xangai | 上海 | " aria-haspopup="dialog" data-transfer-id="shanghai"><span class="transfer-city-name">Shanghai</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
@@ -454,9 +450,8 @@
           <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Гонконг (Hong Kong) · USD 150" data-max-guests="5" data-city-search="Hong Kong | Гонконг | Hong Kong | Hong Kong | 香港 | " aria-haspopup="dialog" data-transfer-id="hong-kong"><span class="transfer-city-name">Hong Kong</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="transfer-city" data-booking-label="Трансфер из аэропорта · Макао (Macau) · USD 150" data-max-guests="5" data-city-search="Macau | Макао | Macao | Macau | 澳门 | " aria-haspopup="dialog" data-transfer-id="macau"><span class="transfer-city-name">Macau</span><span class="transfer-city-arrow" aria-hidden="true">→</span></button>
         </div>
-        <p id="transferCityEmpty" class="transfer-confirmation" role="status" hidden>No cities match your search.</p>
-        <p class="transfer-confirmation">We will confirm the airport, pickup time and vehicle before the transfer.</p>
-      </div>
+      <p id="transferCityEmpty" class="transfer-confirmation" role="status" hidden>No cities match your search.</p>
+      <p class="transfer-confirmation">We will confirm the airport, pickup time and vehicle before the transfer.</p>
     </div>
   </section>
 
@@ -777,6 +772,6 @@
   <div class="cookie-actions"><a href="assets/legal/cookie-eu.html" data-legal-key="cookies">Cookie Policy</a><button id="acceptCookies" class="btn small primary" type="button">Accept</button></div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=transfer-picker"></script>
 </body>
 </html>
