@@ -121,7 +121,6 @@ html { text-size-adjust: 100%; }
   object-position: center;
 }
 .search-hero-caption { margin: 8px 0 0; color: var(--platinum-muted, #c4c4c4); font-size: .8rem; text-align: center; }
-.search-transfer-photos figcaption { margin-top: 7px; color: var(--search-dim); font-size: .81rem; }
 
 .search-offer-facts {
   display: grid;
@@ -185,26 +184,60 @@ html { text-size-adjust: 100%; }
 .search-gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--platinum-silver, #cecece); }
 .search-gallery-grid figcaption { margin-top: 6px; color: var(--search-dim); font-size: .82rem; }
 .search-airport-name { font-weight: 650; }
-.search-transfer-photos { margin: 25px 0; }
-.search-transfer-photos img {
-  display: block;
-  width: min(100%, 460px);
-  height: auto;
-  max-height: 295px;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  object-position: center;
-  background: var(--platinum-field, #141414);
+.search-transfer-hero { padding-block: clamp(24px, 4vw, 58px); background: var(--platinum-silver, #cecece); }
+.search-transfer-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(23px, 4vw, 58px); }
+.search-transfer-hero-copy { min-width: 0; }
+.search-transfer-hero-copy h1 { max-width: 24ch; font-size: clamp(2.55rem, 3.9vw, 4.5rem); line-height: .99; text-wrap: balance; }
+.search-transfer-hero-copy .search-lead { max-width: 54ch; margin: 13px 0 0; }
+.search-transfer-hero-copy .search-book-note { max-width: 55ch; }
+.search-transfer-hero-copy .search-conditions { margin-top: 4px; }
+.search-transfer-price { margin: 22px 0 11px; font-size: clamp(1.2rem, 1.77vw, 1.55rem); }
+.search-transfer-price .search-fare { font-family: var(--signature-display, Georgia, serif); font-size: clamp(2.2rem, 3.1vw, 3.1rem); line-height: 1; }
+.search-transfer-price small { font-size: .86rem; }
+.search-transfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; }
+.search-transfer-hero .search-button { background: var(--platinum-black, #080808); color: var(--platinum-ivory, #f2f2f2); }
+.search-transfer-hero .search-button:is(:hover, :active) { background: var(--platinum-graphite, #393939); }
+.search-transfer-media { min-width: 0; width: 100%; margin: 0; }
+.search-transfer-media img { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 355px; object-fit: cover; background: #d7d7d7; }
+.search-transfer-media figcaption, .search-transfer-photos figcaption, .search-addon-media figcaption {
+  margin-top: 6px;
+  color: var(--search-dim);
+  font-size: .79rem;
+  line-height: 1.45;
 }
-.search-addon-jump { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: .88rem; }
-.search-transfer-addons, .search-transfer-requirements { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--search-rule); scroll-margin-top: 16px; }
+.search-transfer-content { padding-block: clamp(28px, 4.5vw, 62px); }
+.search-transfer-airport--with-media { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(18px, 3vw, 40px); }
+.search-transfer-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(156px, 100%), 1fr)); gap: 12px; width: 100%; max-width: 430px; }
+.search-transfer-photos figure { margin: 0; min-width: 0; }
+.search-transfer-photos img { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 220px; object-fit: contain; background: #e4e4e4; }
+.search-addon-jump { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+.search-transfer-addons, .search-transfer-requirements { margin-top: clamp(24px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--search-rule); scroll-margin-top: 16px; }
 .search-transfer-addons > p { margin: 10px 0 0; color: var(--search-dim); }
-.search-transfer-addons ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; margin: 17px 0 0; padding: 0; list-style: none; }
-.search-transfer-addons li { display: flex; flex-direction: column; min-width: 0; padding: clamp(13px, 1.7vw, 22px); border: 1px solid var(--search-rule); }
+.search-transfer-addons ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 26px); max-width: 940px; margin: 17px 0 0; padding: 0; list-style: none; }
+.search-transfer-addons li { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--search-rule); }
+.search-addon-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(13px, 1.7vw, 22px); }
+.search-addon-media { margin: 0; min-width: 0; }
+.search-addon-media img { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 245px; object-fit: cover; background: #e4e4e4; }
+.search-addon-media figcaption { margin-inline: clamp(13px, 1.7vw, 22px); }
+@media (min-width: 681px) {
+  .search-addon-media figcaption { min-block-size: 2lh; }
+}
 .search-transfer-addons li p { margin: 8px 0 0; color: var(--search-dim); font-size: .9rem; }
 .search-transfer-addons .search-addon-rate { color: var(--search-text); }
 .search-addon-rate strong { font-size: 1.25rem; }
-.search-transfer-addons li a { display: flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; padding-top: 6px; margin-top: auto; font-size: .9rem; font-weight: 650; }
+.search-addon-action { display: flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; padding-top: 6px; margin-top: auto; font-size: .9rem; font-weight: 650; }
+
+@media (max-width: 740px) {
+  .search-transfer-hero-inner, .search-transfer-airport--with-media { grid-template-columns: minmax(0, 1fr); }
+  .search-transfer-hero-copy h1 { font-size: clamp(2.2rem, 7.5vw, 3.5rem); }
+  .search-transfer-media img { max-height: 290px; }
+}
+@media (max-width: 540px) {
+  .search-transfer-addons ul { grid-template-columns: minmax(0, 1fr); }
+  .search-transfer-hero-inner { gap: 16px; }
+  .search-transfer-hero-copy .search-lead { margin-top: 10px; }
+  .search-transfer-price { margin-top: 13px; }
+}
 
 .search-catalog-band, .search-related-band { padding-block: var(--search-spacing); background: var(--platinum-black, #080808); }
 .search-related-band + .search-related-band { padding-top: 0; }
