@@ -19,8 +19,7 @@
       }
     ],
     "cta": {
-      "label": "Перейти к оплате консультации",
-      "href": "/#service/ru/consultation"
+      "label": "Оплатить через СБП"
     },
     "photo": "/assets/images/founder-interview.jpg"
   },

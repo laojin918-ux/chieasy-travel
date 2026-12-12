@@ -166,13 +166,21 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
       <p class="search-price search-transfer-price"><strong class="search-fare">${escape(fare)}</strong> <small>${escape(fareDetails.join(' '))} · ${escape(capacity)}</small></p>
       <div class="search-transfer-actions">
         <a class="search-button" href="${bookingFor(lang, 'transfer', id)}">Запросить трансфер</a>
-        <a class="search-addon-jump" href="#transfer-addons">Дополнительные услуги</a>
+        <a class="search-addon-jump" href="https://wa.me/79173679853" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </div>
-      <p class="search-book-note">Уточним наличие машины и место встречи после заявки.</p>` })}
+      <p class="search-book-note"><a href="#transfer-details">Условия трансфера</a> · <a href="#transfer-addons">Дополнительные услуги</a></p>` })}
     <div class="search-wrap search-transfer-content">
       <section class="search-transfer-airport${galleryMedia.length ? ' search-transfer-airport--with-media' : ''}">
         <div><h2>${airports}</h2><p class="search-airport-name">${escape(info.airport)}</p><p>${escape(info.note)}</p></div>
         ${galleryMedia.length ? `<div class="search-transfer-photos">${galleryMedia.map(media => photoFigure(media, escape)).join('')}</div>` : ''}
+      </section>
+      <section class="search-transfer-requirements" id="transfer-details">
+        <h2>Тариф и условия трансфера</h2>
+        <ul class="search-itinerary">
+          <li><strong>Поездка.</strong> ${escape(fare)} за одну машину с водителем на ${escape(capacity)}. В стоимость входит поездка в одну сторону из аэропорта до отеля или другого согласованного адреса.</li>
+          <li><strong>Багаж.</strong> Сообщите, сколько у вас чемоданов. Для коляски, спортивного снаряжения и другого крупного багажа укажите размеры. Подберём машину с учётом багажа и числа пассажиров.</li>
+          <li><strong>Встреча и ожидание.</strong> До подтверждения поездки согласуем место встречи в аэропорту и сколько времени водитель будет ждать. Если рейс задержали или перенесли, напишите нам номер рейса и новое время прилёта.</li>
+        </ul>
       </section>
       <section class="search-transfer-addons" id="transfer-addons">
         <h2>Дополнительные услуги</h2>
@@ -183,7 +191,7 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
         <ul class="search-itinerary">
           <li>Номер рейса, дату и время прилёта по билету.</li>
           <li>Название отеля и адрес. Если есть, добавьте его на китайском.</li>
-          <li>Число пассажиров и чемоданов. Укажите, если нужно детское кресло, есть коляска или крупный багаж.</li>
+          <li>Число пассажиров и чемоданов. Если нужно детское кресло, сообщите об этом заранее.</li>
         </ul>
         <div class="search-conditions">${legalLinks(lang)}</div>
       </section>

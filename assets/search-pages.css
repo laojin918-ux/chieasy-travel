@@ -145,6 +145,8 @@ html { text-size-adjust: 100%; }
 .search-fare { font-weight: 600; }
 .search-book-note { margin: 11px 0 0; color: var(--search-dim); font-size: .87rem; line-height: 1.48; }
 .search-reservation .search-book-note:has(+ a) { margin: 0 0 10px; }
+.search-contact-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.search-contact-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .87rem; }
 .search-conditions { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 12px; }
 .search-conditions a { display: inline-flex; min-height: 40px; align-items: center; color: var(--search-dim); font-size: .81rem; }
 .search-conditions a:hover { color: var(--search-text); }
@@ -165,6 +167,7 @@ html { text-size-adjust: 100%; }
 .search-page .search-button:hover { background: var(--platinum-ivory, #f2f2f2); }
 .search-page .search-button:active { background: #e4e4e4; }
 .search-reservation .search-button { width: 100%; }
+.search-button-price { display: none; }
 .search-reservation .search-button:focus-visible { outline-color: var(--platinum-ivory, #f2f2f2); }
 .search-intro-band .search-button { background: var(--platinum-black, #080808); color: var(--platinum-ivory, #f2f2f2); }
 .search-intro-band .search-button:is(:hover, :active) { background: var(--platinum-graphite, #393939); }
@@ -300,6 +303,8 @@ html { text-size-adjust: 100%; }
     box-shadow: 0 2px 8px rgba(8, 8, 8, .2);
   }
   .search-reservation .search-button:focus-visible { outline-color: var(--platinum-black, #080808); background: var(--platinum-ivory, #f2f2f2); }
+  .search-tour .search-reservation .search-button { gap: 12px; }
+  .search-button-price { display: block; padding-inline-end: 12px; border-inline-end: 1px solid rgba(8, 8, 8, .28); white-space: nowrap; }
 }
 @media (max-width: 470px) {
   .search-cards { grid-template-columns: minmax(0, 1fr); }

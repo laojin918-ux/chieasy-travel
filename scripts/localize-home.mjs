@@ -49,7 +49,7 @@ function writeTag(match, name, changes) {
   return `<${name}${attributes}>`;
 }
 
-function dictionary(client) {
+export function readHomeCopy(client) {
   const section = (start, end) => {
     const from = client.indexOf(`  const ${start} =`);
     const to = client.indexOf(`  const ${end} =`, from);
@@ -178,7 +178,6 @@ function translateHome(html, lang, copy, transferRoundTrips) {
   }).join('');
 }
 
-export function localizeHomePages({ html, client, transferRoundTrips }) {
-  const copy = dictionary(client);
+export function localizeHomePages({ html, copy, transferRoundTrips }) {
   return Object.entries(LOCALES).map(([lang, { path }]) => [path, translateHome(html, lang, copy, transferRoundTrips)]);
 }

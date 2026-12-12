@@ -3238,7 +3238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       eyebrow: 'Request sent',
       sending: 'Sending...',
-      title: 'Your request is in.',
+      title: 'Thank you for your request.',
       text: 'We’ll review your dates and travel plans.',
       note: 'We will contact you soon with the next step. If the trip is urgent, message us on WhatsApp as well.',
       button: 'Message on WhatsApp'
@@ -3246,7 +3246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ru: {
       eyebrow: 'Заявка отправлена',
       sending: 'Отправляем...',
-      title: 'Спасибо, мы получили вашу заявку.',
+      title: 'Спасибо за заявку.',
       text: 'Посмотрим ваши даты и пожелания по поездке.',
       note: 'Скоро свяжемся с вами и обсудим следующий шаг. Если поездка срочная, напишите нам также в WhatsApp.',
       button: 'Написать в WhatsApp'
@@ -3254,7 +3254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     es: {
       eyebrow: 'Solicitud enviada',
       sending: 'Enviando...',
-      title: 'Hemos recibido tu solicitud.',
+      title: 'Gracias por tu solicitud.',
       text: 'Revisaremos tus fechas y tus planes de viaje.',
       note: 'Te contactaremos pronto con el siguiente paso. Si el viaje es urgente, escríbenos también por WhatsApp.',
       button: 'Escribir por WhatsApp'
@@ -3262,7 +3262,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pt: {
       eyebrow: 'Pedido enviado',
       sending: 'A enviar...',
-      title: 'Recebemos o seu pedido.',
+      title: 'Obrigado pelo seu pedido.',
       text: 'Vamos analisar as suas datas e os planos para a viagem.',
       note: 'Entraremos em contacto em breve com o próximo passo. Se a viagem for urgente, envie-nos também uma mensagem no WhatsApp.',
       button: 'Enviar WhatsApp'
@@ -3270,7 +3270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cn: {
       eyebrow: '申请已发送',
       sending: '正在发送...',
-      title: '我们已收到你的旅行申请。',
+      title: '感谢提交旅行申请。',
       text: '我们会查看您的出行日期和旅行需求。',
       note: '我们会尽快联系你确认下一步。如果行程比较紧急，也可以通过 WhatsApp 联系我们。',
       button: 'WhatsApp 联系'
