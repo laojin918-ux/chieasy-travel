@@ -26,8 +26,10 @@
   <meta property="og:image" content="https://chieasytravel.com/assets/chieasy-logo.jpg" />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/signature.css?v=1" />
+  <link rel="stylesheet" href="/assets/signature-home.css?v=1" />
 </head>
-<body>
+<body class="signature-home">
 <header class="site-header">
   <a class="brand" href="#top">
     <img src="assets/chieasy-logo.jpg" alt="Chieasy Travel logo" />
@@ -35,7 +37,7 @@
   </a>
   <button class="menu-toggle" aria-label="Open menu">☰</button>
   <nav class="nav">
-    <a href="#top">Home</a><a href="#consultation">Consultation</a><a href="#routes">Routes</a><a href="#excursions">Excursions</a><a href="#experiences">Experiences</a><a href="#video">Video</a><a href="#faq">FAQ</a>
+    <a href="#routes">Routes</a><a href="#excursions">Excursions</a><a href="#airport-transfers">Airport Transfers</a><a href="#experiences">Experiences</a><a href="#consultation">Consultation</a>
     <div class="lang-switch" aria-label="Language switcher">
       <button type="button" data-lang="en" class="active">EN</button>
       <button type="button" data-lang="ru">RU</button>
@@ -65,54 +67,29 @@
 
 <main id="top">
   <section class="hero-v5">
-    <div class="hero-media" style="background-image:linear-gradient(90deg,rgba(18,14,11,.88),rgba(18,14,11,.52),rgba(18,14,11,.10)),url('assets/images/IMG_1286.JPG')">
-      <div class="hero-fake-video">
-        <div style="background-image:url('https://images.unsplash.com/photo-1518005068251-37900150dfca?auto=format&fit=crop&w=1600&q=85')"></div>
-        <div style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=85')"></div>
-        <div style="background-image:url('assets/images/zhangjiajie1.webp')"></div>
-        <div style="background-image:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1600&q=85')"></div>
-      </div>
-    </div>
-
     <div class="hero-v5-inner">
-      <div>
-        <p class="eyebrow light">Custom China Travel Planning & Private Experiences</p>
-        <h1>Discover the China Most Travelers Never See</h1>
-        <p class="lead">Custom routes, private China experiences and premium travel support across China — designed by a team with 12 years of real China experience and coordinated through trusted local partners.</p>
-        <div class="hero-proof-row" aria-label="Planning highlights">
-          <span>Route logic before bookings</span>
-          <span>Local partner coordination</span>
-          <span>Premium support when needed</span>
-        </div>
+      <div class="signature-intro">
+        <h1>Private journeys through China</h1>
+        <p class="lead">Tailor-made itineraries, private guides and airport transfers. We plan the details around your dates and interests.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#quiz">Plan my China route</a>
-          <a class="btn consult" href="#consultation" data-price-text="hero-cta">45-min Consultation · €149</a>
           <a class="btn secondary" href="#routes">View route ideas</a>
         </div>
+        <a class="signature-consult" href="#consultation" data-price-text="hero-cta">45-min Consultation · €149</a>
       </div>
-
-      <aside class="hero-glass">
-        <p class="mini">Chieasy Travel</p>
-        <h2>Not a standard group trip. A smarter China route.</h2>
-        <p>We help travelers solve payments, routes, hotels, transport, local support and unique experiences before they arrive.</p>
-        <div class="hero-consult-card">
-          <span>China Consultation</span>
-          <strong data-price-text="hero-card">45 minutes · €149</strong>
-          <small>Route logic, apps, payments, hotels, transport and first-trip questions.</small>
-          <a href="https://book.stripe.com/4gMaEWfXRgyQfcugOU8so1u" target="_blank" rel="noopener" data-payment-link>Book now</a>
-        </div>
-      </aside>
+      <figure class="signature-hero-image">
+        <img src="/assets/images/yangshuo-river.jpg" width="1200" height="799" alt="" fetchpriority="high" />
+        <figcaption class="signature-location">Li River, Yangshuo</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="trust-bar">
-    <div><strong>12</strong><span>Years of China experience</span></div>
-    <div><strong>40+</strong><span>Cities explored</span></div>
-    <div><strong>5</strong><span>Languages: EN / RU / ES / PT / CN</span></div>
-    <div><strong>Personalized</strong><span>route planning</span></div>
-    <div><strong>Local</strong><span>Partners across China</span></div>
-    <div><strong>Premium</strong><span>Experiences coordinated through local partners</span></div>
-  </section>
+  <nav class="signature-quick-links" aria-label="Explore travel services">
+    <a href="#routes">Routes</a>
+    <a href="/tours/" data-search-path="/tours/">Excursions</a>
+    <a href="/airport-transfers/" data-search-path="/airport-transfers/">Airport Transfers</a>
+    <a href="#consultation">Consultation</a>
+  </nav>
 
   <section class="section consultation-section" id="consultation">
     <div class="consultation-card">
@@ -744,6 +721,8 @@
       <a href="#consultation">Consultation</a>
       <a href="#routes">Routes</a>
       <a href="#excursions">Excursions</a>
+      <a href="#video">Video</a>
+      <a href="#faq">FAQ</a>
       <a href="https://www.chieasy.online/en" target="_blank" rel="noopener" data-school-link>Chieasy School</a>
     </nav>
     <nav class="legal-tabs" aria-label="Legal documents">
