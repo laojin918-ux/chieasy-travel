@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { cityTransferPath, renderCityTransferPages, transferCatalogMedia, transferHero } from './city-transfer-pages.mjs';
+import { cityTransferPath, hasCityTransferPage, renderCityTransferPages, transferCatalogMedia, transferHero } from './city-transfer-pages.mjs';
 import { localizeHomePages, readHomeCopy } from './localize-home.mjs';
 
 // The homepage owns the inventory, prices and translated program text.
@@ -436,9 +436,11 @@ function transferPage(lang) {
   const cities = transfers.map(city => ({ ...city, name: translate(city.label, lang) }));
   cities.sort((first, second) => first.name.localeCompare(second.name, language[lang].tag));
   const cityLinks = cities.map(city => {
-    const href = lang === 'ru' ? pathFor(lang, cityTransferPath(city.id)) : bookingFor(lang, 'transfer', city.id);
-    const label = lang === 'ru' ? `Трансфер из аэропорта · ${city.name}` : pack.transferAction.replace('{city}', city.name);
-    return `<li id="${city.id}"><a href="${href}" aria-label="${escape(label)}">${escape(city.name)}<span aria-hidden="true">→</span></a></li>`;
+    const hasCityPage = hasCityTransferPage(lang, city.id);
+    const href = hasCityPage ? pathFor(lang, cityTransferPath(city.id)) : bookingFor(lang, 'transfer', city.id);
+    const label = { ru: `Трансфер из аэропорта · ${city.name}`, en: `${city.name} airport transfer` };
+    const action = hasCityPage ? label[lang] : pack.transferAction.replace('{city}', city.name);
+    return `<li id="${city.id}"><a href="${href}" aria-label="${escape(action)}">${escape(city.name)}<span aria-hidden="true">→</span></a></li>`;
   }).join('\n      ');
   return page({ lang, path: 'airport-transfers', title: pack.transferTitle, description: pack.transferMeta, photo: media.src,
     body: `${transferHero({ media, lang, escape, content: `<h1>${escape(pack.transferTitle)}</h1>
@@ -478,7 +480,9 @@ function offerPage(lang, section, offer) {
     <p>${escape(ui.teamIntro)} ${escape(translate(teamTour.duration, lang))} · ${tourPrice(teamTour, lang)}.</p>
     <p><a href="${tourPath(lang, teamTour)}">${escape(ui.teamLink)}</a></p>
   </section>` : '';
-  const transferLink = lang === 'ru' ? shenzhenTransferPath : `${pathFor(lang, 'airport-transfers')}#shenzhen`;
+  const transferLink = hasCityTransferPage(lang, 'shenzhen')
+    ? pathFor(lang, cityTransferPath('shenzhen'))
+    : `${pathFor(lang, 'airport-transfers')}#shenzhen`;
   const relatedShenzhen = insideShenzhen ? relatedBand(ui.shenzhenTransport, `<li><a href="${transferLink}">${escape(ui.shenzhenPickup)}</a></li>`) : '';
   const body = `<article class="search-standalone-offer">
     ${cover}
@@ -528,7 +532,7 @@ for (const lang of codes) {
   }
 }
 
-pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, relatedBand }));
+pages.push(...renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, relatedBand, whatsapp }));
 if (new Set(pages.map(([url]) => url)).size !== pages.length) throw new Error('Duplicate canonical page URL');
 
 async function save(relative, content) {

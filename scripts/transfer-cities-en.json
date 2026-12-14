@@ -1,0 +1,38 @@
+{
+  "shenzhen": {
+    "name": "Shenzhen",
+    "title": "Shenzhen Airport Transfer (SZX)",
+    "airport": "Shenzhen Bao’an International Airport (SZX)",
+    "note": "Enter the full drop-off address in Futian, Nanshan, Luohu, Bao’an, Longhua, or another Shenzhen district. Include the hotel name if you are staying at a hotel."
+  },
+  "beijing": {
+    "name": "Beijing",
+    "title": "Beijing Airport Transfer — Capital or Daxing",
+    "airport": "Beijing Capital International Airport or Beijing Daxing International Airport",
+    "note": "Use the airport name on your airline ticket. Beijing has two airports, so it matters which one your flight arrives at."
+  },
+  "shanghai": {
+    "name": "Shanghai",
+    "title": "Shanghai Airport Transfer — Pudong or Hongqiao",
+    "airport": "Shanghai Pudong International Airport or Shanghai Hongqiao International Airport",
+    "note": "Check whether your flight lands at Pudong or Hongqiao. For an onward train, give the station’s full name and your departure time."
+  },
+  "guangzhou": {
+    "name": "Guangzhou",
+    "title": "Guangzhou Baiyun Airport Transfer",
+    "airport": "Guangzhou Baiyun International Airport",
+    "note": "For a trade fair, give the exact venue, hall or hotel name. If travelling with colleagues, agree on one drop-off address for the group."
+  },
+  "chengdu": {
+    "name": "Chengdu",
+    "title": "Chengdu Airport Transfer — Tianfu or Shuangliu",
+    "airport": "Chengdu Tianfu International Airport or Chengdu Shuangliu International Airport",
+    "note": "Choose the airport shown on your flight ticket. If you have an onward train, include the station name and train number."
+  },
+  "hong-kong": {
+    "name": "Hong Kong",
+    "title": "Hong Kong International Airport Transfer (HKG)",
+    "airport": "Hong Kong International Airport (HKG)",
+    "note": "Specify whether your address is on Hong Kong Island, in Kowloon, or in another district. A transfer to Shenzhen or another city outside Hong Kong requires a separate arrangement."
+  }
+}

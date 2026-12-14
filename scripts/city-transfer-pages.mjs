@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises';
 
 const { cities } = JSON.parse(await readFile(new URL('./seo-transfer-cities.json', import.meta.url), 'utf8'));
+const englishCities = JSON.parse(await readFile(new URL('./transfer-cities-en.json', import.meta.url), 'utf8'));
 const destinationMedia = JSON.parse(await readFile(new URL('./transfer-destination-media.json', import.meta.url), 'utf8'));
 
 export const cityTransferPath = id => `airport-transfers/${id}`;
+export const hasCityTransferPage = (lang, id) => lang === 'ru' || (lang === 'en' && Object.hasOwn(englishCities, id));
 
 const transferCoverOverrides = {
   catalog: {
@@ -87,7 +89,69 @@ const relatedTourSlugs = {
   zhangjiajie: ['zhangjiajie-four-day-tour', 'Четырёхдневный тур по Чжанцзяцзе'],
 };
 
-export function renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, relatedBand }) {
+function englishTransferPage({ id, path, transferRate, transferAddons, transferRoundTrips, heroMedia, page, pathFor, bookingFor, escape, legalLinks, relatedBand, whatsapp }) {
+  const lang = 'en';
+  const { name, title, airport, note } = englishCities[id];
+  const [rate, capacity] = transferRate.split(' · ');
+  const fare = rate.split(' ')[0];
+  const parent = { name: 'Airport transfers in China', url: pathFor(lang, 'airport-transfers') };
+  const booking = bookingFor(lang, 'transfer', id);
+  const media = { ...heroMedia, alt: 'Example transfer vehicle', caption: 'Example transfer vehicle' };
+  const roundTripTitle = [name, transferRoundTrips[id][lang], name].join(' → ');
+  const addons = [
+    { key: 'driver-day', title: 'Private car and driver for the day', text: 'Arrange a pick-up and stops at addresses you agree with us in advance.' },
+    { key: 'sightseeing-round-trip', title: roundTripTitle, text: 'Arrange a return trip with a private driver. We’ll confirm your pick-up address, stop and return time.' },
+  ].map(({ key, title, text }) => {
+    const { hours, price } = transferAddons[key];
+    return `<li><div class="search-addon-copy">
+      <h3>${escape(title)}</h3>
+      <p class="search-addon-rate"><strong>US$${escape(price)}</strong> per vehicle · ${escape(hours)} hours</p>
+      <p>${escape(text)}</p>
+      <a class="search-addon-action" href="${bookingFor(lang, 'transfer', id, key)}">Request this option <span aria-hidden="true">→</span></a>
+    </div></li>`;
+  }).join('\n');
+  const hero = transferHero({ lang, media, escape, content: `<h1>${escape(title)}</h1>
+    <p class="search-lead">Book a private, one-way transfer from the airport to your hotel or another agreed address in ${escape(name)}.</p>
+    <p class="search-price search-transfer-price">${escape(transferRate)}</p>
+    <div class="search-transfer-actions">
+      <a class="search-button" href="${booking}">Request a transfer</a>
+      <a class="search-addon-jump" href="${escape(whatsapp)}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>` });
+  const description = `Book a private pick-up at ${airport}. ${rate} for ${capacity}, with drop-off at your hotel or an agreed address.`;
+  const body = `<article class="search-transfer">
+    ${hero}
+    <div class="search-wrap search-transfer-content">
+      <section class="search-transfer-airport">
+        <h2>Where we meet you</h2>
+        <p class="search-airport-name">${escape(airport)}</p>
+        <p>${escape(note)}</p>
+      </section>
+      <section class="search-transfer-requirements">
+        <h2>What the fare covers</h2>
+        <p>${escape(fare)} covers one vehicle with a driver for ${escape(capacity)}. It includes a one-way journey from the airport to your agreed address.</p>
+        <p>We confirm the meeting point and waiting time before the transfer. If your flight changes, let us know the flight number and updated arrival time.</p>
+      </section>
+      <section class="search-transfer-addons">
+        <h2>Optional trips with a driver</h2>
+        <p>These are priced separately. We’ll confirm the route and vehicle availability when you enquire.</p>
+        <ul>${addons}</ul>
+      </section>
+      <section class="search-transfer-requirements">
+        <h2>What to include in your request</h2>
+        <ul class="search-itinerary">
+          <li>Your arrival airport, flight number, and arrival date and time.</li>
+          <li>Your hotel name and address. Add the Chinese address if you have it.</li>
+          <li>The number of travellers and bags. Mention any large luggage or child seats needed.</li>
+        </ul>
+        <div class="search-conditions">${legalLinks(lang)}</div>
+      </section>
+    </div>
+  </article>
+  ${relatedBand('Airport transfers in other cities', `<li><a href="${parent.url}">Browse all airport transfer cities <span aria-hidden="true">→</span></a></li>`, 'search-related-links')}`;
+  return [pathFor(lang, path), page({ lang, path, title, description, photo: heroMedia.src, body, parent, availableLanguages: ['en', 'ru'] })];
+}
+
+export function renderCityTransferPages({ transfers, transferRate, transferAddons, transferRoundTrips, page, pathFor, bookingFor, escape, translate, vehiclePhoto, legalLinks, relatedBand, whatsapp }) {
   const lang = 'ru';
   const parent = { name: 'Трансферы из аэропортов Китая', url: pathFor(lang, 'airport-transfers') };
   const availableIds = new Set(transfers.map(city => city.id));
@@ -95,6 +159,9 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
   const unexpected = Object.keys(cities).filter(id => !availableIds.has(id));
   if (missing.length || unexpected.length || availableIds.size !== transfers.length) {
     throw new Error(`City transfer inventory differs from the homepage. Missing details: ${missing.join(', ')}. Extra details: ${unexpected.join(', ')}.`);
+  }
+  for (const id of Object.keys(englishCities)) {
+    if (!availableIds.has(id)) throw new Error(`English airport transfer has no matching city: ${id}`);
   }
 
   const [rate, capacity] = translate(transferRate, lang).split(' · ');
@@ -113,7 +180,7 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
     });
   if (coverPairs.length < transfers.length) throw new Error('Insufficient vehicle photo combinations');
   let photoIndex = 0;
-  return transfers.map(({ id }) => {
+  return transfers.flatMap(({ id }) => {
     const info = cities[id];
     const path = cityTransferPath(id);
     const [cover, detail] = featured[id] ?? coverPairs[photoIndex++];
@@ -198,6 +265,11 @@ export function renderCityTransferPages({ transfers, transferRate, transferAddon
     </div>
   </article>
   ${relatedBand('Другие предложения', related, 'search-related-links')}`;
-    return [pathFor(lang, path), page({ lang, path, title, metaTitle, description, photo: heroMedia.src, body, availableLanguages: [lang], parent })];
+    const hasEnglishPage = hasCityTransferPage('en', id);
+    const availableLanguages = hasEnglishPage ? ['en', 'ru'] : ['ru'];
+    const russianPage = [pathFor(lang, path), page({ lang, path, title, metaTitle, description, photo: heroMedia.src, body, availableLanguages, parent })];
+    if (!hasEnglishPage) return [russianPage];
+
+    return [russianPage, englishTransferPage({ id, path, transferRate: translate(transferRate, 'en'), transferAddons, transferRoundTrips, heroMedia, page, pathFor, bookingFor, escape, legalLinks, relatedBand, whatsapp })];
   });
 }
